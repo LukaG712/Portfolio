@@ -23,6 +23,7 @@ This repository includes `netlify.toml`, which publishes the static files in `si
 - `site/index.html` — page text and content
 - `site/styles.css` — visual design and responsive layout
 - `site/script.js` — language toggle, screenshot gallery, and mobile navigation
+- `site/images/luka-profile.jpg` — portrait shown beside the About section
 - `site/screenshots/` — images used in the project gallery
 
 Replace the images in `site/screenshots/` using these filenames: `dashboard.png`, `playground-1.png`, `playground-2.png`, `document-qa.png`, `code-explainer-1.png`, and `code-explainer-2.png`.

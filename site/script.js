@@ -3,11 +3,15 @@ const localizedElements = document.querySelectorAll("[data-nl][data-en]");
 const nav = document.querySelector("#site-nav");
 const menuToggle = document.querySelector(".menu-toggle");
 const screenshot = document.querySelector("#project-shot");
+const portrait = document.querySelector(".about-photo");
 const galleryButtons = document.querySelectorAll(".gallery-thumb");
 
 function setLanguage(language) {
   const selected = language === "en" ? "en" : "nl";
   document.documentElement.lang = selected;
+  if (portrait) {
+    portrait.alt = selected === "nl" ? portrait.dataset.altNl : portrait.dataset.altEn;
+  }
 
   for (const element of localizedElements) {
     element.textContent = element.dataset[selected];

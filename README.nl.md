@@ -23,6 +23,7 @@ De repository bevat `netlify.toml`; Netlify publiceert alleen de statische besta
 - `site/index.html` — teksten en pagina-inhoud
 - `site/styles.css` — vormgeving en responsive layout
 - `site/script.js` — taalkeuze, screenshotgalerij en mobiele navigatie
+- `site/images/luka-profile.jpg` — portret naast de Over mij-sectie
 - `site/screenshots/` — screenshots die in de projectgalerij worden gebruikt
 
 Vervang de afbeeldingen in `site/screenshots/` met deze bestandsnamen: `dashboard.png`, `playground-1.png`, `playground-2.png`, `document-qa.png`, `code-explainer-1.png` en `code-explainer-2.png`.
