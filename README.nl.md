@@ -25,6 +25,15 @@ De repository bevat `netlify.toml`; Netlify publiceert alleen de statische besta
 - `site/script.js` — taalkeuze, screenshotgalerij en mobiele navigatie
 - `site/screenshots/` — screenshots die in de projectgalerij worden gebruikt
 
-Vervang de afbeeldingen in `site/screenshots/` met dezelfde bestandsnamen om nieuwe screenshots te tonen: `dashboard.png`, `playground-1.png` en `playground-2.png`.
+Vervang de afbeeldingen in `site/screenshots/` met deze bestandsnamen: `dashboard.png`, `playground-1.png`, `playground-2.png`, `document-qa.png`, `code-explainer-1.png` en `code-explainer-2.png`.
 
+
+
+## Schermafbeeldingen
+
+![Document Q&A](site/screenshots/document-qa.png)
+
+![Code-uitlegger — screenshot 1](site/screenshots/code-explainer-1.png)
+
+![Code-uitlegger — screenshot 2](site/screenshots/code-explainer-2.png)
 

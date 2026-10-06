@@ -25,4 +25,12 @@ This repository includes `netlify.toml`, which publishes the static files in `si
 - `site/script.js` — language toggle, screenshot gallery, and mobile navigation
 - `site/screenshots/` — images used in the project gallery
 
-Replace images in `site/screenshots/` using the same filenames to update the gallery: `dashboard.png`, `playground-1.png`, and `playground-2.png`.
+Replace the images in `site/screenshots/` using these filenames: `dashboard.png`, `playground-1.png`, `playground-2.png`, `document-qa.png`, `code-explainer-1.png`, and `code-explainer-2.png`.
+
+## Screenshots
+
+![Document Q&A](site/screenshots/document-qa.png)
+
+![Code explainer — screenshot 1](site/screenshots/code-explainer-1.png)
+
+![Code explainer — screenshot 2](site/screenshots/code-explainer-2.png)
