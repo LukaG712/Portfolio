@@ -1,26 +1,28 @@
 # AI Builder Portfolio
 
-Een responsieve portfolio-website over praktische software bouwen met AI als ontwikkelpartner. De site toont Local AI Control Center, het ontwikkelproces en screenshots van de applicatie.
+A responsive portfolio about building useful software with AI as a development partner. It presents Local AI Control Center, the process behind it, and screenshots of the application.
 
-## Lokaal bekijken
+> Prefer Dutch? See the [Nederlandstalige README](README.nl.md).
 
-Start vanuit de hoofdmap van deze repository een eenvoudige statische server:
+## Run locally
+
+From the repository root, start a simple static server:
 
 ```powershell
 python -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-Open daarna <http://127.0.0.1:8080>. Houd de terminal open zolang je de site bekijkt.
+Open <http://127.0.0.1:8080> and leave the terminal running while you view the site.
 
-## Publiceren via Netlify
+## Deploy with Netlify
 
-De repository bevat `netlify.toml`; Netlify publiceert alleen de statische bestanden in `site/`. Importeer deze repository in Netlify en laat de build-instellingen op basis van dat bestand staan. Er is geen buildcommando of dependency-installatie nodig.
+This repository includes `netlify.toml`, which publishes the static files in `site/`. Import the repository into Netlify and keep the build settings defined by that file. No build command or dependency installation is needed.
 
-## Inhoud aanpassen
+## Update the content
 
-- `site/index.html` — teksten en pagina-inhoud
-- `site/styles.css` — vormgeving en responsive layout
-- `site/script.js` — taalkeuze, screenshotgalerij en mobiele navigatie
-- `site/screenshots/` — screenshots die in de projectgalerij worden gebruikt
+- `site/index.html` — page text and content
+- `site/styles.css` — visual design and responsive layout
+- `site/script.js` — language toggle, screenshot gallery, and mobile navigation
+- `site/screenshots/` — images used in the project gallery
 
-Vervang de afbeeldingen in `site/screenshots/` met dezelfde bestandsnamen om nieuwe screenshots te tonen: `dashboard.png`, `playground-1.png` en `playground-2.png`.
+Replace images in `site/screenshots/` using the same filenames to update the gallery: `dashboard.png`, `playground-1.png`, and `playground-2.png`.

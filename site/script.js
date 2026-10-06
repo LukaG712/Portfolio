@@ -42,7 +42,7 @@ function setLanguage(language) {
   );
 
   try {
-    localStorage.setItem("portfolio-language", selected);
+    localStorage.setItem("portfolio-language-v2", selected);
   } catch {
     // Language selection still applies until the page is closed.
   }
@@ -101,10 +101,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
-let initialLanguage = "nl";
+let initialLanguage = "en";
 try {
-  initialLanguage = localStorage.getItem("portfolio-language") || "nl";
+  initialLanguage = localStorage.getItem("portfolio-language-v2") || "en";
 } catch {
-  // Use Dutch by default when local storage is unavailable.
+  // Use English by default when local storage is unavailable.
 }
 setLanguage(initialLanguage);
+
