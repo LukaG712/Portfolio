@@ -1,51 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A portfolio about building practical software with AI in the development loop."
+      content="Software projects and selected work by Luka, a software builder from Belgium."
     />
-    <meta name="theme-color" content="#0c0e0d" />
-    <title>Portfolio — AI-assisted software builder</title>
+    <meta name="theme-color" content="#ffffff" />
+    <title>Luka — Software builder</title>
+    <link rel="stylesheet" href="./vendor/primer.css" />
+    <link rel="stylesheet" href="./vendor/github-markdown-light.css" />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./theme.js" defer></script>
     <script src="./script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-nl="Naar inhoud" data-en="Skip to content">Naar inhoud</a>
-    <header class="site-header">
-      <a class="brand" href="#main" aria-label="Portfolio start">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-name">builder<span class="brand-period">.</span></span>
-      </a>
+    <header class="site-header portfolio-header">
       <nav class="desktop-nav" id="site-nav" aria-label="Hoofdnavigatie">
-        <a href="#about" data-nl="Over mij" data-en="About">Over mij</a>
-        <a href="#work" data-nl="Project" data-en="Work">Project</a>
+        <a href="#top" data-nl="Start" data-en="Home">Start</a>
+        <a href="#work" data-nl="Projecten" data-en="Projects">Projecten</a>
         <a href="#approach" data-nl="Aanpak" data-en="Approach">Aanpak</a>
+        <a href="#about" data-nl="Over mij" data-en="About">Over mij</a>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="Taal / Language">
           <button type="button" data-language="nl" aria-pressed="false">NL</button>
           <button type="button" data-language="en" aria-pressed="true">EN</button>
         </div>
-        <a class="contact-link" href="https://github.com/LukaG712" target="_blank" rel="noreferrer">
-          <span data-nl="Contact" data-en="Contact">Contact</span><span aria-hidden="true">↗</span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu openen">
-          <span></span><span></span>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Donkere modus inschakelen">
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.25M8 13.25v1.25M14.5 8h-1.25M2.75 8H1.5m11.1-4.6-.88.88m-7.44 7.44-.88.88m9.2 0-.88-.88M3.9 3.4l-.88-.88"></path></svg>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 16 16"><path d="M13.1 10.3A5.8 5.8 0 0 1 5.7 2.9 5.9 5.9 0 1 0 13.1 10.3Z"></path></svg>
         </button>
+        <a class="contact-link btn btn-primary" href="https://github.com/LukaG712" target="_blank" rel="noreferrer"><span data-nl="GitHub-profiel" data-en="GitHub profile">GitHub-profiel</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu openen"><span></span><span></span></button>
       </div>
     </header>
 
     <main id="main">
-      <section class="about-section page-wrap section-space" id="about" aria-labelledby="about-title">
-        <img class="about-photo" src="images/luka-profile.jpg" alt="Luka smiling outdoors in front of green foliage." data-alt-en="Portrait of Luka smiling outdoors in front of green foliage." data-alt-nl="Portret van Luka, glimlachend buiten met groen op de achtergrond." fetchpriority="high" />
+      <section class="hero page-wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-nl="SOFTWAREBOUWER · LINT, BELGIË" data-en="SOFTWARE BUILDER · LINT, BELGIUM">SOFTWAREBOUWER · LINT, BELGIË</span></div>
+          <h1 id="hero-title"><span data-nl="Hoi, ik ben" data-en="Hi, I'm">Hoi, ik ben</span><br /><span class="hero-muted">Luka.</span></h1>
+          <p class="hero-description" data-nl="Ik ontwerp en bouw software die mijn persoonlijke problemen eenvoudiger maakt, van de eerste schets tot een werkend product." data-en="I design and build software that makes my personal problems easier, from the first sketch to a working product.">Ik ontwerp en bouw software die mijn persoonlijke problemen eenvoudiger maakt, van de eerste schets tot een werkend product.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work"><span data-nl="Bekijk mijn werk" data-en="Explore my work">Bekijk mijn werk</span><svg class="arrow-icon down-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v11m-4-4 4 4 4-4"></path></svg></a>
+            <a class="btn btn-outline text-link" href="#about"><span data-nl="Meer over mij" data-en="More about me">Meer over mij</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></a>
+          </div>
+          <div class="hero-note"><span class="note-line"></span><span data-nl="Doordacht ontworpen. Zorgvuldig gebouwd." data-en="Thoughtfully designed. Carefully built.">Doordacht ontworpen. Zorgvuldig gebouwd.</span></div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-portrait" src="images/luka-profile.jpg" alt="Portret van Luka, glimlachend buiten met groen op de achtergrond." data-alt-en="Portrait of Luka smiling outdoors in front of green foliage." data-alt-nl="Portret van Luka, glimlachend buiten met groen op de achtergrond." fetchpriority="high" />
+          <div class="visual-caption"><span class="caption-index" data-nl="GEBOUWD MET AANDACHT" data-en="BUILT WITH CARE">GEBOUWD MET AANDACHT</span><span data-nl="LINT, BELGIË" data-en="LINT, BELGIUM">LINT, BELGIË</span></div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true"><span></span><span data-nl="SCROLL OM MEER TE ZIEN" data-en="SCROLL TO EXPLORE">SCROLL TO EXPLORE</span></div>
+      </section>
+
+      <section class="signal-bar" aria-label="Kernprincipes / Principles">
+        <div class="page-wrap signal-inner">
+          <span><b>01</b><span data-nl="Doordacht" data-en="Thoughtful">Doordacht</span></span>
+          <span><b>02</b><span data-nl="Praktisch" data-en="Practical">Praktisch</span></span>
+          <span><b>03</b><span data-nl="Zorgvuldig gebouwd" data-en="Carefully built">Zorgvuldig gebouwd</span></span>
+          <span class="signal-caption" data-nl="VAN IDEE NAAR BRUIKBARE SOFTWARE" data-en="FROM IDEA TO USEFUL SOFTWARE">VAN IDEE NAAR BRUIKBARE SOFTWARE</span>
+        </div>
+      </section>
+      <section class="work-section page-wrap section-space" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div><span class="section-index" data-nl="01 / GESELECTEERD WERK" data-en="01 / SELECTED WORK">01 / GESELECTEERD WERK</span><h2 id="work-title" data-nl="Dingen die ik heb gebouwd." data-en="Things I've built.">Dingen die ik heb gebouwd.</h2></div>
+          <p data-nl="Een paar projecten waar ik met plezier aan heb gewerkt. De volledige lijst wordt rechtstreeks uit GitHub opgehaald." data-en="A few projects I've enjoyed working on. The full list is fetched directly from GitHub.">Een paar projecten waar ik met plezier aan heb gewerkt. De volledige lijst wordt rechtstreeks uit GitHub opgehaald.</p>
+        </div>
+        <form class="project-search" id="project-search-form" role="search">
+          <label class="visually-hidden" for="project-search" data-nl="Zoek in projecten" data-en="Search projects">Zoek in projecten</label>
+          <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.25"></circle><path d="m10 10 3.5 3.5"></path></svg>
+          <input id="project-search" type="search" placeholder="Zoek in projecten..." data-placeholder-nl="Zoek in projecten..." data-placeholder-en="Search projects..." autocomplete="off" />
+          <kbd>/</kbd>
+        </form>
+        <p class="visually-hidden" id="project-search-status" aria-live="polite"></p>
+        <div class="home-project-grid" id="home-projects">
+                <a class="home-project-card troved-card" data-search="troved wishlist verlanglijst typescript web app" href="https://github.com/LukaG712/Troved" target="_blank" rel="noreferrer">
+                  <div class="home-project-art troved-art" aria-hidden="true"><span class="project-art-label" data-nl="PERSOONLIJK PROJECT" data-en="PERSONAL PROJECT">PERSOONLIJK PROJECT</span><span class="troved-wordmark">troved<span>.</span></span><span class="troved-art-caption" data-nl="BEWAAR ALLES WAT JE GRAAG WILT, OP ÉÉN PLEK." data-en="KEEP THE THINGS YOU LOVE, IN ONE PLACE.">BEWAAR ALLES WAT JE GRAAG WILT, OP ÉÉN PLEK.</span></div>
+                  <div class="home-project-copy"><div class="home-project-meta"><span>WEB APP</span><span class="language-dot typescript-dot"></span>TypeScript</div><h3>Troved</h3><p data-nl="Een overzichtelijke plek om verlanglijstjes te organiseren en bij te houden." data-en="A simple place to organise and keep track of wishlists.">Een overzichtelijke plek om verlanglijstjes te organiseren en bij te houden.</p><span class="home-project-link"><span data-nl="Bekijk op GitHub" data-en="View on GitHub">Bekijk op GitHub</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></span></div>
+                </a>
+                <a class="home-project-card local-ai-card" data-search="local ai control center ollama python react typescript" href="https://github.com/LukaG712/local-ai-control-center" target="_blank" rel="noreferrer">
+                  <div class="home-project-art local-ai-art"><img src="screenshots/dashboard.png" alt="" loading="lazy" /><span class="project-art-label">LOCAL · PRIVATE · OPEN SOURCE</span></div>
+                  <div class="home-project-copy"><div class="home-project-meta"><span data-nl="LOKALE WEBAPP" data-en="LOCAL WEB APP">LOKALE WEBAPP</span><span class="language-dot typescript-dot"></span>TypeScript</div><h3>Local AI Control Center</h3><p data-nl="Een lokaal dashboard voor gesprekken met Ollama-modellen en het vergelijken van antwoorden." data-en="A local dashboard for chatting with Ollama models and comparing responses.">Een lokaal dashboard voor gesprekken met Ollama-modellen en het vergelijken van antwoorden.</p><span class="home-project-link"><span data-nl="Bekijk op GitHub" data-en="View on GitHub">Bekijk op GitHub</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></span></div>
+                </a>
+              </div>
+              <p class="project-search-empty" id="project-search-empty" hidden data-nl="Geen projecten gevonden voor deze zoekopdracht." data-en="No projects match that search.">Geen projecten gevonden voor deze zoekopdracht.</p>
+              <a class="all-projects-link" href="projects.html"><span data-nl="Bekijk alle projecten" data-en="Browse all projects">Bekijk alle projecten</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11m-4-4 4 4-4 4"></path></svg></a>
+            </section>
+
+      <section class="approach-section section-space" id="approach" aria-labelledby="approach-title">
+        <div class="page-wrap">
+          <div class="section-heading">
+            <div><span class="section-index" data-nl="03 / AANPAK" data-en="03 / PROCESS">03 / AANPAK</span><h2 id="approach-title" data-nl="Van eerste idee tot afgewerkt product." data-en="From first idea to finished product.">Van eerste idee tot afgewerkt product.</h2></div>
+            <p data-nl="Een heldere aanpak helpt me om nuttige software te maken en aandacht te houden voor de details." data-en="A clear process helps me make useful software and give the details the attention they deserve.">Een heldere aanpak helpt me om nuttige software te maken en aandacht te houden voor de details.</p>
+          </div>
+          <div class="process-grid">
+            <article class="process-step"><span class="step-index">01</span><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5 5"></path></svg></div><h3 data-nl="Begrijpen" data-en="Understand">Begrijpen</h3><p data-nl="De vraag scherp krijgen: voor wie is dit, welk probleem lost het op en hoe ziet succes eruit?" data-en="Clarify the problem: who is it for, what should it solve, and what does success look like?">De vraag scherp krijgen: voor wie is dit, welk probleem lost het op en hoe ziet succes eruit?</p><span class="step-connector"></span></article>
+            <article class="process-step"><span class="step-index">02</span><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 12h5M8 15h7"></path></svg></div><h3 data-nl="Vormgeven" data-en="Shape">Vormgeven</h3><p data-nl="Requirements, architectuur en een haalbare eerste versie bepalen vóór er code komt." data-en="Define requirements, architecture, and a sensible first version before writing code.">Requirements, architectuur en een haalbare eerste versie bepalen vóór er code komt.</p><span class="step-connector"></span></article>
+            <article class="process-step"><span class="step-index">03</span><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg></div><h3 data-nl="Bouwen" data-en="Build">Bouwen</h3><p data-nl="De software stap voor stap uitwerken en regelmatig bijsturen op basis van feedback." data-en="Build the software in small steps and refine it regularly using feedback.">De software stap voor stap uitwerken en regelmatig bijsturen op basis van feedback.</p><span class="step-connector"></span></article>
+            <article class="process-step"><span class="step-index">04</span><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"></path></svg></div><h3 data-nl="Controleren" data-en="Validate">Controleren</h3><p data-nl="Tests draaien, het resultaat in de praktijk controleren en de laatste details verbeteren." data-en="Run tests, check the result in practice, and improve the final details.">Tests draaien, het resultaat in de praktijk controleren en de laatste details verbeteren.</p></article>
+          </div>
+          <div class="ai-note"><span class="ai-note-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2v16M2 10h16M4.3 4.3l11.4 11.4m0-11.4L4.3 15.7"></path></svg></span><p data-nl="Ik werk stap voor stap, controleer wat ik bouw en blijf verantwoordelijk voor het eindresultaat." data-en="I work in small steps, check what I build, and take responsibility for the end result.">Ik werk stap voor stap, controleer wat ik bouw en blijf verantwoordelijk voor het eindresultaat.</p><span class="ai-note-label" data-nl="ZORGVULDIG GEBOUWD" data-en="BUILT WITH CARE">ZORGVULDIG GEBOUWD</span></div>
+        </div>
+      </section>
+
+      <section class="about-section section-space" id="about" aria-labelledby="about-title">
         <div class="about-copy">
-          <span class="section-index">01 / ABOUT</span>
-          <h1 id="about-title" data-nl="Hoi, ik ben Luka." data-en="Hi, I'm Luka.">Hoi, ik ben Luka.</h1>
+          <span class="section-index" data-nl="04 / OVER MIJ" data-en="04 / ABOUT">04 / OVER MIJ</span>
+          <h2 id="about-title" data-nl="Hoi, ik ben Luka." data-en="Hi, I'm Luka.">Hoi, ik ben Luka.</h2>
           <p class="about-lead" data-nl="Ik ben een nieuwsgierige softwarebouwer uit Lint. Ik leer graag door dingen te maken en ideeën om te zetten in software die echt bruikbaar is." data-en="I'm a curious software builder from Lint, Belgium. I enjoy learning by making things and turning ideas into software people can actually use.">Ik ben een nieuwsgierige softwarebouwer uit Lint. Ik leer graag door dingen te maken en ideeën om te zetten in software die echt bruikbaar is.</p>
-          <p class="about-body" data-nl="Mijn opleiding en praktijkervaring gaven me een basis in applicaties, data en IT-ondersteuning. Nu verdiep ik me in AI-ondersteunde softwarebouw: ik bepaal het doel, werk stap voor stap en controleer het resultaat." data-en="My studies and hands-on experience gave me a foundation in applications, data, and IT support. I'm now exploring AI-assisted software building: setting a clear goal, working step by step, and checking the result.">Mijn opleiding en praktijkervaring gaven me een basis in applicaties, data en IT-ondersteuning. Nu verdiep ik me in AI-ondersteunde softwarebouw: ik bepaal het doel, werk stap voor stap en controleer het resultaat.</p>
+          <p class="about-body" data-nl="Mijn opleiding en praktijkervaring gaven me een basis in applicaties, data en IT-ondersteuning. Ik blijf bijleren door projecten te bouwen en aandacht te geven aan zowel de techniek als de ervaring van de gebruiker." data-en="My studies and hands-on experience gave me a foundation in applications, data, and IT support. I keep learning by building projects and paying attention to both the technology and the experience of the people using it.">Mijn opleiding en praktijkervaring gaven me een basis in applicaties, data en IT-ondersteuning. Ik blijf bijleren door projecten te bouwen en aandacht te geven aan zowel de techniek als de ervaring van de gebruiker.</p>
 
           <div class="about-facts">
             <article class="about-fact">
@@ -73,103 +140,12 @@
             </article>
           </div>
 
-          <a class="about-github" href="https://github.com/LukaG712" target="_blank" rel="noreferrer"><span class="github-mark" aria-hidden="true">◉</span><span data-nl="Bekijk mijn GitHub-profiel" data-en="Explore my GitHub profile">Bekijk mijn GitHub-profiel</span><span aria-hidden="true">↗</span></a>
+          <a class="about-github" href="https://github.com/LukaG712" target="_blank" rel="noreferrer"><span class="github-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 0 0-2.06 12.67c.33.06.45-.14.45-.32v-1.25c-1.83.4-2.22-.78-2.22-.78-.3-.76-.73-.96-.73-.96-.6-.4.05-.4.05-.4.66.05 1 .68 1 .68.59 1.02 1.55.73 1.93.56.06-.43.23-.73.42-.9-1.46-.16-3-.73-3-3.24 0-.72.26-1.3.68-1.76-.07-.17-.3-.83.07-1.73 0 0 .55-.18 1.79.67A6.2 6.2 0 0 1 8 4.52a6.2 6.2 0 0 1 1.63.22c1.24-.85 1.79-.67 1.79-.67.37.9.14 1.56.07 1.73.42.46.68 1.04.68 1.76 0 2.52-1.54 3.08-3.01 3.24.24.2.45.6.45 1.2v1.85c0 .18.12.39.46.32A6.5 6.5 0 0 0 8 1.5Z"></path></svg></span><span data-nl="Bekijk mijn GitHub-profiel" data-en="Explore my GitHub profile">Bekijk mijn GitHub-profiel</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></a>
         </div>
       </section>
 
-      <section class="hero page-wrap" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-nl="AI-ONDERSTEUNDE SOFTWAREBOUW" data-en="AI-ASSISTED SOFTWARE BUILDING">AI-ONDERSTEUNDE SOFTWAREBOUW</span></div>
-          <h2 id="hero-title"><span data-nl="Van idee" data-en="From idea">Van idee</span><br /><span class="hero-muted" data-nl="naar werkende" data-en="to working">naar werkende</span><br /><span class="hero-accent" data-nl="software." data-en="software.">software.</span></h2>
-          <p class="hero-description" data-nl="Ik zet ideeën om in bruikbare software met AI als ontwikkelpartner — van heldere requirements tot een getest product." data-en="I turn ideas into useful software with AI as a development partner — from clear requirements to a tested product.">Ik zet ideeën om in bruikbare software met AI als ontwikkelpartner — van heldere requirements tot een getest product.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work"><span data-nl="Bekijk het werk" data-en="Explore the work">Bekijk het werk</span><span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#approach"><span data-nl="Mijn werkwijze" data-en="How I work">Mijn werkwijze</span><span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-note"><span class="note-line"></span><span data-nl="Menselijke keuzes. Lokale AI. Werkende software." data-en="Human direction. Local AI. Working software.">Menselijke keuzes. Lokale AI. Werkende software.</span></div>
-        </div>
-        <div class="hero-visual" aria-label="Voorbeeld van de Local AI Control Center-app">
-          <div class="visual-glow"></div>
-          <div class="visual-orbit orbit-a"></div>
-          <div class="visual-orbit orbit-b"></div>
-          <div class="hero-terminal">
-            <div class="terminal-top"><div class="window-dots"><i></i><i></i><i></i></div><span>local-ai-control-center</span><span class="terminal-live"><i></i> LOCAL</span></div>
-            <div class="terminal-code" aria-hidden="true">
-              <div><span class="code-muted">01</span><span class="code-key">idea</span><span class="code-punc">:</span> "make local AI approachable"</div>
-              <div><span class="code-muted">02</span><span class="code-key">plan</span><span class="code-punc">:</span> requirements → architecture</div>
-              <div><span class="code-muted">03</span><span class="code-key">build</span><span class="code-punc">:</span> human + AI coding agent</div>
-              <div><span class="code-muted">04</span><span class="code-key">verify</span><span class="code-punc">:</span> tests → iterate → ship</div>
-              <div class="terminal-cursor"><span class="code-muted">05</span><span class="cursor-block"></span></div>
-            </div>
-            <div class="terminal-bottom"><span><i></i> <span data-nl="Alles draait lokaal" data-en="Everything runs locally">Alles draait lokaal</span></span><span>01 / 01</span></div>
-          </div>
-          <div class="visual-caption"><span class="caption-index">FIG. 01</span><span data-nl="Van eerste prompt naar een complete applicatie" data-en="From first prompt to a complete application">Van eerste prompt naar een complete applicatie</span></div>
-        </div>
-        <div class="hero-scroll" aria-hidden="true"><span></span>SCROLL TO EXPLORE</div>
-      </section>
-
-      <section class="signal-bar" aria-label="Kernprincipes">
-        <div class="page-wrap signal-inner">
-          <span><b>01</b><span data-nl="Lokaal eerst" data-en="Local first">Lokaal eerst</span></span>
-          <span><b>02</b><span data-nl="AI met regie" data-en="AI with direction">AI met regie</span></span>
-          <span><b>03</b><span data-nl="Gebouwd om te testen" data-en="Built to be tested">Gebouwd om te testen</span></span>
-          <span class="signal-caption" data-nl="EEN PRAKTISCHE MANIER VAN BOUWEN" data-en="A PRACTICAL WAY TO BUILD">EEN PRAKTISCHE MANIER VAN BOUWEN</span>
-        </div>
-      </section>
-
-      <section class="work-section page-wrap section-space" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <div><span class="section-index">02 / SELECTED WORK</span><h2 id="work-title" data-nl="Software die iets oplost." data-en="Software that solves something.">Software die iets oplost.</h2></div>
-          <p data-nl="Een idee uitgewerkt tot een product dat je kunt draaien, testen en verder bouwen." data-en="An idea shaped into a product you can run, test, and build on.">Een idee uitgewerkt tot een product dat je kunt draaien, testen en verder bouwen.</p>
-        </div>
-
-        <article class="project-card">
-          <div class="project-topline"><span class="project-number">PROJECT 001</span><span class="project-state"><i></i><span data-nl="WERKEND PRODUCT" data-en="WORKING PRODUCT">WERKEND PRODUCT</span></span></div>
-          <div class="project-intro">
-            <div><div class="project-kicker">LOCAL AI · OLLAMA</div><h3>Local AI<br /><span>Control Center</span></h3></div>
-            <div class="project-summary"><p data-nl="Een lokaal dashboard voor chatten met Ollama-modellen, gesprekken beheren en antwoorden naast elkaar vergelijken." data-en="A local dashboard for chatting with Ollama models, managing conversations, and comparing responses side by side.">Een lokaal dashboard voor chatten met Ollama-modellen, gesprekken beheren en antwoorden naast elkaar vergelijken.</p><a class="project-link" href="https://github.com/LukaG712/local-ai-control-center" target="_blank" rel="noreferrer"><span data-nl="Bekijk op GitHub" data-en="View on GitHub">Bekijk op GitHub</span><span aria-hidden="true">↗</span></a></div>
-          </div>
-          <div class="showcase-frame">
-            <div class="showcase-chrome"><div class="window-dots"><i></i><i></i><i></i></div><span class="address-pill">local-ai-control-center <b>·</b> localhost</span><span class="chrome-meta">PRIVATE BY DESIGN</span></div>
-            <figure class="showcase-image"><img id="project-shot" src="screenshots/dashboard.png" alt="Dashboard van Local AI Control Center met een lokaal Ollama-gesprek" /></figure>
-          </div>
-          <div class="gallery-controls" role="group" aria-label="Projectafbeeldingen">
-            <button class="gallery-thumb selected" type="button" data-image="screenshots/dashboard.png" data-alt-nl="Dashboard van Local AI Control Center met een lokaal Ollama-gesprek" data-alt-en="Local AI Control Center dashboard showing an Ollama conversation" aria-pressed="true"><img src="screenshots/dashboard.png" alt="" /><span data-nl="Dashboard" data-en="Dashboard">Dashboard</span><b>01</b></button>
-            <button class="gallery-thumb" type="button" data-image="screenshots/playground-1.png" data-alt-nl="Prompt Playground met drie geselecteerde lokale modellen" data-alt-en="Prompt Playground with three local models selected" aria-pressed="false"><img src="screenshots/playground-1.png" alt="" /><span>Prompt Playground</span><b>02</b></button>
-            <button class="gallery-thumb" type="button" data-image="screenshots/playground-2.png" data-alt-nl="Vergelijking van antwoorden en statistieken van drie modellen" data-alt-en="Comparison of responses and statistics from three models" aria-pressed="false"><img src="screenshots/playground-2.png" alt="" /><span data-nl="Modelvergelijking" data-en="Model comparison">Modelvergelijking</span><b>03</b></button>
-            <button class="gallery-thumb" type="button" data-image="screenshots/document-qa.png" data-alt-nl="Lokale documenten doorzoeken en een vraag stellen met Ollama" data-alt-en="Ask Ollama a question about locally stored documents" aria-pressed="false"><img src="screenshots/document-qa.png" alt="" /><span data-nl="Documentzoeker" data-en="Document Q&A">Documentzoeker</span><b>04</b></button>
-            <button class="gallery-thumb" type="button" data-image="screenshots/code-explainer-1.png" data-alt-nl="Code-uitlegger met een Python-fragment" data-alt-en="Code explainer with a Python snippet" aria-pressed="false"><img src="screenshots/code-explainer-1.png" alt="" /><span data-nl="Code-uitlegger 1" data-en="Code explainer 1">Code-uitlegger 1</span><b>05</b></button>
-            <button class="gallery-thumb" type="button" data-image="screenshots/code-explainer-2.png" data-alt-nl="Uitgewerkte uitleg van een codefragment" data-alt-en="Detailed explanation of a code snippet" aria-pressed="false"><img src="screenshots/code-explainer-2.png" alt="" /><span data-nl="Code-uitlegger 2" data-en="Code explainer 2">Code-uitlegger 2</span><b>06</b></button>
-          </div>
-          <div class="project-details">
-            <div class="detail-block"><span class="detail-label" data-nl="WAT HET DOET" data-en="WHAT IT DOES">WAT HET DOET</span><p data-nl="Streaming chat, persistent gesprekken, generatiecijfers en een speeltuin om modellen te vergelijken." data-en="Streaming chat, persistent conversations, generation metrics, and a playground for model comparisons.">Streaming chat, persistent gesprekken, generatiecijfers en een speeltuin om modellen te vergelijken.</p></div>
-            <div class="detail-block"><span class="detail-label" data-nl="TECH STACK" data-en="TECH STACK">TECH STACK</span><div class="tag-list"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>SQLite</span><span>Ollama</span><span>uv</span></div></div>
-            <div class="detail-block"><span class="detail-label" data-nl="MIJN ROL" data-en="MY ROLE">MIJN ROL</span><p data-nl="Requirements, architectuur, AI-gestuurde implementatie, integratietests en review." data-en="Requirements, architecture, AI-guided implementation, integration testing, and review.">Requirements, architectuur, AI-gestuurde implementatie, integratietests en review.</p></div>
-          </div>
-        </article>
-      </section>
-
-      <section class="approach-section section-space" id="approach" aria-labelledby="approach-title">
-        <div class="page-wrap">
-          <div class="section-heading">
-            <div><span class="section-index">03 / PROCESS</span><h2 id="approach-title" data-nl="AI doet het werk niet vóór mij." data-en="AI doesn't do the work for me.">AI doet het werk niet vóór mij.</h2></div>
-            <p data-nl="Ik bepaal wat we bouwen, stuur de tools aan en controleer of het resultaat klopt." data-en="I decide what to build, direct the tools, and check whether the result holds up.">Ik bepaal wat we bouwen, stuur de tools aan en controleer of het resultaat klopt.</p>
-          </div>
-          <div class="process-grid">
-            <article class="process-step"><span class="step-index">01</span><div class="step-icon">⌕</div><h3 data-nl="Begrijpen" data-en="Understand">Begrijpen</h3><p data-nl="De vraag scherp krijgen: voor wie is dit, welk probleem lost het op en hoe ziet succes eruit?" data-en="Clarify the problem: who is it for, what should it solve, and what does success look like?">De vraag scherp krijgen: voor wie is dit, welk probleem lost het op en hoe ziet succes eruit?</p><span class="step-connector"></span></article>
-            <article class="process-step"><span class="step-index">02</span><div class="step-icon">⌘</div><h3 data-nl="Vormgeven" data-en="Shape">Vormgeven</h3><p data-nl="Requirements, architectuur en een haalbare eerste versie bepalen vóór er code komt." data-en="Define requirements, architecture, and a sensible first version before writing code.">Requirements, architectuur en een haalbare eerste versie bepalen vóór er code komt.</p><span class="step-connector"></span></article>
-            <article class="process-step"><span class="step-index">03</span><div class="step-icon">⌁</div><h3 data-nl="Bouwen" data-en="Build">Bouwen</h3><p data-nl="Een AI-codeeragent inzetten voor implementatie, met kleine stappen en duidelijke feedback." data-en="Use an AI coding agent to implement in small steps, with clear direction and feedback.">Een AI-codeeragent inzetten voor implementatie, met kleine stappen en duidelijke feedback.</p><span class="step-connector"></span></article>
-            <article class="process-step"><span class="step-index">04</span><div class="step-icon">✓</div><h3 data-nl="Controleren" data-en="Validate">Controleren</h3><p data-nl="Tests draaien, gedrag met echte services controleren, fouten oplossen en documenteren." data-en="Run tests, check behavior against real services, fix issues, and document the result.">Tests draaien, gedrag met echte services controleren, fouten oplossen en documenteren.</p></article>
-          </div>
-          <div class="ai-note"><span class="ai-note-mark">✳</span><p data-nl="ChatGPT hielp bij scope en technische keuzes. OpenAI Codex werkte als codeeragent. Ik stuurde de iteraties, testte de integratie en beoordeelde de code." data-en="ChatGPT helped shape scope and technical decisions. OpenAI Codex acted as the coding agent. I directed iterations, tested the integration, and reviewed the code.">ChatGPT hielp bij scope en technische keuzes. OpenAI Codex werkte als codeeragent. Ik stuurde de iteraties, testte de integratie en beoordeelde de code.</p><span class="ai-note-label">AI-ASSISTED, HUMAN-DIRECTED</span></div>
-        </div>
-      </section>
-
-      <section class="contact-section page-wrap" id="contact">
-        <div class="contact-panel"><div class="contact-orb" aria-hidden="true"><span></span></div><div class="contact-content"><span class="section-index">NEXT / LET'S BUILD</span><h2 data-nl="Een goed idee verdient een werkend prototype." data-en="A good idea deserves a working prototype.">Een goed idee verdient een werkend prototype.</h2><p data-nl="Bekijk de code, stel een vraag of volg waar dit naartoe groeit." data-en="Explore the code, ask a question, or follow where this goes next.">Bekijk de code, stel een vraag of volg waar dit naartoe groeit.</p><a class="button button-light" href="https://github.com/LukaG712/local-ai-control-center" target="_blank" rel="noreferrer"><span data-nl="Open het project op GitHub" data-en="Open the project on GitHub">Open het project op GitHub</span><span aria-hidden="true">↗</span></a></div><div class="contact-index">LET'S<br />MAKE<br />IT REAL.</div></div>
-      </section>
     </main>
 
-    <footer class="site-footer page-wrap"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">builder<span class="brand-period">.</span></span></a><span data-nl="Ontworpen en gebouwd met nieuwsgierigheid." data-en="Designed and built with curiosity.">Ontworpen en gebouwd met nieuwsgierigheid.</span><a href="https://github.com/LukaG712/local-ai-control-center" target="_blank" rel="noreferrer">GITHUB <span aria-hidden="true">↗</span></a><span class="copyright">© <span id="year"></span></span></footer>
+    <footer class="site-footer page-wrap"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">Luka<span class="brand-period">.</span></span></a><span data-nl="Ontworpen en gebouwd met nieuwsgierigheid." data-en="Designed and built with curiosity.">Ontworpen en gebouwd met nieuwsgierigheid.</span><a href="https://github.com/LukaG712" target="_blank" rel="noreferrer">GITHUB <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></a><span class="copyright">© <span id="year"></span></span></footer>
   </body>
 </html>
