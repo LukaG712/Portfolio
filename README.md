@@ -1,45 +1,47 @@
-# AI Builder Portfolio
+# Luka's Portfolio
 
-A responsive portfolio showcasing useful software, selected GitHub projects, and the process behind building them.
+A responsive, bilingual portfolio for Luka, a software builder from Belgium. It features selected projects, an automatically populated GitHub projects page, a dark theme, and a reduced-motion-friendly design.
 
-> Prefer Dutch? See the [Nederlandstalige README](README.nl.md).
+> Lees dit in het Nederlands: [Nederlandstalige README](README.nl.md).
 
 ## Run locally
 
-From the repository root, start a simple static server:
+The site is static and needs no dependency installation or build step. From the repository root, start a local server:
 
 ```powershell
 python -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-Open <http://127.0.0.1:8080> and leave the terminal running while you view the site.
+Open <http://127.0.0.1:8080> and keep the server running while you view the site.
+
+## Features
+
+- English and Dutch content, with the language choice remembered in the browser.
+- Light and dark themes, with support for the system theme preference.
+- Responsive navigation, project search, and scroll-triggered animations that respect reduced-motion preferences.
+- A projects page that fetches public repositories from GitHub. It displays repository descriptions, languages, stars, topics, and update dates.
+
+The projects page uses the GitHub API without a token, so it requires an internet connection and is subject to GitHub's unauthenticated API rate limits. Change the account by editing `githubUsername` in `site/projects.js`.
 
 ## Deploy with Netlify
 
-This repository includes `netlify.toml`, which publishes the static files in `site/`. Import the repository into Netlify and keep the build settings defined by that file. No build command or dependency installation is needed.
-
-## Design system
-
-The static site locally vendors Primer CSS 22.3.2 for GitHub's design tokens and button components, plus `github-markdown-css` 5.9.0 for the project details formatted as a README. Both stylesheets load locally, so the site has no runtime CDN dependency. Their MIT licenses are included beside the stylesheets in `site/vendor/`.
+The included `netlify.toml` sets `site/` as the publish directory. Connect this repository to Netlify and use the settings from that file; no build command or dependency installation is required.
 
 ## Update the content
 
-- `site/index.html` — homepage text and content
-- `site/projects.html` — projects page layout
-- `site/projects.js` — GitHub username and automatic public repository listing
-- `site/styles.css` — visual design and responsive layout
-- `site/script.js` — language toggle, screenshot gallery, and mobile navigation
-- `site/images/luka-profile.jpg` — portrait shown beside the About section
-- `site/screenshots/` — project screenshots, including the homepage preview
+| Path | Purpose |
+| --- | --- |
+| `site/index.html` | Homepage copy, selected projects, and About content |
+| `site/projects.html` | Projects page structure |
+| `site/projects.js` | GitHub repository loading and rendering |
+| `site/script.js` | Homepage interactions, search, navigation, and language selection |
+| `site/theme.js` | Theme selection and scroll progress |
+| `site/styles.css` | Shared design, responsive layout, and animations |
+| `site/images/luka-profile.jpg` | Homepage portrait |
+| `site/vendor/` | Locally hosted Primer and GitHub Markdown stylesheets and their licenses |
 
-Replace the images in `site/screenshots/` using these filenames: `dashboard.png`, `playground-1.png`, `playground-2.png`, `document-qa.png`, `code-explainer-1.png`, and `code-explainer-2.png`.
+The homepage project cards use styled text wordmarks instead of screenshots.
 
-The projects page automatically lists all public repositories owned by the GitHub account set by `githubUsername` at the top of `site/projects.js`. It fetches each repository's name, description, primary language, stars, topics, and last updated date from GitHub, including additional pages when there are more than 100 repositories. Forked and archived public repositories are included. Public repositories and an internet connection are required; no GitHub token is needed.
+## Design system
 
-## Screenshots
-
-![Document Q&A](site/screenshots/document-qa.png)
-
-![Code explainer — screenshot 1](site/screenshots/code-explainer-1.png)
-
-![Code explainer — screenshot 2](site/screenshots/code-explainer-2.png)
+Primer CSS 22.3.2 and `github-markdown-css` 5.9.0 are included locally in `site/vendor/`. Their MIT license files are stored alongside the stylesheets. The site does not load these stylesheets from a CDN.
