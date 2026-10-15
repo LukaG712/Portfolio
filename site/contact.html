@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Get in touch with Luka, a software builder from Belgium." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Contact - Luka</title>
+    <link rel="stylesheet" href="./vendor/primer.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("portfolio-theme");
+          if (t !== "dark" && t !== "light") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.setAttribute("data-color-mode", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "dark" ? "#0d1117" : "#ffffff");
+        } catch (e) {}
+      })();
+    </script>
+    <script src="./theme.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-nl="Naar inhoud" data-en="Skip to content">Skip to content</a>
+    <header class="site-header">
+      <nav class="desktop-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html#top" data-nl="Start" data-en="Home">Home</a>
+        <a href="projects.html" data-nl="Projecten" data-en="Projects">Projects</a>
+        <a href="index.html#approach" data-nl="Aanpak" data-en="Approach">Approach</a>
+        <a href="index.html#about" data-nl="Over mij" data-en="About">About</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-language="nl" aria-pressed="false">NL</button>
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Enable dark mode">
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.25M8 13.25v1.25M14.5 8h-1.25M2.75 8H1.5m11.1-4.6-.88.88m-7.44 7.44-.88.88m9.2 0-.88-.88M3.9 3.4l-.88-.88"></path></svg>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 16 16"><path d="M13.1 10.3A5.8 5.8 0 0 1 5.7 2.9 5.9 5.9 0 1 0 13.1 10.3Z"></path></svg>
+        </button>
+        <a class="contact-link btn btn-primary" href="https://github.com/LukaG712" target="_blank" rel="noreferrer">
+          <span data-nl="GitHub-profiel" data-en="GitHub profile">GitHub profile</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="page-wrap">
+      <section class="hero page-wrap" aria-labelledby="contact-title" style="padding-block: clamp(88px, 10vw, 144px) 50px;">
+        <div class="hero-copy" style="max-width: 620px;">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-nl="CONTACT" data-en="CONTACT">CONTACT</span></span>
+          <h1 id="contact-title"><span data-nl="Stuur een bericht" data-en="Send a message">Send a message</span></h1>
+          <p style="margin-top: 24px; color: var(--muted); font-size: 15px;" data-nl="Vragen, samenwerkingen of gewoon hallo zeggen. Ik reageer zo snel mogelijk." data-en="Questions, collaborations, or just saying hello. I'll reply as soon as I can.">Questions, collaborations, or just saying hello. I'll reply as soon as I can.</p>
+        </div>
+      </section>
+
+      <section class="page-wrap" style="padding-block: 50px var(--section-space);">
+        <form name="contact" netlify data-nl="CONTACT" data-en="CONTACT" style="max-width: 620px;">
+          <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;" data-nl="VERSTUURD VIA NETLIFY" data-en="SENT VIA NETLIFY">SENT VIA NETLIFY</p>
+          <label class="field field-wide"><span>Name <i>Required</i></span><input type="text" name="name" required maxLength="120" placeholder="Your name" /></label>
+          <label class="field field-wide"><span>Email <i>Required</i></span><input type="email" name="email" required maxLength="200" placeholder="you@example.com" /></label>
+          <label class="field field-wide"><span>Subject</span><input type="text" name="subject" maxLength="120" placeholder="What would you like to talk about?" /></label>
+          <label class="field field-wide"><span>Message <i>Required</i></span><textarea name="message" required rows="5" maxLength="2000" placeholder="Tell me more about your project or question…"></textarea></label>
+          <div style="margin-top: 12px;">
+            <button type="submit" class="btn btn-primary"><span data-nl="Verstuur bericht" data-en="Send message">Send message</span></button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer page-wrap"><a class="brand footer-brand" href="index.html#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">Luka<span class="brand-period">.</span></span></a><span data-nl="Ontworpen en gebouwd met nieuwsgierigheid." data-en="Designed and built with curiosity.">Designed and built with curiosity.</span><a href="https://github.com/LukaG712" target="_blank" rel="noreferrer">GITHUB <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></a><span class="copyright">© <span id="year"></span></span></footer>
+  </body>
+</html>

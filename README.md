@@ -20,6 +20,8 @@ Open <http://127.0.0.1:8080> and keep the server running while you view the site
 - Light and dark themes, with support for the system theme preference.
 - Responsive navigation, project search, and scroll-triggered animations that respect reduced-motion preferences.
 - A projects page that fetches public repositories from GitHub. It displays repository descriptions, languages, stars, topics, and update dates.
+- A contact page with Netlify Forms for inquiries.
+- XML sitemap for SEO.
 
 The projects page uses the GitHub API without a token, so it requires an internet connection and is subject to GitHub's unauthenticated API rate limits. Change the account by editing `githubUsername` in `site/projects.js`.
 
@@ -33,6 +35,8 @@ The included `netlify.toml` sets `site/` as the publish directory. Connect this 
 | --- | --- |
 | `site/index.html` | Homepage copy, selected projects, and About content |
 | `site/projects.html` | Projects page structure |
+| `site/contact.html` | Contact page with Netlify Forms |
+| `site/sitemap.xml` | XML sitemap for search engines |
 | `site/projects.js` | GitHub repository loading and rendering |
 | `site/script.js` | Homepage interactions, search, navigation, and language selection |
 | `site/theme.js` | Theme selection and scroll progress |

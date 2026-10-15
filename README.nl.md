@@ -20,6 +20,8 @@ Open <http://127.0.0.1:8080> en laat de server draaien terwijl je de website bek
 - Licht en donker thema, met ondersteuning voor de systeemvoorkeur.
 - Responsieve navigatie, zoeken in projecten en scrollanimaties die de voorkeur voor minder beweging respecteren.
 - Een projectenpagina die openbare GitHub-repositories ophaalt. De pagina toont beschrijvingen, programmeertalen, sterren, onderwerpen en wijzigingsdatums.
+- Een contactpagina met Netlify Forms voor vragen.
+- XML-sitemap voor zoekmachines.
 
 De projectenpagina gebruikt de GitHub API zonder token. Een internetverbinding is dus nodig; de limieten voor niet-geverifieerde API-aanvragen zijn van toepassing. Pas de GitHub-account aan via `githubUsername` bovenaan `site/projects.js`.
 
@@ -33,6 +35,8 @@ Het bestand `netlify.toml` stelt `site/` in als publicatiemap. Koppel deze repos
 | --- | --- |
 | `site/index.html` | Homepage, geselecteerde projecten en Over mij |
 | `site/projects.html` | Structuur van de projectenpagina |
+| `site/contact.html` | Contactpagina met Netlify Forms |
+| `site/sitemap.xml` | XML-sitemap voor zoekmachines |
 | `site/projects.js` | GitHub-repositories ophalen en weergeven |
 | `site/script.js` | Interacties, zoeken, navigatie en taalkeuze op de homepage |
 | `site/theme.js` | Thema en scrollvoortgang |
