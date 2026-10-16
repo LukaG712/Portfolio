@@ -6,6 +6,14 @@
     <meta name="description" content="Get in touch with Luka, a software builder from Belgium." />
     <meta name="theme-color" content="#ffffff" />
     <title>Contact - Luka</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact - Luka" />
+    <meta property="og:description" content="Get in touch with Luka, a software builder from Belgium." />
+    <meta property="og:url" content="https://luka.dev/contact" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Contact - Luka" />
+    <meta name="twitter:description" content="Get in touch with Luka, a software builder from Belgium." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23527344'/><g fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'><line x1='10' y1='22' x2='10' y2='16'/><line x1='16' y1='22' x2='16' y2='12'/><line x1='22' y1='22' x2='22' y2='8'/></g></svg>" type="image/svg+xml" />
     <link rel="stylesheet" href="./vendor/primer.css" />
     <link rel="stylesheet" href="./styles.css" />
     <script>
@@ -23,15 +31,16 @@
       })();
     </script>
     <script src="./theme.js" defer></script>
+    <script src="./contact.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-nl="Naar inhoud" data-en="Skip to content">Skip to content</a>
     <header class="site-header">
       <nav class="desktop-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html#top" data-nl="Start" data-en="Home">Home</a>
-        <a href="projects.html" data-nl="Projecten" data-en="Projects">Projects</a>
         <a href="index.html#approach" data-nl="Aanpak" data-en="Approach">Approach</a>
         <a href="index.html#about" data-nl="Over mij" data-en="About">About</a>
+        <a href="contact.html" aria-current="page" data-nl="Contact" data-en="Contact">Contact</a>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="Language">
@@ -52,28 +61,90 @@
     </header>
 
     <main id="main" class="page-wrap">
-      <section class="hero page-wrap" aria-labelledby="contact-title" style="padding-block: clamp(88px, 10vw, 144px) 50px;">
-        <div class="hero-copy" style="max-width: 620px;">
-          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-nl="CONTACT" data-en="CONTACT">CONTACT</span></span>
-          <h1 id="contact-title"><span data-nl="Stuur een bericht" data-en="Send a message">Send a message</span></h1>
-          <p style="margin-top: 24px; color: var(--muted); font-size: 15px;" data-nl="Vragen, samenwerkingen of gewoon hallo zeggen. Ik reageer zo snel mogelijk." data-en="Questions, collaborations, or just saying hello. I'll reply as soon as I can.">Questions, collaborations, or just saying hello. I'll reply as soon as I can.</p>
+      <section class="hero page-wrap" aria-labelledby="contact-title" style="padding-block: clamp(88px, 10vw, 136px) 36px; min-height: auto;">
+        <div class="hero-copy" style="max-width: 680px;">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-nl="CONTACT & BERICHT" data-en="CONTACT & INQUIRIES">CONTACT & INQUIRIES</span></span>
+          <h1 id="contact-title"><span data-nl="Stuur een bericht." data-en="Send a message.">Send a message.</span></h1>
+          <p class="hero-description" style="max-width: 620px;" data-nl="Vragen over een project, interesse in samenwerking of gewoon even hallo zeggen? Ik reageer zo snel mogelijk." data-en="Questions about a project, ideas for collaboration, or just saying hello? Send a message and I'll get back to you soon.">Questions about a project, ideas for collaboration, or just saying hello? Send a message and I'll get back to you soon.</p>
         </div>
       </section>
 
-      <section class="page-wrap" style="padding-block: 50px var(--section-space);">
-        <form name="contact" netlify data-nl="CONTACT" data-en="CONTACT" style="max-width: 620px;">
-          <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;" data-nl="VERSTUURD VIA NETLIFY" data-en="SENT VIA NETLIFY">SENT VIA NETLIFY</p>
-          <label class="field field-wide"><span>Name <i>Required</i></span><input type="text" name="name" required maxLength="120" placeholder="Your name" /></label>
-          <label class="field field-wide"><span>Email <i>Required</i></span><input type="email" name="email" required maxLength="200" placeholder="you@example.com" /></label>
-          <label class="field field-wide"><span>Subject</span><input type="text" name="subject" maxLength="120" placeholder="What would you like to talk about?" /></label>
-          <label class="field field-wide"><span>Message <i>Required</i></span><textarea name="message" required rows="5" maxLength="2000" placeholder="Tell me more about your project or question…"></textarea></label>
-          <div style="margin-top: 12px;">
-            <button type="submit" class="btn btn-primary"><span data-nl="Verstuur bericht" data-en="Send message">Send message</span></button>
-          </div>
-        </form>
+      <section class="section-space" style="padding-top: 20px; padding-bottom: var(--section-space);">
+        <div class="contact-layout">
+          <form name="contact" method="POST" data-netlify="true" netlify style="width: 100%;">
+            <input type="hidden" name="form-name" value="contact" />
+            <label class="field">
+              <span><span data-nl="Naam" data-en="Name">Name</span> <i data-nl="Verplicht" data-en="Required">Required</i></span>
+              <input type="text" name="name" required maxlength="120" placeholder="Your name" data-placeholder-nl="Jouw naam" data-placeholder-en="Your name" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span><span data-nl="E-mailadres" data-en="Email address">Email address</span> <i data-nl="Verplicht" data-en="Required">Required</i></span>
+              <input type="email" name="email" required maxlength="200" placeholder="you@example.com" data-placeholder-nl="jouwnaam@domein.be" data-placeholder-en="you@example.com" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span><span data-nl="Onderwerp" data-en="Subject">Subject</span></span>
+              <input type="text" name="subject" maxlength="120" placeholder="What is this regarding?" data-placeholder-nl="Waar gaat je vraag over?" data-placeholder-en="What is this regarding?" />
+            </label>
+            <label class="field">
+              <span><span data-nl="Bericht" data-en="Message">Message</span> <i data-nl="Verplicht" data-en="Required">Required</i></span>
+              <textarea id="contact-message" name="message" required rows="6" maxlength="2000" placeholder="Tell me more about your question or project…" data-placeholder-nl="Vertel meer over je project of vraag…" data-placeholder-en="Tell me more about your question or project…"></textarea>
+              <span class="char-counter" id="char-counter">0 / 2000</span>
+            </label>
+            <div style="margin-top: 14px;">
+              <button type="submit" class="btn btn-primary"><span data-nl="Verstuur bericht" data-en="Send message">Send message</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></button>
+            </div>
+          </form>
+
+          <aside class="contact-info-card" aria-label="Direct contact details">
+            <h2 data-nl="Direct contact" data-en="Direct contact">Direct contact</h2>
+            <p data-nl="Je kunt me ook rechtstreeks bereiken of mijn werk volgen via GitHub." data-en="You can also reach out directly or explore my open-source projects on GitHub.">You can also reach out directly or explore my open-source projects on GitHub.</p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div class="contact-detail-copy">
+                  <span class="contact-detail-label" data-nl="LOCATIE" data-en="LOCATION">LOCATION</span>
+                  <span class="contact-detail-value" data-nl="Lint, Antwerpen, België" data-en="Lint, Antwerp, Belgium">Lint, Antwerp, Belgium</span>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </div>
+                <div class="contact-detail-copy">
+                  <span class="contact-detail-label" data-nl="GITHUB REPOSITORIES" data-en="GITHUB REPOSITORIES">GITHUB REPOSITORIES</span>
+                  <a class="contact-detail-value text-link" href="https://github.com/LukaG712" target="_blank" rel="noreferrer">github.com/LukaG712</a>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="contact-detail-copy">
+                  <span class="contact-detail-label" data-nl="REACTIETIJD" data-en="RESPONSE TIME">RESPONSE TIME</span>
+                  <span class="contact-detail-value" data-nl="Binnen 24–48 uur" data-en="Within 24–48 hours">Within 24–48 hours</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-nl="Beschikbaar voor nieuwe projecten" data-en="Open to new projects & roles">Open to new projects & roles</span>
+            </div>
+          </aside>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer page-wrap"><a class="brand footer-brand" href="index.html#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">Luka<span class="brand-period">.</span></span></a><span data-nl="Ontworpen en gebouwd met nieuwsgierigheid." data-en="Designed and built with curiosity.">Designed and built with curiosity.</span><a href="https://github.com/LukaG712" target="_blank" rel="noreferrer">GITHUB <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"></path></svg></a><span class="copyright">© <span id="year"></span></span></footer>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" data-nl-label="Naar boven" data-en-label="Back to top">
+      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 13.5V2.5M3.5 7 8 2.5 12.5 7"></path></svg>
+    </button>
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
   </body>
 </html>

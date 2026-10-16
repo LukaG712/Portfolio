@@ -36,6 +36,7 @@ The included `netlify.toml` sets `site/` as the publish directory. Connect this 
 | `site/index.html` | Homepage copy, selected projects, and About content |
 | `site/projects.html` | Projects page structure |
 | `site/contact.html` | Contact page with Netlify Forms |
+| `site/contact.js` | Contact page form interactions and language switching |
 | `site/sitemap.xml` | XML sitemap for search engines |
 | `site/projects.js` | GitHub repository loading and rendering |
 | `site/script.js` | Homepage interactions, search, navigation, and language selection |

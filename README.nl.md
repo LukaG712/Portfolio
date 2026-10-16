@@ -36,6 +36,7 @@ Het bestand `netlify.toml` stelt `site/` in als publicatiemap. Koppel deze repos
 | `site/index.html` | Homepage, geselecteerde projecten en Over mij |
 | `site/projects.html` | Structuur van de projectenpagina |
 | `site/contact.html` | Contactpagina met Netlify Forms |
+| `site/contact.js` | Formulierinteracties en taalkeuze op de contactpagina |
 | `site/sitemap.xml` | XML-sitemap voor zoekmachines |
 | `site/projects.js` | GitHub-repositories ophalen en weergeven |
 | `site/script.js` | Interacties, zoeken, navigatie en taalkeuze op de homepage |
