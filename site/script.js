@@ -19,7 +19,7 @@ let githubRepos = [];
 // GitHub username and API config
 const GITHUB_USERNAME = "LukaG712";
 const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&direction=desc&type=owner`;
-const CACHE_KEY = "github-repos-cache";
+const CACHE_KEY = "github-repos-cache-v2";
 const CACHE_DURATION = 3600000; // 1 hour
 
 // Pinned repos in the order set on the GitHub profile
@@ -142,12 +142,12 @@ const CUSTOM_BANNERS = {
     artClass: "local-ai-art",
     wordmarkClass: "local-ai-wordmark",
     captionClass: "local-ai-art-caption",
-    wordmark: "local ai<span>.</span>",
+    wordmark: "neo<span>.</span>",
     labelNl: "LOKAAL · PRIVÉ · OPEN SOURCE",
     labelEn: "LOCAL · PRIVATE · OPEN SOURCE",
     captionNl: "PRIVÉ CHATS EN MODELVERGELIJKING, OP JE EIGEN MACHINE.",
     captionEn: "PRIVATE CHATS AND MODEL COMPARISON, ON YOUR OWN MACHINE.",
-    title: "Local AI Control Center",
+    title: "Neo",
     categoryLabelNl: "LOKALE WEBAPP",
     categoryLabelEn: "LOCAL WEB APP",
     descriptionNl: "Een lokaal dashboard voor gesprekken met Ollama-modellen en het vergelijken van antwoorden.",
