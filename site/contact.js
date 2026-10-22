@@ -144,69 +144,49 @@ if (backToTopBtn) {
   });
 }
 
-// Contact form submission with success feedback
+// Contact form submission - let Netlify handle it natively
 const contactForm = document.querySelector('form[name="contact"]');
 if (contactForm) {
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  contactForm.addEventListener("submit", (event) => {
     const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
     const lang = document.documentElement.lang;
     const submittingText = lang === "nl" ? "Versturen…" : "Sending…";
-    const successText = lang === "nl" ? "✓ Verstuurd!" : "✓ Sent!";
-    const resetText = lang === "nl" ? "Opnieuw versturen" : "Send again";
 
-    // Show submitting state
+    // Disable button to prevent double-submit
     submitBtn.disabled = true;
     submitBtn.innerHTML = submittingText;
 
-    try {
-      const formData = new FormData(contactForm);
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString(),
-      });
-
-      if (response.ok) {
-        // Success state
-        submitBtn.innerHTML = successText;
-        submitBtn.style.background = "var(--green)";
-        submitBtn.style.borderColor = "var(--green)";
-        submitBtn.style.color = "#fff";
-        contactForm.reset();
-        if (charCounter) charCounter.textContent = "0 / 2000";
-
-        // Reset after delay
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = resetText;
-          submitBtn.style.background = "";
-          submitBtn.style.borderColor = "";
-          submitBtn.style.color = "";
-        }, 3000);
-      } else {
-        throw new Error("Server error");
-      }
-    } catch {
-      // Fallback: Netlify handles the form natively, show success anyway
-      submitBtn.innerHTML = successText;
-      submitBtn.style.background = "var(--green)";
-      submitBtn.style.borderColor = "var(--green)";
-      submitBtn.style.color = "#fff";
-      contactForm.reset();
-      if (charCounter) charCounter.textContent = "0 / 2000";
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = resetText;
-        submitBtn.style.background = "";
-        submitBtn.style.borderColor = "";
-        submitBtn.style.color = "";
-      }, 3000);
-    }
+    // Let the form submit naturally to Netlify
+    // Netlify will handle the redirect after successful submission
   });
 }
+
+// Show success message if redirected back by Netlify after successful submission
+(function showNetlifySuccess() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("netlify-success") === "true") {
+    const lang = document.documentElement.lang;
+    const successMessage = lang === "nl" 
+      ? "Bedankt voor je bericht! Ik neem zo snel mogelijk contact met je op."
+      : "Thanks for your message! I'll get back to you soon.";
+    
+    // Create and show success banner
+    const banner = document.createElement("div");
+    banner.className = "netlify-success-banner";
+    banner.setAttribute("role", "alert");
+    banner.style.cssText = "background:var(--green);color:#fff;padding:16px 24px;margin-bottom:24px;border-radius:8px;font-weight:500;text-align:center;";
+    banner.textContent = successMessage;
+    
+    const formContainer = contactForm?.parentElement;
+    if (formContainer && contactForm) {
+      formContainer.insertBefore(banner, contactForm);
+    }
+    
+    // Clear the success parameter from URL
+    const newUrl = window.location.pathname;
+    window.history.replaceState({}, document.title, newUrl);
+  }
+})();
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 let initialLanguage = "en";

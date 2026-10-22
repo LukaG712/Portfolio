@@ -18,7 +18,7 @@ let githubRepos = [];
 
 // GitHub username and API config
 const GITHUB_USERNAME = "LukaG712";
-const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&direction=desc&type=owner`;
+const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
 const CACHE_KEY = "github-repos-cache";
 const CACHE_DURATION = 3600000; // 1 hour
 
@@ -62,7 +62,7 @@ function getLanguageDotClass(language) {
   return LANGUAGE_DOT_MAP[language.toLowerCase()] || "";
 }
 
-// Fetch repos from GitHub API with localStorage caching
+// Fetch pinned repos from GitHub GraphQL API with localStorage caching
 async function fetchGitHubRepos() {
   // Try cached data first
   try {
@@ -77,19 +77,75 @@ async function fetchGitHubRepos() {
     // Cache unavailable, continue to API fetch
   }
 
-  // Fetch from API
+  // Fetch pinned items from GitHub GraphQL API
+  const query = `{
+    user(login: "${GITHUB_USERNAME}") {
+      pinnedItems(first: 6, types: REPOSITORY) {
+        nodes {
+          ... on Repository {
+            name
+            nameWithOwner
+            description
+            url
+            html_url: url
+            homepageUrl
+            languages(first: 1) {
+              nodes {
+                name
+              }
+            }
+            stargazers {
+              totalCount
+            }
+            forks {
+              totalCount
+            }
+            createdAt
+            updatedAt
+          }
+        }
+      }
+    }
+  }`;
+
   try {
-    const response = await fetch(GITHUB_API_URL);
+    const response = await fetch(GITHUB_GRAPHQL_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/vnd.github.v4+json"
+      },
+      body: JSON.stringify({ query })
+    });
+
     if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
-    const repos = await response.json();
-    
+    const result = await response.json();
+
+    if (result.errors && result.errors.length > 0) {
+      throw new Error(`GraphQL error: ${result.errors[0].message}`);
+    }
+
+    // Transform GraphQL response to match the shape expected by the rest of the code
+    const repos = (result.data?.user?.pinnedItems?.nodes || []).map(node => ({
+      name: node.name,
+      description: node.description || "",
+      html_url: node.html_url,
+      homepage_url: node.homepageUrl || null,
+      language: node.languages?.nodes?.[0]?.name || null,
+      stargazers_count: node.stargazers?.totalCount || 0,
+      forks_count: node.forks?.totalCount || 0,
+      created_at: node.createdAt,
+      updated_at: node.updatedAt,
+      topics: [],
+    }));
+
     // Cache the result
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify({ data: repos, timestamp: Date.now() }));
     } catch {
       // Storage unavailable
     }
-    
+
     return repos;
   } catch (error) {
     console.warn("Failed to fetch GitHub repos:", error);

@@ -137,12 +137,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .project-art-label { position: absolute; top: 18px; left: 20px; color: #667268; font: 9px var(--mono); letter-spacing: .08em; }
 .troved-wordmark { color: #203b2c; font-size: clamp(52px, 7vw, 82px); font-weight: 650; letter-spacing: -.085em; line-height: 1; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
 .troved-card:hover .troved-wordmark { transform: translateY(-3px) scale(1.025); }
-.troved-wordmark span { color: #709b66; }
+.troved-wordmark span { color: inherit; }
 .troved-art-caption { max-width: 180px; margin-top: 13px; color: #657267; font: 9px var(--mono); letter-spacing: .07em; line-height: 1.6; }
 .local-ai-art { flex-direction: column; align-items: flex-start; padding: 30px; background: #141713; }
 .local-ai-wordmark { color: #eef2ea; font-size: clamp(44px, 5.6vw, 72px); font-weight: 650; letter-spacing: -.085em; line-height: 1; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
 .local-ai-card:hover .local-ai-wordmark { transform: translateY(-3px) scale(1.025); }
-.local-ai-wordmark span { color: #8bc784; }
+.local-ai-wordmark span { color: inherit; }
 .local-ai-art-caption { max-width: 200px; margin-top: 13px; color: #9aa79b; font: 9px var(--mono); letter-spacing: .07em; line-height: 1.6; }
 .local-ai-art .project-art-label { top: auto; left: auto; right: 14px; bottom: 12px; padding: 6px 8px; border: 1px solid #ffffff2b; border-radius: 4px; color: #f2f4f0; background: #141713bf; font-size: 8px; }
 .home-project-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px 25px 27px; border-top: 1px solid var(--line); }
@@ -174,7 +174,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   transition: transform .55s cubic-bezier(.2,.75,.25,1);
 }
 .home-project-card:hover .auto-wordmark { transform: translateY(-3px) scale(1.025); }
-.auto-wordmark span { color: var(--green); }
+.auto-wordmark span { color: inherit; }
 .auto-caption {
   max-width: 220px;
   margin-top: 13px;
@@ -210,7 +210,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   transition: transform .55s cubic-bezier(.2,.75,.25,1);
 }
 .home-project-card:hover .repo-wordmark { transform: translateY(-3px) scale(1.025); }
-.generic-repo-art .repo-wordmark span { color: var(--green); }
+.generic-repo-art .repo-wordmark span { color: inherit; }
 .generic-repo-art .repo-stars {
   margin-top: 8px;
   color: var(--muted);
@@ -499,7 +499,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 [data-theme="dark"] .project-art-label,
 [data-theme="dark"] .troved-art-caption { color: #a7b6a8; }
 [data-theme="dark"] .troved-wordmark { color: #d7e8d8; }
-[data-theme="dark"] .troved-wordmark span { color: #8bc784; }
+[data-theme="dark"] .troved-wordmark span { color: inherit; }
 [data-theme="dark"] .process-grid { border-color: #30363d; }
 [data-theme="dark"] .step-connector { background: #7ee78745; }
 [data-theme="dark"] .ai-note { border-color: #7ee78736; background: #161f1a; }
@@ -746,11 +746,11 @@ body,
 [data-theme="dark"] .troved-art { background: linear-gradient(140deg, #1b2b23, #1a211e 62%, #222c24); }
 [data-theme="dark"] .swapspec-art { background: linear-gradient(140deg, #241c16, #1d1814 62%, #28201a); }
 [data-theme="dark"] .swapspec-wordmark { color: #ebdcd1; }
-[data-theme="dark"] .swapspec-wordmark span { color: #e59866; }
+[data-theme="dark"] .swapspec-wordmark span { color: inherit; }
 [data-theme="dark"] .swapspec-art-caption { color: #bcaaa0; }
 [data-theme="dark"] .netcheck-art { background: linear-gradient(140deg, #141f2d, #121822 62%, #182535); }
 [data-theme="dark"] .netcheck-wordmark { color: #dce4f1; }
-[data-theme="dark"] .netcheck-wordmark span { color: #64a3e8; }
+[data-theme="dark"] .netcheck-wordmark span { color: inherit; }
 [data-theme="dark"] .netcheck-art-caption { color: #9eb0c6; }
 [data-theme="dark"] .repo-card:hover,
 [data-theme="dark"] .home-project-card:hover { border-color: #53615a !important; }
@@ -771,7 +771,7 @@ body,
   transition: transform .55s cubic-bezier(.2,.75,.25,1);
 }
 .swapspec-card:hover .swapspec-wordmark { transform: translateY(-3px) scale(1.025); }
-.swapspec-wordmark span { color: #c4763b; }
+.swapspec-wordmark span { color: inherit; }
 .swapspec-art-caption {
   max-width: 210px;
   margin-top: 13px;
@@ -796,7 +796,7 @@ body,
   transition: transform .55s cubic-bezier(.2,.75,.25,1);
 }
 .netcheck-card:hover .netcheck-wordmark { transform: translateY(-3px) scale(1.025); }
-.netcheck-wordmark span { color: #4384d2; }
+.netcheck-wordmark span { color: inherit; }
 .netcheck-art-caption {
   max-width: 210px;
   margin-top: 13px;
