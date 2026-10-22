@@ -18,9 +18,12 @@ let githubRepos = [];
 
 // GitHub username and API config
 const GITHUB_USERNAME = "LukaG712";
-const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
+const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&direction=desc&type=owner`;
 const CACHE_KEY = "github-repos-cache";
 const CACHE_DURATION = 3600000; // 1 hour
+
+// Pinned repos in the order set on the GitHub profile
+const PINNED_REPOS = ["Evershade", "Neo", "Trinity"];
 
 // Language to CSS dot class mapping
 const LANGUAGE_DOT_MAP = {
@@ -62,7 +65,7 @@ function getLanguageDotClass(language) {
   return LANGUAGE_DOT_MAP[language.toLowerCase()] || "";
 }
 
-// Fetch pinned repos from GitHub GraphQL API with localStorage caching
+// Fetch repos from GitHub API, filter to pinned only, and order by pinned list
 async function fetchGitHubRepos() {
   // Try cached data first
   try {
@@ -77,67 +80,22 @@ async function fetchGitHubRepos() {
     // Cache unavailable, continue to API fetch
   }
 
-  // Fetch pinned items from GitHub GraphQL API
-  const query = `{
-    user(login: "${GITHUB_USERNAME}") {
-      pinnedItems(first: 6, types: REPOSITORY) {
-        nodes {
-          ... on Repository {
-            name
-            nameWithOwner
-            description
-            url
-            html_url: url
-            homepageUrl
-            languages(first: 1) {
-              nodes {
-                name
-              }
-            }
-            stargazers {
-              totalCount
-            }
-            forks {
-              totalCount
-            }
-            createdAt
-            updatedAt
-          }
-        }
-      }
-    }
-  }`;
-
   try {
-    const response = await fetch(GITHUB_GRAPHQL_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/vnd.github.v4+json"
-      },
-      body: JSON.stringify({ query })
+    const response = await fetch(GITHUB_API_URL);
+    if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
+    const allRepos = await response.json();
+
+    // Filter to only pinned repos and order them by the pinned list
+    const pinnedMap = new Map();
+    allRepos.forEach(repo => {
+      if (PINNED_REPOS.includes(repo.name)) {
+        pinnedMap.set(repo.name, repo);
+      }
     });
 
-    if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
-    const result = await response.json();
-
-    if (result.errors && result.errors.length > 0) {
-      throw new Error(`GraphQL error: ${result.errors[0].message}`);
-    }
-
-    // Transform GraphQL response to match the shape expected by the rest of the code
-    const repos = (result.data?.user?.pinnedItems?.nodes || []).map(node => ({
-      name: node.name,
-      description: node.description || "",
-      html_url: node.html_url,
-      homepage_url: node.homepageUrl || null,
-      language: node.languages?.nodes?.[0]?.name || null,
-      stargazers_count: node.stargazers?.totalCount || 0,
-      forks_count: node.forks?.totalCount || 0,
-      created_at: node.createdAt,
-      updated_at: node.updatedAt,
-      topics: [],
-    }));
+    const repos = PINNED_REPOS
+      .filter(name => pinnedMap.has(name))
+      .map(name => pinnedMap.get(name));
 
     // Cache the result
     try {
@@ -163,23 +121,23 @@ async function fetchGitHubRepos() {
 
 // Custom banner configurations for known projects
 const CUSTOM_BANNERS = {
-  "troved": {
+  "trinity": {
     cardClass: "troved-card",
     artClass: "troved-art",
     wordmarkClass: "troved-wordmark",
     captionClass: "troved-art-caption",
-    wordmark: "troved<span>.</span>",
+    wordmark: "trinity<span>.</span>",
     labelNl: "PERSOONLIJK PROJECT",
     labelEn: "PERSONAL PROJECT",
     captionNl: "BEWAAR ALLES WAT JE GRAAG WILT, OP ÉÉN PLEK.",
     captionEn: "KEEP THE THINGS YOU LOVE, IN ONE PLACE.",
-    title: "Troved",
+    title: "Trinity",
     categoryLabelNl: "WEB APP",
     categoryLabelEn: "WEB APP",
     descriptionNl: "Een overzichtelijke plek om verlanglijstjes te organiseren, cadeaus bij te houden en wensen te delen.",
     descriptionEn: "A simple, thoughtful place to organize wishlists, track gift ideas, and share items.",
   },
-  "local-ai-control-center": {
+  "neo": {
     cardClass: "local-ai-card",
     artClass: "local-ai-art",
     wordmarkClass: "local-ai-wordmark",
@@ -194,38 +152,6 @@ const CUSTOM_BANNERS = {
     categoryLabelEn: "LOCAL WEB APP",
     descriptionNl: "Een lokaal dashboard voor gesprekken met Ollama-modellen en het vergelijken van antwoorden.",
     descriptionEn: "A local dashboard for chatting with Ollama models and comparing responses.",
-  },
-  "swapspec": {
-    cardClass: "swapspec-card",
-    artClass: "swapspec-art",
-    wordmarkClass: "swapspec-wordmark",
-    captionClass: "swapspec-art-caption",
-    wordmark: "swapspec<span>.</span>",
-    labelNl: "PLANNER & TOOL",
-    labelEn: "PLANNER & TOOL",
-    captionNl: "BEREKEN MOTORCOMPATIBILITEIT EN ONDERDELENLIJSTEN.",
-    captionEn: "EVALUATE ENGINE COMPATIBILITY AND CONVERSION PARTS.",
-    title: "SwapSpec",
-    categoryLabelNl: "WEB TOOL",
-    categoryLabelEn: "WEB TOOL",
-    descriptionNl: "Een interactieve planner om compatibiliteit van motorwissels, transmissies en benodigde adapters te bepalen.",
-    descriptionEn: "An interactive tool for calculating engine swap compatibility, transmissions, and required conversion parts.",
-  },
-  "netcheck": {
-    cardClass: "netcheck-card",
-    artClass: "netcheck-art",
-    wordmarkClass: "netcheck-wordmark",
-    captionClass: "netcheck-art-caption",
-    wordmark: "netcheck<span>.</span>",
-    labelNl: "DIAGNOSTIEK · NETWERK",
-    labelEn: "DIAGNOSTICS · NETWORK",
-    captionNl: "SNELLE CONNECTIVITEITSTESTS EN LATENTIE-ANALYSE.",
-    captionEn: "FAST CONNECTIVITY PROBES AND LATENCY ANALYSIS.",
-    title: "NetCheck",
-    categoryLabelNl: "DIAGNOSTIEK",
-    categoryLabelEn: "DIAGNOSTICS",
-    descriptionNl: "Een lichte suite voor netwerkdiagnose, automatische connectiviteitstests en latentiemetingen.",
-    descriptionEn: "A lightweight network diagnostics suite for connectivity probing, DNS verification, and latency tracking.",
   },
 };
 
