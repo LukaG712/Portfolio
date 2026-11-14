@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "node build-netlify.js"
+  publish = "site"
   functions = "netlify/functions"
 
 [[redirects]]
