@@ -1,2 +1,18 @@
 [build]
-  publish = "site"
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/pinned-repos"
+  to = "/.netlify/functions/pinned-repos"
+  status = 200
+
+[[redirects]]
+  from = "/api/github-contributions"
+  to = "/.netlify/functions/github-contributions"
+  status = 200
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

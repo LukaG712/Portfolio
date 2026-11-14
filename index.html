@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Luka Gosseye, Application and Data Management in Lint, Belgium. Local-first software in TypeScript and Python alongside hospital IT helpdesk experience."
+    />
+    <meta name="theme-color" content="#020202" />
+    <title>Luka Gosseye — Software Builder &amp; IT Specialist</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Luka Gosseye — Software Builder &amp; IT Specialist" />
+    <meta
+      property="og:description"
+      content="Minimalist monochrome portfolio, interactive workspace, terminal, and CV dossier of Luka Gosseye."
+    />
+    <meta property="og:image" content="./images/luka-profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luka Gosseye — Software Builder &amp; IT Specialist" />
+    <meta
+      name="twitter:description"
+      content="Minimalist monochrome portfolio, interactive workspace, terminal, and CV dossier of Luka Gosseye."
+    />
+    <meta name="twitter:image" content="./images/luka-profile.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230A0A0A'/><rect x='2' y='2' width='28' height='28' rx='2' fill='none' stroke='%23FAFAFA' stroke-width='1.5'/><circle cx='16' cy='16' r='5' fill='%23FAFAFA'/></svg>"
+      type="image/svg+xml"
+    />
+    <link rel="preload" href="./fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Luka Gosseye",
+        "birthDate": "2007-12-11",
+        "email": "mailto:gosseyeluka@gmail.com",
+        "url": "https://luka-gosseye.netlify.app",
+        "sameAs": ["https://github.com/LukaG712"],
+        "jobTitle": "Software Builder & IT Specialist",
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Campus Sint-Ursula, Lier"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Pastoor Eykenslaan 34",
+          "postalCode": "2547",
+          "addressLocality": "Lint",
+          "addressRegion": "Antwerp",
+          "addressCountry": "BE"
+        },
+        "knowsLanguage": ["Dutch", "English", "French"],
+        "knowsAbout": [
+          "TypeScript",
+          "JavaScript",
+          "Python",
+          "React",
+          "Next.js",
+          "FastAPI",
+          "Node.js",
+          "Docker",
+          "SQLite",
+          "Local AI",
+          "IT Helpdesk Support",
+          "Device Provisioning"
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("luka-bw-theme");
+          if (t !== "light" && t !== "dark") t = "dark";
+          document.documentElement.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#FAFAFA" : "#020202");
+          var lang = localStorage.getItem("luka-bw-lang");
+          if (lang === "nl" || lang === "en") document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261114k" />
+    <script src="./script.js?v=20261114k" defer></script>
+  </head>
+  <body>
+    <canvas id="edoardo-dither-bg" class="edoardo-dither-bg" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main" data-en="Skip to content" data-nl="Ga naar inhoud">Skip to content</a>
+
+    <!-- TOP BAR INSPIRED BY EDOARDO LUNARDI (12-COL, 44PX, AVATAR + NAV + SHORTCUT KEYS + PING + CLOCK) -->
+    <header class="edoardo-topbar">
+      <div class="topbar-left">
+        <a class="topbar-brand" href="#top" draggable="false">
+          <img
+            src="./images/luka-profile.jpg"
+            alt="Luka Gosseye"
+            width="18"
+            height="18"
+            class="topbar-avatar"
+          />
+          <span class="topbar-name">Luka Gosseye</span>
+        </a>
+      </div>
+
+      <div class="topbar-right-wrap">
+        <nav class="topbar-nav" id="site-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="#top" data-nav="top" data-odometer data-en="Home" data-nl="Start">Home</a></li>
+            <li><a href="#works" data-nav="works" data-odometer data-en="Works" data-nl="Werk">Works</a></li>
+            <li><a href="#architecture" data-nav="architecture" data-odometer data-en="Architecture" data-nl="Architectuur">Architecture</a></li>
+            <li><a href="#dossier" data-nav="dossier" data-odometer data-en="Dossier" data-nl="Dossier">Dossier</a></li>
+            <li><a href="#faq" data-nav="faq" data-odometer data-en="FAQ" data-nl="FAQ">FAQ</a></li>
+            <li><a href="#contact" data-nav="contact" data-odometer data-en="Contact" data-nl="Contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="topbar-telemetry">
+          <button
+            type="button"
+            class="tele-btn"
+            id="top-email-btn"
+            title="Copy gosseyeluka@gmail.com (press E)"
+            aria-label="Copy email address"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1.5" y="3" width="13" height="10" rx="1.5"></rect>
+              <path d="m2 4 6 4.5L14 4"></path>
+            </svg>
+            <kbd>E</kbd>
+            <span class="tele-label" data-en="Email" data-nl="E-mail">Email</span>
+          </button>
+
+          <button
+            type="button"
+            class="tele-btn"
+            id="top-lang-btn"
+            title="Switch language NL / EN (press L)"
+            aria-label="Switch language"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6"></circle>
+              <path d="M2 8h12M8 2a9.5 9.5 0 0 1 0 12M8 2a9.5 9.5 0 0 0 0 12"></path>
+            </svg>
+            <kbd>L</kbd>
+            <span class="tele-label" id="lang-badge-text">EN</span>
+          </button>
+
+          <button
+            type="button"
+            class="tele-btn"
+            id="top-theme-btn"
+            title="Toggle Dark / Light monochrome theme (press T)"
+            aria-label="Toggle color theme"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5"></circle>
+              <path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5Z" fill="currentColor"></path>
+            </svg>
+            <kbd>T</kbd>
+            <span class="tele-label" id="theme-badge-text">DARK</span>
+          </button>
+
+          <button
+            type="button"
+            class="tele-btn"
+            id="top-sound-btn"
+            title="Toggle UI sound (press M)"
+            aria-label="Toggle UI sound"
+            aria-pressed="true"
+          >
+            <svg class="sound-icon-on" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 6h2.8L8.5 3v10L4.8 10H2z"></path>
+              <path d="M10.8 5.5a3.5 3.5 0 0 1 0 5M12.8 3.7a6 6 0 0 1 0 8.6"></path>
+            </svg>
+            <svg class="sound-icon-off" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 6h2.8L8.5 3v10L4.8 10H2z"></path>
+              <path d="m11 6 3.5 4m0-4L11 10"></path>
+            </svg>
+            <kbd>M</kbd>
+            <span class="tele-label" id="sound-badge-text" data-en="Sound" data-nl="Geluid">Sound</span>
+          </button>
+
+          <button
+            type="button"
+            class="tele-btn"
+            id="cmd-trigger"
+            title="Open Command Palette (press K or Ctrl+K)"
+            aria-label="Open command palette"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="6.8" cy="6.8" r="4.3"></circle>
+              <path d="m10.2 10.2 3.5 3.5"></path>
+            </svg>
+            <kbd>K</kbd>
+            <span class="tele-label" data-en="Search" data-nl="Zoek">Search</span>
+          </button>
+
+          <div class="tele-status" aria-label="Availability status">
+            <span class="ping-wrap" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-core"></span>
+            </span>
+            <span class="tele-mono-text" data-en="AVAILABLE" data-nl="BESCHIKBAAR">AVAILABLE</span>
+          </div>
+
+          <div class="tele-clock" id="local-clock" title="Local time in Lint, Belgium (Europe/Brussels)">
+            <span>--:--:--</span>
+            <span class="tele-loc">[LINT]</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="topbar-mobile-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span data-en="Menu" data-nl="Menu">Menu</span>
+      </button>
+    </header>
+
+    <main id="main">
+      <!-- HERO SPLIT STAGE WITH CONTENT-ARCHITECTURE TAKEOVER + SPIRAL CANVAS -->
+      <section class="hero-takeover-wrapper" id="top" aria-labelledby="hero-title">
+        <div class="hero-sticky-stage" id="hero-stage">
+          <!-- LEFT COLUMN: EDITORIAL COPY -->
+          <div class="hero-copy-col" id="hero-copy-col">
+            <h1 id="hero-title" class="hero-headline reveal-3d" data-en="Local-first software and developer tools, built in Lint." data-nl="Local-first software en developer tools, gebouwd in Lint.">
+              Local-first software and developer tools, built in Lint.
+            </h1>
+
+            <p
+              class="hero-subcopy"
+              data-en="I'm Luka Gosseye, trained in Application &amp; Data Management at Campus Sint-Ursula Lier. I build privacy-focused workspaces, web archivers, and practical apps in TypeScript and Python: Neo, Trinity, CortexMD, and Mimic."
+              data-nl="Ik ben Luka Gosseye, opgeleid in Applicatie- en Databeheer op Campus Sint-Ursula Lier. Ik bouw privacyvriendelijke werkruimtes, web-archivers en praktische apps in TypeScript en Python: Neo, Trinity, CortexMD en Mimic."
+            >
+              I'm Luka Gosseye, trained in Application &amp; Data Management at Campus Sint-Ursula Lier. I build privacy-focused workspaces, web archivers, and practical apps in TypeScript and Python: Neo, Trinity, CortexMD, and Mimic.
+            </p>
+
+            <div class="hero-cta-group">
+              <a class="ca-ticket-btn" href="#works">
+                <span class="btn-label" data-odometer data-en="EXPLORE WORKS" data-nl="BEKIJK WERK">EXPLORE WORKS</span>
+                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <a class="ca-ghost-btn" href="#dossier">
+                <span class="btn-label" data-odometer data-en="READ DOSSIER" data-nl="BEKIJK CV DOSSIER">READ DOSSIER</span>
+                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </a>
+            </div>
+
+
+
+            <div class="hero-scroll-cue" aria-hidden="true">
+              <span class="scroll-ring-dot"></span>
+              <span data-en="SCROLL TO DIVE IN" data-nl="SCROLL OM TE VERKENNEN">SCROLL TO DIVE IN</span>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: KINETIC CONCENTRIC SPIRAL CANVAS (CONTENT ARCHITECTURE INSPIRED) -->
+          <figure class="hero-spiral-col" id="hero-spiral-col">
+            <div class="spiral-stage-inner">
+              <canvas id="spiral-canvas" aria-label="Interactive concentric kinetic typography spiral"></canvas>
+            </div>
+
+            <div class="spiral-hud-tl">
+              <button type="button" class="spiral-hold-pill" id="spiral-hold-pill">
+                <span class="hold-pill-led" aria-hidden="true"></span>
+                <span class="hold-pill-text" data-en="CLICK &amp; HOLD" data-nl="KLIK &amp; HOUD VAST">CLICK &amp; HOLD</span>
+                <span class="hold-pill-tag" aria-hidden="true">HOLD</span>
+              </button>
+            </div>
+
+            <div class="spiral-specimen-card">
+              <img
+                src="./images/luka-profile.jpg"
+                alt="Monochrome portrait of Luka Gosseye"
+                data-alt-en="Monochrome portrait of Luka Gosseye"
+                data-alt-nl="Zwart-wit portret van Luka Gosseye"
+                class="specimen-photo"
+                fetchpriority="high"
+              />
+              <div class="specimen-meta">
+                <strong>LUKA GOSSEYE</strong>
+                <span>*11/12/2007 · 2547 LINT</span>
+                <span data-en="SOFTWARE &amp; DATA SYSTEMS" data-nl="SOFTWARE &amp; DATASYSTEMEN">SOFTWARE &amp; DATA SYSTEMS</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+
+      <!-- SECTION 01: XAI-BOT EXPANDING PILLS + INTERACTIVE WORKSPACE + PINNED REPOS -->
+      <section class="section-shell border-bottom" id="works" aria-labelledby="works-title">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="works-title" class="display-h2" data-en="Pinned software builds" data-nl="Vastgezette softwareprojecten">
+              Pinned software builds
+            </h2>
+            <p
+              class="section-lead"
+              data-en="Synced with my pinned GitHub repositories on github.com/LukaG712 (up to 6 pinned projects). Inspect architecture diagrams, execution traces, and live deployments."
+              data-nl="Gesynchroniseerd met mijn vastgezette GitHub-repositories op github.com/LukaG712 (tot 6 projecten). Bekijk architectuurschema's, uitvoeringstraces en live-versies."
+            >
+              Synced with my pinned GitHub repositories on github.com/LukaG712 (up to 6 pinned projects). Inspect architecture diagrams, execution traces, and live deployments.
+            </p>
+          </div>
+
+          <!-- XAI BOT EXPANDING PILL SWITCHER (PINNED REPOSITORIES ONLY) -->
+          <div class="xai-pill-bar" id="xai-pill-bar" role="tablist" aria-label="Pinned Repository Switcher">
+            <button type="button" class="xai-pill is-active" role="tab" aria-selected="true" data-pill-item="Neo">
+              <span class="pill-indicator" aria-hidden="true"><span class="pill-dot"></span></span>
+              <span>Neo</span>
+            </button>
+            <button type="button" class="xai-pill" role="tab" aria-selected="false" data-pill-item="Trinity">
+              <span class="pill-indicator" aria-hidden="true"><span class="pill-dot"></span></span>
+              <span>Trinity</span>
+            </button>
+            <button type="button" class="xai-pill" role="tab" aria-selected="false" data-pill-item="CortexMD">
+              <span class="pill-indicator" aria-hidden="true"><span class="pill-dot"></span></span>
+              <span>CortexMD</span>
+            </button>
+            <button type="button" class="xai-pill" role="tab" aria-selected="false" data-pill-item="Mimic">
+              <span class="pill-indicator" aria-hidden="true"><span class="pill-dot"></span></span>
+              <span>Mimic</span>
+            </button>
+          </div>
+
+          <!-- DUAL-PANE WORKSPACE STAGE -->
+          <div class="workspace-frame" id="workspace-frame" data-reveal>
+            <div class="workspace-header">
+              <div class="ws-meta-left">
+                <span class="ws-status-dot" aria-hidden="true"></span>
+                <span class="ws-tag" id="ws-kicker">LOCAL AI WORKSPACE</span>
+              </div>
+              <div class="ws-path" id="ws-path">~/lukag712/Neo</div>
+            </div>
+
+            <div class="workspace-split">
+              <div class="workspace-log-pane">
+                <div class="ws-pane-title" data-en="ARCHITECTURE &amp; EXECUTION TRACE" data-nl="ARCHITECTUUR &amp; UITVOERINGSTRACE">ARCHITECTURE &amp; EXECUTION TRACE</div>
+                <pre class="ws-code" id="ws-trace"><code></code></pre>
+              </div>
+
+              <div class="workspace-detail-pane">
+                <div>
+                  <div class="ws-status-badge" id="ws-status">LOCAL-FIRST · DESKTOP &amp; WEB</div>
+                  <h3 class="ws-title" id="ws-title">Neo</h3>
+                  <p class="ws-desc" id="ws-desc"></p>
+                  <ul class="ws-points" id="ws-points"></ul>
+                </div>
+
+                <div class="ws-footer">
+                  <div class="ws-tags" id="ws-tags"></div>
+                  <div class="ws-links">
+                    <a id="ws-repo-btn" class="ws-btn-primary" href="https://github.com/LukaG712/Neo" target="_blank" rel="noreferrer">
+                      <span class="ws-btn-label" data-odometer>Source on GitHub</span>
+                      <span class="ws-btn-icon" aria-hidden="true">↗</span>
+                    </a>
+                    <a id="ws-live-btn" class="ws-btn-secondary" href="https://lukag712.github.io/Trinity" target="_blank" rel="noreferrer" hidden>
+                      <span class="ws-btn-label" data-odometer>Launch Live App</span>
+                      <span class="ws-btn-icon" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE GITHUB REPOSITORY INDEX WITH HALFTONE HOVER CANVAS -->
+          <div class="repo-index-block">
+            <div class="repo-bar">
+              <div class="repo-filters" role="group" aria-label="Filter GitHub repositories">
+                <button type="button" class="mono-filter is-active" data-filter="all" aria-pressed="true" data-en="All" data-nl="Alles">All</button>
+                <button type="button" class="mono-filter" data-filter="ai" aria-pressed="false" data-en="AI &amp; PKM" data-nl="AI &amp; Kennis">AI &amp; PKM</button>
+                <button type="button" class="mono-filter" data-filter="tools" aria-pressed="false" data-en="Web &amp; Tools" data-nl="Web &amp; Tools">Web &amp; Tools</button>
+              </div>
+
+              <form class="repo-search" id="project-search-form" role="search">
+                <label class="visually-hidden" for="project-search" data-en="Search repositories" data-nl="Zoek projecten">Search repositories</label>
+                <input
+                  id="project-search"
+                  type="search"
+                  placeholder="Search repositories... (/)"
+                  data-placeholder-en="Search repositories... (/)"
+                  data-placeholder-nl="Zoek in projecten... (/)"
+                  autocomplete="off"
+                />
+                <kbd>/</kbd>
+              </form>
+            </div>
+
+            <div class="repo-count-line" id="project-search-status" aria-live="polite"></div>
+            <div class="mono-repo-grid" id="home-projects"></div>
+            <p class="repo-empty" id="project-search-empty" hidden data-en="No repositories match your search." data-nl="Geen projecten gevonden voor deze zoekopdracht.">
+              No repositories match your search.
+            </p>
+          </div>
+
+          <!-- LIVE GITHUB CONTRIBUTION MATRIX (53 WEEKS · MONOCHROME BLOCKS) -->
+          <div class="gh-contrib-block" id="gh-contrib-block" data-reveal>
+            <div class="gh-contrib-head">
+              <div class="gh-contrib-meta">
+                <span class="ws-status-dot" aria-hidden="true"></span>
+                <span class="gh-contrib-kicker">GITHUB ACTIVITY TELEMETRY // @LukaG712</span>
+                <span class="gh-contrib-total" id="gh-contrib-summary" data-en="Syncing calendar..." data-nl="Kalender synchroniseren...">Syncing calendar...</span>
+              </div>
+
+              <div class="gh-contrib-controls">
+                <a class="gh-profile-link" href="https://github.com/LukaG712" target="_blank" rel="noreferrer">
+                  <span data-en="GITHUB PROFILE" data-nl="GITHUB PROFIEL">GITHUB PROFILE</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="gh-contrib-scroll">
+              <div class="gh-contrib-inner">
+                <div class="gh-contrib-months" id="gh-contrib-months" aria-hidden="true"></div>
+                <div class="gh-contrib-matrix-wrap">
+                  <div class="gh-contrib-days" aria-hidden="true">
+                    <span></span>
+                    <span data-en="Mon" data-nl="Ma">Mon</span>
+                    <span></span>
+                    <span data-en="Wed" data-nl="Wo">Wed</span>
+                    <span></span>
+                    <span data-en="Fri" data-nl="Vr">Fri</span>
+                    <span></span>
+                  </div>
+                  <div class="gh-contrib-grid" id="gh-contrib-grid" role="grid" aria-label="GitHub 53-week contribution graph for LukaG712"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gh-contrib-foot">
+              <div class="gh-contrib-foot-left">
+                <span class="gh-contrib-readout" id="gh-contrib-readout" data-en="HOVER OR FOCUS A DAY CELL TO INSPECT COMMIT DENSITY" data-nl="BEWEEG OVER OF SELECTEER EEN DAG OM ACTIVITEIT TE BEKIJKEN">
+                  HOVER OR FOCUS A DAY CELL TO INSPECT COMMIT DENSITY
+                </span>
+                <span class="gh-contrib-stats" id="gh-contrib-stats"></span>
+              </div>
+              <div class="gh-contrib-legend" aria-label="Contribution density legend">
+                <span data-en="LESS" data-nl="MINDER">LESS</span>
+                <span class="gh-legend-cell" data-level="0" title="Level 0"></span>
+                <span class="gh-legend-cell" data-level="1" title="Level 1"></span>
+                <span class="gh-legend-cell" data-level="2" title="Level 2"></span>
+                <span class="gh-legend-cell" data-level="3" title="Level 3"></span>
+                <span class="gh-legend-cell" data-level="4" title="Level 4"></span>
+                <span data-en="MORE" data-nl="MEER">MORE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+
+      <!-- SECTION 02: ASYMMETRIC ARCHITECTURE SPINE + SYSTEM SPEC + INTERACTIVE TERMINAL -->
+      <section class="section-shell border-bottom" id="architecture" aria-labelledby="arch-title">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="arch-title" class="display-h2" data-en="How I design and ship software" data-nl="Hoe ik software ontwerp en oplever">
+              How I design and ship software
+            </h2>
+          </div>
+
+          <div class="arch-asymmetric-grid">
+            <ul class="ca-cascade-list">
+              <li class="ca-cascade-item" data-reveal>
+                <h3>001 / <span data-en="FILES &amp; DATABASES STAY ON YOUR MACHINE" data-nl="BESTANDEN BLIJVEN OP JE EIGEN SYSTEEM">FILES &amp; DATABASES STAY ON YOUR MACHINE</span></h3>
+                <p
+                  data-en="CortexMD stores notes as plain Markdown files on disk indexed with SQLite FTS5. Trinity keeps wishlists and budgets in browser storage or a self-hosted Docker container, with zero accounts or analytics."
+                  data-nl="CortexMD bewaart notities als gewone Markdown-bestanden op schijf met SQLite FTS5-indexering. Trinity slaat lijsten en budgetten op in de browser of een eigen Docker-container, zonder accounts of tracking."
+                >
+                  CortexMD stores notes as plain Markdown files on disk indexed with SQLite FTS5. Trinity keeps wishlists and budgets in browser storage or a self-hosted Docker container, with zero accounts or analytics.
+                </p>
+              </li>
+
+              <li class="ca-cascade-item" data-reveal>
+                <h3>002 / <span data-en="AI SCAFFOLDING, MANUAL BROWSER AUDIT" data-nl="SNEL PROTOTYPEN MET AI, HANDMATIGE CONTROLE">AI SCAFFOLDING, MANUAL BROWSER AUDIT</span></h3>
+                <p
+                  data-en="AI tools speed up initial scaffolding and boilerplate. Before anything ships, I read the generated code, inspect network requests in DevTools, and verify desktop and mobile layouts in a real browser."
+                  data-nl="AI versnelt de eerste opzet en standaardcode. Voor oplevering lees ik de code na, controleer ik netwerkverzoeken in DevTools en test ik elke weergave op desktop en mobiel."
+                >
+                  AI tools speed up initial scaffolding and boilerplate. Before anything ships, I read the generated code, inspect network requests in DevTools, and verify desktop and mobile layouts in a real browser.
+                </p>
+              </li>
+
+              <li class="ca-cascade-item" data-reveal>
+                <h3>003 / <span data-en="CLARITY BEFORE COMPLEXITY" data-nl="DUIDELIJKHEID VOOR COMPLEXITEIT">CLARITY BEFORE COMPLEXITY</span></h3>
+                <p
+                  data-en="Solving the actual user bottleneck clearly beats adding unnecessary abstractions. I prefer predictable state flows, keyboard shortcuts, and clean separation between storage, logic, and UI."
+                  data-nl="Eerst de kern van het probleem helder oplossen werkt beter dan onnodige abstracties toevoegen. Ik kies voor voorspelbare datastromen, sneltoetsen en duidelijke scheiding tussen opslag en UI."
+                >
+                  Solving the actual user bottleneck clearly beats adding unnecessary abstractions. I prefer predictable state flows, keyboard shortcuts, and clean separation between storage, logic, and UI.
+                </p>
+              </li>
+
+              <li class="ca-cascade-item" data-reveal>
+                <h3>004 / <span data-en="OFFLINE WEB INSPECTION WITH CDP" data-nl="OFFLINE WEBANALYSE MET CDP">OFFLINE WEB INSPECTION WITH CDP</span></h3>
+                <p
+                  data-en="I built Mimic to study how production web interfaces work internally: attaching via Chrome DevTools Protocol to archive DOM trees, WOFF2 fonts, and JS bundles for offline inspection."
+                  data-nl="Ik bouwde Mimic om te onderzoeken hoe sterke webinterfaces onder de motorkap werken: via Chrome DevTools Protocol worden DOM-structuren, fonts en JS-bundels offline vastgelegd."
+                >
+                  I built Mimic to study how production web interfaces work internally: attaching via Chrome DevTools Protocol to archive DOM trees, WOFF2 fonts, and JS bundles for offline inspection.
+                </p>
+              </li>
+
+              <li class="ca-cascade-item" data-reveal>
+                <h3>005 / <span data-en="KEYBOARD-FIRST &amp; ACCESSIBLE" data-nl="TOETSENBORD &amp; TOEGANKELIJKHEID">KEYBOARD-FIRST &amp; ACCESSIBLE</span></h3>
+                <p
+                  data-en="Every view supports keyboard shortcuts (E, L, T, M, K, /), visible focus rings, and prefers-reduced-motion without sacrificing speed or clarity."
+                  data-nl="Elke sectie ondersteunt sneltoetsen (E, L, T, M, K, /), duidelijke focusstaten en prefers-reduced-motion zonder in te leveren op snelheid of overzicht."
+                >
+                  Every view supports keyboard shortcuts (E, L, T, M, K, /), visible focus rings, and prefers-reduced-motion without sacrificing speed or clarity.
+                </p>
+              </li>
+            </ul>
+
+            <div class="ca-tools-stack" data-reveal>
+              <!-- INTERACTIVE TERMINAL EMULATOR -->
+              <div class="ca-terminal" role="region" aria-label="Interactive portfolio terminal">
+                <div class="ca-terminal-head">
+                  <span>TERMINAL // LUKA-GOSSEYE</span>
+                  <span data-en="COMMANDS: help, projects, cv, stack, contact" data-nl="COMMANDO'S: help, projects, cv, stack, contact">COMMANDS: help, projects, cv, stack, contact</span>
+                </div>
+                <div class="ca-terminal-log" id="ca-terminal-log"></div>
+                <form class="ca-terminal-input-row" id="ca-terminal-form">
+                  <span class="ca-term-prompt">~/luka &gt;</span>
+                  <input
+                    type="text"
+                    id="ca-terminal-input"
+                    placeholder="help"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    aria-label="Terminal command input"
+                  />
+                </form>
+                <div class="ca-terminal-chips">
+                  <button type="button" data-term-cmd="help">help</button>
+                  <button type="button" data-term-cmd="projects">projects</button>
+                  <button type="button" data-term-cmd="cv">cv</button>
+                  <button type="button" data-term-cmd="stack">stack</button>
+                  <button type="button" data-term-cmd="contact">contact</button>
+                  <button type="button" data-term-cmd="clear">clear</button>
+                </div>
+              </div>
+
+              <!-- CONCRETE SYSTEM SPECIFICATION LEDGER -->
+              <div class="ascii-ledger" id="ascii-ledger" aria-label="Technical stack and environment specification">
+                <div class="ascii-row"><span class="ascii-corner">+</span><span class="ascii-line"></span><span class="ascii-corner">+</span></div>
+                <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell head"><span class="ledger-head-title"><span class="telemetry-status-dot" aria-hidden="true"></span><span>SYSTEM SPECIFICATION</span></span><span data-en="LINT · ANTWERP (BE)" data-nl="LINT · ANTWERPEN (BE)">LINT · ANTWERP (BE)</span></div><span class="ascii-pipe">|</span></div>
+                <div class="ascii-row"><span class="ascii-corner">+</span><span class="ascii-line"></span><span class="ascii-corner">+</span></div>
+
+                <div class="ascii-block is-active-scan" data-ascii-row style="--row-idx:0">
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell subhead"><span class="ledger-row-title"><span class="ledger-row-dot" aria-hidden="true"></span><span data-en="LANGUAGES &amp; DATA" data-nl="TALEN &amp; DATA">LANGUAGES &amp; DATA</span></span><span class="ascii-meter" data-meter="9"><span class="ledger-meter-bars" aria-hidden="true"><i class="ledger-seg is-on" style="--seg:0"></i><i class="ledger-seg is-on" style="--seg:1"></i><i class="ledger-seg is-on" style="--seg:2"></i><i class="ledger-seg is-on" style="--seg:3"></i><i class="ledger-seg is-on" style="--seg:4"></i><i class="ledger-seg is-on" style="--seg:5"></i><i class="ledger-seg is-on" style="--seg:6"></i><i class="ledger-seg is-on" style="--seg:7"></i><i class="ledger-seg is-on" style="--seg:8"></i><i class="ledger-seg is-off" style="--seg:9"></i></span><span class="ledger-meter-val">90%</span></span></div><span class="ascii-pipe">|</span></div>
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell item"><span>├─ TypeScript · JavaScript (ES2024) · Python · SQL · HTML/CSS</span></div><span class="ascii-pipe">|</span></div>
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell item"><span>└─ SQLite (FTS5) · Markdown AST · IndexedDB / LocalStorage</span></div><span class="ascii-pipe">|</span></div>
+                </div>
+                <div class="ascii-row"><span class="ascii-corner">+</span><span class="ascii-line"></span><span class="ascii-corner">+</span></div>
+
+                <div class="ascii-block" data-ascii-row style="--row-idx:1">
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell subhead"><span class="ledger-row-title"><span class="ledger-row-dot" aria-hidden="true"></span><span data-en="FRAMEWORKS &amp; RUNTIME" data-nl="FRAMEWORKS &amp; RUNTIME">FRAMEWORKS &amp; RUNTIME</span></span><span class="ascii-meter" data-meter="8"><span class="ledger-meter-bars" aria-hidden="true"><i class="ledger-seg is-on" style="--seg:0"></i><i class="ledger-seg is-on" style="--seg:1"></i><i class="ledger-seg is-on" style="--seg:2"></i><i class="ledger-seg is-on" style="--seg:3"></i><i class="ledger-seg is-on" style="--seg:4"></i><i class="ledger-seg is-on" style="--seg:5"></i><i class="ledger-seg is-on" style="--seg:6"></i><i class="ledger-seg is-on" style="--seg:7"></i><i class="ledger-seg is-off" style="--seg:8"></i><i class="ledger-seg is-off" style="--seg:9"></i></span><span class="ledger-meter-val">80%</span></span></div><span class="ascii-pipe">|</span></div>
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell item"><span>├─ React · Next.js · Node.js · FastAPI · Electron</span></div><span class="ascii-pipe">|</span></div>
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell item"><span>└─ Ollama Local Models · Chrome DevTools Protocol (CDP) · Docker</span></div><span class="ascii-pipe">|</span></div>
+                </div>
+                <div class="ascii-row"><span class="ascii-corner">+</span><span class="ascii-line"></span><span class="ascii-corner">+</span></div>
+
+                <div class="ascii-block" data-ascii-row style="--row-idx:2">
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell subhead"><span class="ledger-row-title"><span class="ledger-row-dot" aria-hidden="true"></span><span data-en="LOCAL-FIRST PIPELINE" data-nl="LOCAL-FIRST PIPELINE">LOCAL-FIRST PIPELINE</span></span><span class="ascii-meter" data-meter="10"><span class="ledger-meter-bars" aria-hidden="true"><i class="ledger-seg is-on" style="--seg:0"></i><i class="ledger-seg is-on" style="--seg:1"></i><i class="ledger-seg is-on" style="--seg:2"></i><i class="ledger-seg is-on" style="--seg:3"></i><i class="ledger-seg is-on" style="--seg:4"></i><i class="ledger-seg is-on" style="--seg:5"></i><i class="ledger-seg is-on" style="--seg:6"></i><i class="ledger-seg is-on" style="--seg:7"></i><i class="ledger-seg is-on" style="--seg:8"></i><i class="ledger-seg is-on" style="--seg:9"></i></span><span class="ledger-meter-val">100%</span></span></div><span class="ascii-pipe">|</span></div>
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell item"><span class="pipe-flow"><span class="pipe-prefix">┌─</span><span class="pipe-node" style="--p:0">[ UI / CLI ]</span><span class="pipe-arrow" style="--p:0" aria-hidden="true">──▶</span><span class="pipe-node" style="--p:1">[ FASTAPI / NODE ]</span><span class="pipe-arrow" style="--p:1" aria-hidden="true">──▶</span><span class="pipe-node" style="--p:2">[ SQLITE / MD ]</span></span></div><span class="ascii-pipe">|</span></div>
+                  <div class="ascii-row"><span class="ascii-pipe">|</span><div class="ascii-cell item"><span data-en="└─ ZERO CLOUD LOCK-IN · GIT WORKFLOW · BROWSER AUDIT" data-nl="└─ GEEN CLOUD-LOCK-IN · GIT WORKFLOW · BROWSER AUDIT">└─ ZERO CLOUD LOCK-IN · GIT WORKFLOW · BROWSER AUDIT</span></div><span class="ascii-pipe">|</span></div>
+                </div>
+                <div class="ascii-row"><span class="ascii-corner">+</span><span class="ascii-line"></span><span class="ascii-corner">+</span></div>
+                <div class="ascii-row">
+                  <span class="ascii-pipe">|</span>
+                  <div class="ascii-cell stream" id="ascii-ledger-stream">
+                    <span class="telemetry-status-wrap">
+                      <span class="telemetry-status-dot" aria-hidden="true"></span>
+                      <span id="ascii-telemetry-label" data-en="[SYS.TELEMETRY] LUKA-OS // PIPELINE ACTIVE" data-nl="[SYS.TELEMETRY] LUKA-OS // PIPELINE ACTIEF">[SYS.TELEMETRY] LUKA-OS // PIPELINE ACTIVE</span>
+                    </span>
+                    <span class="telemetry-bars" id="ascii-telemetry-bars" aria-hidden="true">
+                      <i style="--b:0"></i><i style="--b:1"></i><i style="--b:2"></i><i style="--b:3"></i>
+                      <i style="--b:4"></i><i style="--b:5"></i><i style="--b:6"></i><i style="--b:7"></i>
+                      <i style="--b:8"></i><i style="--b:9"></i><i style="--b:10"></i><i style="--b:11"></i>
+                    </span>
+                  </div>
+                  <span class="ascii-pipe">|</span>
+                </div>
+                <div class="ascii-row"><span class="ascii-corner">+</span><span class="ascii-line"></span><span class="ascii-corner">+</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+
+      <!-- SECTION 03: CURRICULUM VITAE & DOSSIER -->
+      <section class="section-shell border-bottom" id="dossier" aria-labelledby="dossier-title">
+        <div class="container">
+          <div class="dossier-top-row">
+            <div class="section-header" style="margin-bottom:0">
+              <h2 id="dossier-title" class="display-h2" data-en="Experience, Education &amp; Credentials" data-nl="Ervaring, Opleidingen &amp; Gegevens">
+                Experience, Education &amp; Credentials
+              </h2>
+            </div>
+            <div class="dossier-btn-row">
+              <button type="button" class="ca-ticket-btn" id="print-cv-btn">
+                <span class="btn-label" data-odometer data-en="PRINT / SAVE CV PDF" data-nl="PRINT / BEWAAR CV PDF">PRINT / SAVE CV PDF</span>
+                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <button type="button" class="ca-ghost-btn" id="copy-vcard-btn">
+                <span class="btn-label" data-odometer data-en="COPY DETAILS" data-nl="KOPIEER GEGEVENS">COPY DETAILS</span>
+                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="dossier-bento-grid">
+            <article class="dossier-pane">
+              <span class="pane-idx"><span data-en="WORK EXPERIENCE" data-nl="WERKERVARING">WORK EXPERIENCE</span></span>
+              <div class="cv-item">
+                <div class="cv-meta"><span data-en="IT INTERNSHIP · HELPDESK" data-nl="IT-STAGE · HELPDESK">IT INTERNSHIP · HELPDESK</span><span>LIER, BE</span></div>
+                <h3 data-en="IT Helpdesk Intern · Heilig Hartziekenhuis Lier" data-nl="IT-stage, Helpdesk · Heilig Hartziekenhuis Lier">
+                  IT Helpdesk Intern · Heilig Hartziekenhuis Lier
+                </h3>
+                <p
+                  data-en="Supporting hospital staff with ICT issues by phone and on-site. Patient, customer-oriented troubleshooting of hardware, software, and workstations."
+                  data-nl="Ondersteuning bieden aan medewerkers bij ICT-problemen, telefonisch of ter plaatse. Klantgericht en geduldig oplossen van hardware-, software- en werkplekproblemen."
+                >
+                  Supporting hospital staff with ICT issues by phone and on-site. Patient, customer-oriented troubleshooting of hardware, software, and workstations.
+                </p>
+              </div>
+              <div class="cv-item">
+                <div class="cv-meta"><span data-en="SCHOOL PROJECT · PROVISIONING" data-nl="SCHOOLPROJECT · UITROL">SCHOOL PROJECT · PROVISIONING</span><span>LIER, BE</span></div>
+                <h3 data-en="Student Laptop Rollout · Campus Sint-Ursula" data-nl="Laptops uitrollen op school · Campus Sint-Ursula">
+                  Student Laptop Rollout · Campus Sint-Ursula
+                </h3>
+                <p
+                  data-en="Assisting with rolling out laptops to students and guiding them step-by-step through setting up their user profiles on the devices."
+                  data-nl="Meehelpen bij het uitrollen van laptops naar studenten en hen begeleiden bij het instellen van hun profiel op de toestellen."
+                >
+                  Assisting with rolling out laptops to students and guiding them step-by-step through setting up their user profiles on the devices.
+                </p>
+              </div>
+            </article>
+
+            <article class="dossier-pane">
+              <span class="pane-idx"><span data-en="EDUCATION" data-nl="OPLEIDINGEN">EDUCATION</span></span>
+              <div class="cv-item">
+                <div class="cv-meta"><span>2023 – 2025</span><span>CAMPUS SINT-URSULA, LIER</span></div>
+                <h3 data-en="Application and Data Management" data-nl="Applicatie- en Databeheer">
+                  Application and Data Management
+                </h3>
+                <p
+                  data-en="Software engineering, database management, data flows, and applied IT systems administration."
+                  data-nl="Applicatieontwikkeling, databeheer, databanken en toegepast IT-systeembeheer."
+                >
+                  Software engineering, database management, data flows, and applied IT systems administration.
+                </p>
+              </div>
+              <div class="cv-item">
+                <div class="cv-meta"><span>2019 – 2023</span><span>CAMPUS SINT-URSULA, LIER</span></div>
+                <h3 data-en="Business and Organisation" data-nl="Bedrijf en Organisatie">
+                  Business and Organisation
+                </h3>
+                <p
+                  data-en="Administration, structured workflows, communication, and foundational business tooling."
+                  data-nl="Administratie, gestructureerde bedrijfsprocessen, communicatie en digitale kantoortools."
+                >
+                  Administration, structured workflows, communication, and foundational business tooling.
+                </p>
+              </div>
+            </article>
+
+            <article class="dossier-pane">
+              <span class="pane-idx"><span data-en="WORKING STYLE" data-nl="WERKSTIJL">WORKING STYLE</span></span>
+              <ul class="cv-strengths">
+                <li>
+                  <strong data-en="Accurate with an eye for detail" data-nl="Nauwkeurig en oog voor detail">Accurate with an eye for detail</strong>
+                  <span data-en="Clean interfaces, careful verification, and structured troubleshooting." data-nl="Strakke interfaces, zorgvuldige controle en gestructureerd werken.">
+                    Clean interfaces, careful verification, and structured troubleshooting.
+                  </span>
+                </li>
+                <li>
+                  <strong data-en="Flexible and eager to learn" data-nl="Flexibel en bereid om bij te leren">Flexible and eager to learn</strong>
+                  <span data-en="Open to new challenges, frameworks, and unfamiliar technical environments." data-nl="Staat altijd open voor nieuwe uitdagingen en vaardigheden.">
+                    Open to new challenges, frameworks, and unfamiliar technical environments.
+                  </span>
+                </li>
+                <li>
+                  <strong data-en="Positive, practical work ethic" data-nl="Positieve en praktische werkhouding">Positive, practical work ethic</strong>
+                  <span data-en="Motivated starter who communicates calmly and gets things done." data-nl="Gemotiveerde starter die geduldig communiceert en doorpakt.">
+                    Motivated starter who communicates calmly and gets things done.
+                  </span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="dossier-pane">
+              <span class="pane-idx"><span data-en="LANGUAGES &amp; IDENTITY" data-nl="TALEN &amp; GEGEVENS">LANGUAGES &amp; IDENTITY</span></span>
+              <div class="cv-lang-bars">
+                <div class="lang-row">
+                  <div class="lang-top"><span data-en="Dutch" data-nl="Nederlands">Dutch</span><span data-en="Native" data-nl="Moedertaal">Native</span></div>
+                  <div class="lang-track"><span style="transform:scaleX(1)"></span></div>
+                </div>
+                <div class="lang-row">
+                  <div class="lang-top"><span data-en="English" data-nl="Engels">English</span><span data-en="Good" data-nl="Goed">Good</span></div>
+                  <div class="lang-track"><span style="transform:scaleX(0.85)"></span></div>
+                </div>
+                <div class="lang-row">
+                  <div class="lang-top"><span data-en="French" data-nl="Frans">French</span><span data-en="Basic knowledge" data-nl="Basiskennis">Basic knowledge</span></div>
+                  <div class="lang-track"><span style="transform:scaleX(0.4)"></span></div>
+                </div>
+              </div>
+              <div class="cv-identity-box">
+                <div><span>NAME</span><strong>Luka Gosseye (*11/12/2007)</strong></div>
+                <div><span>ADDRESS</span><strong>Pastoor Eykenslaan 34, 2547 Lint</strong></div>
+                <div><span>EMAIL</span><a href="mailto:gosseyeluka@gmail.com">gosseyeluka@gmail.com</a></div>
+                <div><span data-en="PREFERENCE" data-nl="VOORKEUR">PREFERENCE</span><strong data-en="Email or chat preferred over calls" data-nl="E-mail of chat boven telefoneren">Email or chat preferred over calls</strong></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+
+      <!-- SECTION 04: STICKY-LEFT ANIMATED FAQ -->
+      <section class="section-shell border-bottom" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-split-grid">
+          <div class="faq-sticky-left" data-reveal>
+            <h2 id="faq-title" class="display-h2" data-en="Common questions" data-nl="Veelgestelde vragen">
+              Common questions
+            </h2>
+            <p class="section-lead" data-en="Clear answers on how I work, my availability, and how to get in touch." data-nl="Heldere antwoorden over mijn werkwijze, beschikbaarheid en voorkeur voor contact.">
+              Clear answers on how I work, my availability, and how to get in touch.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faq-accordion">
+            <div class="faq-item is-open" data-faq-item data-reveal>
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span class="faq-q-idx">Q. 001 /</span>
+                <span class="faq-q-text" data-en="What kind of roles or projects are you looking for?" data-nl="Naar welke functies of projecten ben je op zoek?">
+                  What kind of roles or projects are you looking for?
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="faq-body-inner">
+                  <p
+                    data-en="I'm a motivated builder based in Lint (Antwerp) open to junior application and data management roles, software development, local AI tooling, and practical web projects. For opportunities or questions, please send an email or chat message rather than calling."
+                    data-nl="Ik ben een gemotiveerde ontwikkelaar uit Lint (Antwerpen) en sta open voor functies in applicatie- en databeheer, softwareontwikkeling, lokale AI-tools en praktische webprojecten. Voor contact verkies ik een e-mail of chatbericht boven bellen."
+                  >
+                    I'm a motivated builder based in Lint (Antwerp) open to junior application and data management roles, software development, local AI tooling, and practical web projects. For opportunities or questions, please send an email or chat message rather than calling.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item data-reveal>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span class="faq-q-idx">Q. 002 /</span>
+                <span class="faq-q-text" data-en="How do you use AI in your development workflow?" data-nl="Hoe zet je AI in tijdens het bouwen van software?">
+                  How do you use AI in your development workflow?
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="faq-body-inner">
+                  <p
+                    data-en="I work prompt-first: I define the architecture, constraints, and user problem, use AI tools to generate and iterate quickly, and personally verify every UI state, edge case, and terminal output."
+                    data-nl="Ik werk AI-gestuurd: ik bepaal de structuur en het doel, werk samen met AI om snel te bouwen, en test daarna zelf elke knop, weergave en randgeval."
+                  >
+                    I work prompt-first: I define the architecture, constraints, and user problem, use AI tools to generate and iterate quickly, and personally verify every UI state, edge case, and terminal output.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item data-reveal>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span class="faq-q-idx">Q. 003 /</span>
+                <span class="faq-q-text" data-en="What real-world IT experience do you already have?" data-nl="Welke praktische IT-ervaring heb je al opgedaan?">
+                  What real-world IT experience do you already have?
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="faq-body-inner">
+                  <p
+                    data-en="I completed an IT Helpdesk internship at Heilig Hartziekenhuis Lier assisting staff with hardware, software, and workstation troubleshooting, and helped roll out and configure student laptops at Campus Sint-Ursula Lier."
+                    data-nl="Ik liep IT-stage in het Heilig Hartziekenhuis Lier met ondersteuning rond hardware, software en werkplekken, en hielp mee bij de laptopuitrol voor leerlingen op Campus Sint-Ursula Lier."
+                  >
+                    I completed an IT Helpdesk internship at Heilig Hartziekenhuis Lier assisting staff with hardware, software, and workstation troubleshooting, and helped roll out and configure student laptops at Campus Sint-Ursula Lier.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item data-reveal>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span class="faq-q-idx">Q. 004 /</span>
+                <span class="faq-q-text" data-en="Which technologies do you build with?" data-nl="Met welke technologieën werk je het vaakst?">
+                  Which technologies do you build with?
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="faq-body-inner">
+                  <p
+                    data-en="TypeScript, JavaScript, Python, React, Next.js, Node.js, FastAPI, SQLite, Docker, Electron, Chrome DevTools Protocol (CDP), and local Ollama AI models."
+                    data-nl="TypeScript, JavaScript, Python, React, Next.js, Node.js, FastAPI, SQLite, Docker, Electron, Chrome DevTools Protocol (CDP) en lokale Ollama AI-modellen."
+                  >
+                    TypeScript, JavaScript, Python, React, Next.js, Node.js, FastAPI, SQLite, Docker, Electron, Chrome DevTools Protocol (CDP), and local Ollama AI models.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item data-reveal>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                <span class="faq-q-idx">Q. 005 /</span>
+                <span class="faq-q-text" data-en="How do you prefer to be contacted?" data-nl="Hoe neem ik het best contact op?">
+                  How do you prefer to be contacted?
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="faq-body-inner">
+                  <p
+                    data-en="I strongly prefer email (gosseyeluka@gmail.com) or written chat messages over phone calls. Writing gives us both clear context and lets me respond faster with links or code."
+                    data-nl="Ik geef duidelijk de voorkeur aan e-mail (gosseyeluka@gmail.com) of een chatbericht boven telefoneren. Zo heb ik direct alle context en antwoord ik sneller."
+                  >
+                    I strongly prefer email (gosseyeluka@gmail.com) or written chat messages over phone calls. Writing gives us both clear context and lets me respond faster with links or code.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item data-reveal>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
+                <span class="faq-q-idx">Q. 006 /</span>
+                <span class="faq-q-text" data-en="Which languages do you speak?" data-nl="Welke talen spreek je?">
+                  Which languages do you speak?
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
+                <div class="faq-body-inner">
+                  <p
+                    data-en="Dutch is my native language, my English is fluent (both spoken and technical reading/writing), and I have basic knowledge of French."
+                    data-nl="Nederlands is mijn moedertaal, mijn Engels is vlot (zowel mondeling als technisch) en ik heb een basiskennis Frans."
+                  >
+                    Dutch is my native language, my English is fluent (both spoken and technical reading/writing), and I have basic knowledge of French.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+
+      <!-- SECTION 05: CONTACT & TRANSMISSION -->
+      <section class="section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="contact-title" class="display-h2" data-en="Direct contact" data-nl="Direct contact">
+              Direct contact
+            </h2>
+            <p class="section-lead" data-en="I prefer email or chat messages over phone calls. Reach out anytime for software projects, collaboration, or junior developer roles." data-nl="Ik geef de voorkeur aan e-mail of chat boven telefoneren. Stuur gerust een bericht voor softwareprojecten of samenwerkingen.">
+              I prefer email or chat messages over phone calls. Reach out anytime for software projects, collaboration, or junior developer roles.
+            </p>
+          </div>
+
+          <div class="contact-split">
+            <aside class="contact-channels-card" data-reveal>
+              <div class="contact-row">
+                <div><span data-en="EMAIL · PREFERRED (MAIL OR CHAT)" data-nl="E-MAIL · VOORKEUR (MAIL OF CHAT)">EMAIL · PREFERRED (MAIL OR CHAT)</span><a href="mailto:gosseyeluka@gmail.com">gosseyeluka@gmail.com</a></div>
+                <button type="button" class="copy-mini-btn" data-copy="gosseyeluka@gmail.com" data-msg-en="Email copied" data-msg-nl="E-mail gekopieerd" data-en="Copy" data-nl="Kopieer">Copy</button>
+              </div>
+              <div class="contact-row">
+                <div><span data-en="ADDRESS" data-nl="ADRES">ADDRESS</span><strong>Pastoor Eykenslaan 34, 2547 Lint</strong></div>
+              </div>
+              <div class="contact-row">
+                <div><span>GITHUB</span><a href="https://github.com/LukaG712" target="_blank" rel="noreferrer">github.com/LukaG712 ↗</a></div>
+              </div>
+              <p class="contact-note" data-en="Prefer email or chat over calling · Response typically within 24 hours." data-nl="Voorkeur voor e-mail of chat boven bellen · Reactie doorgaans binnen 24 uur.">
+                Prefer email or chat over calling · Response typically within 24 hours.
+              </p>
+            </aside>
+
+            <div class="contact-form-wrap">
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+              <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="visually-hidden" aria-hidden="true">
+                  <label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+                </p>
+                <div class="form-2col">
+                  <label class="mono-field">
+                    <span data-en="Name *" data-nl="Naam *">Name *</span>
+                    <input type="text" name="name" required maxlength="120" placeholder="Your name" data-placeholder-en="Your name" data-placeholder-nl="Jouw naam" />
+                  </label>
+                  <label class="mono-field">
+                    <span data-en="Email *" data-nl="E-mailadres *">Email *</span>
+                    <input type="email" name="email" required maxlength="200" placeholder="you@example.com" data-placeholder-en="you@example.com" data-placeholder-nl="jouwnaam@domein.be" />
+                  </label>
+                </div>
+                <label class="mono-field">
+                  <span data-en="Subject" data-nl="Onderwerp">Subject</span>
+                  <input type="text" name="subject" maxlength="120" placeholder="Role, project or question" data-placeholder-en="Role, project or question" data-placeholder-nl="Functie, project of vraag" />
+                </label>
+                <label class="mono-field">
+                  <span data-en="Message *" data-nl="Bericht *">Message *</span>
+                  <textarea id="contact-message" name="message" required rows="5" maxlength="2000" placeholder="Write your message..." data-placeholder-en="Write your message..." data-placeholder-nl="Schrijf je bericht..."></textarea>
+                  <small class="char-count" id="char-counter">0 / 2000</small>
+                </label>
+                <button type="submit" class="ca-ticket-btn submit-ticket">
+                  <span class="btn-label" data-odometer data-en="SEND MESSAGE" data-nl="VERSTUUR BERICHT">SEND MESSAGE</span>
+                  <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mono-footer">
+      <div class="container footer-row">
+        <span>© <span id="year">2026</span> LUKA GOSSEYE · LINT, BELGIUM</span>
+        <div class="footer-links">
+          <a href="#top" data-en="Top" data-nl="Boven">Top</a>
+          <a href="#works" data-en="Works" data-nl="Werk">Works</a>
+          <a href="#dossier" data-en="Dossier" data-nl="Dossier">Dossier</a>
+          <a href="https://github.com/LukaG712" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <span class="mono-hint" data-en="PRESS K FOR COMMANDS" data-nl="DRUK OP K VOOR COMMANDO'S">PRESS K FOR COMMANDS</span>
+      </div>
+    </footer>
+
+    <!-- COMMAND PALETTE MODAL -->
+    <div class="cmd-overlay" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+      <div class="cmd-box">
+        <div class="cmd-head">
+          <span class="cmd-gt">&gt;</span>
+          <label class="visually-hidden" id="cmd-title" for="cmd-input">Command Palette</label>
+          <input type="text" id="cmd-input" placeholder="Search commands, projects, CV..." data-placeholder-en="Search commands, projects, CV..." data-placeholder-nl="Zoek commando's, projecten, CV..." autocomplete="off" />
+          <button type="button" class="cmd-esc" id="cmd-close-btn">ESC</button>
+        </div>
+        <div class="cmd-list" id="cmd-results" role="listbox"></div>
+      </div>
+    </div>
+
+    <div class="toast-pill" id="copy-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

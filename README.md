@@ -1,52 +1,27 @@
-# Luka's Portfolio
+# Luka Gosseye — Portfolio & CV Dossier
 
-A responsive, bilingual portfolio for Luka, a software builder from Belgium. It features selected projects, an automatically populated GitHub projects page, a dark theme, and a reduced-motion-friendly design.
-
-> Lees dit in het Nederlands: [Nederlandstalige README](README.nl.md).
-
-## Run locally
-
-The site is static and needs no dependency installation or build step. From the repository root, start a local server:
-
-```powershell
-python -m http.server 8080 --bind 127.0.0.1 --directory site
-```
-
-Open <http://127.0.0.1:8080> and keep the server running while you view the site.
+Bilingual (`EN` / `NL`) monochrome portfolio website for **Luka Gosseye**, built with vanilla HTML/CSS/JS, WebGL shaders, and zero build tooling. Ready for static + serverless deployment on **Netlify** or local execution with Node.js.
 
 ## Features
 
-- English and Dutch content, with the language choice remembered in the browser.
-- Light and dark themes, with support for the system theme preference.
-- Responsive navigation, project search, and scroll-triggered animations that respect reduced-motion preferences.
-- A projects page that fetches public repositories from GitHub. It displays repository descriptions, languages, stars, topics, and update dates.
-- A contact page with Netlify Forms for inquiries.
-- XML sitemap for SEO.
+- **Monochrome Bayer Dither & Hero Spiral**: Real-time WebGL Bayer 8×8 dither background (`initEdoardoDitherBg`) paired with an interactive text spiral (`initSpiralStage`) supporting Dark & Light monochrome modes.
+- **Pinned GitHub Workspace & Repository Grid (`@LukaG712`)**: Interactive dual-pane project workbench (`Neo`, `Trinity`, `CortexMD`, `Mimic`) alongside a searchable/filterable pinned repository index and live 53-week GitHub contribution matrix.
+- **Animated System Specification & Terminal**: Interactive command terminal (`help`, `projects`, `cv`, `stack`, `contact`, `clear`) and animated specification ledger (`#ascii-ledger`).
+- **CV & Technical Dossier**: Structured dossier (Campus Sint-Ursula Lier, Heilig Hartziekenhuis Lier IT Helpdesk internship, laptop rollout project, languages, and strengths) with Print/PDF export (`@media print`).
+- **Command Palette & UI Sound (`E`, `L`, `T`, `M`, `K`, `/`)**: Full keyboard navigation, instant EN/NL switching, Dark/Light monochrome toggle, optional Web Audio UI clicks, and Netlify Forms contact handling.
 
-The projects page uses the GitHub API without a token, so it requires an internet connection and is subject to GitHub's unauthenticated API rate limits. Change the account by editing `githubUsername` in `site/projects.js`.
+## Local Development
 
-## Deploy with Netlify
+```bash
+npm start
+```
 
-The included `netlify.toml` sets `site/` as the publish directory. Connect this repository to Netlify and use the settings from that file; no build command or dependency installation is required.
+Runs `server.js` at `http://localhost:3005`, serving static assets along with `/api/pinned-repos` and `/api/github-contributions`.
 
-## Update the content
+## Netlify Deployment
 
-| Path | Purpose |
-| --- | --- |
-| `site/index.html` | Homepage copy, selected projects, and About content |
-| `site/projects.html` | Projects page structure |
-| `site/contact.html` | Contact page with Netlify Forms |
-| `site/contact.js` | Contact page form interactions and language switching |
-| `site/sitemap.xml` | XML sitemap for search engines |
-| `site/projects.js` | GitHub repository loading and rendering |
-| `site/script.js` | Homepage interactions, search, navigation, and language selection |
-| `site/theme.js` | Theme selection and scroll progress |
-| `site/styles.css` | Shared design, responsive layout, and animations |
-| `site/images/luka-profile.jpg` | Homepage portrait |
-| `site/vendor/` | Locally hosted Primer and GitHub Markdown stylesheets and their licenses |
+Configured via `netlify.toml` (`publish = "."`, `functions = "netlify/functions"`):
 
-The homepage project cards use styled text wordmarks instead of screenshots.
-
-## Design system
-
-Primer CSS 22.3.2 and `github-markdown-css` 5.9.0 are included locally in `site/vendor/`. Their MIT license files are stored alongside the stylesheets. The site does not load these stylesheets from a CDN.
+- `/api/pinned-repos` → `/.netlify/functions/pinned-repos`
+- `/api/github-contributions` → `/.netlify/functions/github-contributions`
+- `#contact-form` uses `data-netlify="true"` with `netlify-honeypot="bot-field"` for native Netlify Forms submissions.
