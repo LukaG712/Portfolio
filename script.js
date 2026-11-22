@@ -1553,7 +1553,7 @@
           ? [
               "NAAM:       Luka Gosseye (*11/12/2007)",
               "LOCATIE:    Pastoor Eykenslaan 34, 2547 Lint",
-              "CONTACT:    gosseyeluka@gmail.com (voorkeur: mail of chat boven bellen)",
+              "E-MAIL:     gosseyeluka@gmail.com",
               "OPLEIDING:  2023–2025 Applicatie- en Databeheer (Campus Sint-Ursula, Lier)",
               "            2019–2023 Bedrijf en Organisatie (Campus Sint-Ursula, Lier)",
               "ERVARING:   IT-Stage Helpdesk (Heilig Hartziekenhuis Lier)",
@@ -1563,7 +1563,7 @@
           : [
               "NAME:       Luka Gosseye (*11/12/2007)",
               "LOCATION:   Pastoor Eykenslaan 34, 2547 Lint, Belgium",
-              "PREFERENCE: Email (gosseyeluka@gmail.com) or written chat over calling",
+              "EMAIL:      gosseyeluka@gmail.com",
               "EDUCATION:  2023–2025 Application & Data Management (Campus Sint-Ursula, Lier)",
               "            2019–2023 Business & Organisation (Campus Sint-Ursula, Lier)",
               "EXPERIENCE: IT Helpdesk Internship (Heilig Hartziekenhuis Lier)",
@@ -1575,12 +1575,12 @@
     }
 
     if (cmd === "stack") {
-      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP");
+      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP · OpenCore");
       return;
     }
 
     if (cmd === "contact") {
-      appendTermLine("Preferred: Email gosseyeluka@gmail.com or chat over calling | GitHub: github.com/LukaG712");
+      appendTermLine("Email: gosseyeluka@gmail.com | GitHub: github.com/LukaG712");
       return;
     }
 
@@ -1863,7 +1863,7 @@
     const seams = [...document.querySelectorAll("[data-ascii-seam]")];
     if (!seams.length) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const BANNER = "LUKA GOSSEYE · TYPESCRIPT · PYTHON · NEXT.JS · FASTAPI · SQLITE · OLLAMA · CDP · DOCKER · LOCAL-FIRST · ";
+    const BANNER = "LUKA GOSSEYE · TYPESCRIPT · PYTHON · NEXT.JS · FASTAPI · SQLITE · OLLAMA · CDP · DOCKER · ";
     const OCTAVES = [[0.045, 0.08], [0.12, 0.045], [0.33, 0.025]];
 
     function cellHash(x, y, z) {
@@ -2434,147 +2434,7 @@
   }
 
   function initAsciiLedger() {
-    const ledger = document.getElementById("ascii-ledger");
-    const blocks = [...document.querySelectorAll(".ascii-ledger [data-ascii-row]")];
-    const labelEl = document.getElementById("ascii-telemetry-label");
-    const barsEl = document.getElementById("ascii-telemetry-bars");
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const ROW_TELEMETRY = [
-      {
-        en: "[SYS.TELEMETRY] LANGUAGES // TS · PY · SQL ACTIVE",
-        nl: "[SYS.TELEMETRY] TALEN // TS · PY · SQL ACTIEF"
-      },
-      {
-        en: "[SYS.TELEMETRY] RUNTIME // REACT · FASTAPI · CDP",
-        nl: "[SYS.TELEMETRY] RUNTIME // REACT · FASTAPI · CDP"
-      },
-      {
-        en: "[SYS.TELEMETRY] PIPELINE // ZERO CLOUD LOCK-IN",
-        nl: "[SYS.TELEMETRY] PIPELINE // GEEN CLOUD LOCK-IN"
-      }
-    ];
-
-    const TELEMETRY_CYCLE = [
-      {
-        en: "[SYS.TELEMETRY] LUKA-OS // PIPELINE ACTIVE",
-        nl: "[SYS.TELEMETRY] LUKA-OS // PIPELINE ACTIEF"
-      },
-      {
-        en: "[SYS.TELEMETRY] RUNTIME // 60FPS DITHER SYNC",
-        nl: "[SYS.TELEMETRY] RUNTIME // 60FPS DITHER SYNC"
-      },
-      {
-        en: "[SYS.TELEMETRY] STORAGE // SQLITE + MD READY",
-        nl: "[SYS.TELEMETRY] OPSLAG // SQLITE + MD GEREED"
-      },
-      {
-        en: "[SYS.TELEMETRY] NETWORK // ZERO CLOUD LOCK-IN",
-        nl: "[SYS.TELEMETRY] NETWERK // GEEN CLOUD LOCK-IN"
-      }
-    ];
-
-    let cycleIdx = 0;
-    let activeScanIdx = 0;
-    let scanTick = 0;
-    let hoveredRowIdx = -1;
-    let currentTelemetryEntry = ROW_TELEMETRY[0];
-
-    function setActiveScan(targetIdx) {
-      blocks.forEach((b, i) => b.classList.toggle("is-active-scan", i === targetIdx));
-    }
-
-    function renderMeterSegments(meter, activeCount) {
-      if (!meter) return;
-      const clamped = Math.min(10, Math.max(0, activeCount));
-      const segs = Array.from(
-        { length: 10 },
-        (_, i) => `<i class="ledger-seg ${i < clamped ? "is-on" : "is-off"}" style="--seg:${i}"></i>`
-      ).join("");
-      meter.innerHTML = `<span class="ledger-meter-bars" aria-hidden="true">${segs}</span><span class="ledger-meter-val">${clamped * 10}%</span>`;
-    }
-
-    function setTelemetryText(entry) {
-      if (!labelEl || !entry) return;
-      currentTelemetryEntry = entry;
-      const isNl = htmlEl.lang === "nl";
-      const nextText = isNl ? entry.nl : entry.en;
-      labelEl.dataset.en = entry.en;
-      labelEl.dataset.nl = entry.nl;
-      if (labelEl.textContent === nextText) return;
-      if (prefersReduced) {
-        labelEl.textContent = nextText;
-        return;
-      }
-      labelEl.style.opacity = "0.28";
-      window.setTimeout(() => {
-        labelEl.textContent = nextText;
-        labelEl.style.opacity = "1";
-      }, 120);
-    }
-
-    blocks.forEach((block, idx) => {
-      block.style.setProperty("--row-idx", String(idx));
-      const meter = block.querySelector("[data-meter]");
-      if (!meter) return;
-      const fill = Math.min(10, Math.max(1, Number(meter.dataset.meter || 8)));
-      renderMeterSegments(meter, fill);
-
-      block.addEventListener("mouseenter", () => {
-        hoveredRowIdx = idx;
-        setActiveScan(idx);
-        renderMeterSegments(meter, 10);
-        if (barsEl) barsEl.classList.add("is-boosted");
-        setTelemetryText(ROW_TELEMETRY[idx] || TELEMETRY_CYCLE[0]);
-      });
-
-      block.addEventListener("mouseleave", () => {
-        hoveredRowIdx = -1;
-        renderMeterSegments(meter, fill);
-        if (barsEl) barsEl.classList.remove("is-boosted");
-        setActiveScan(activeScanIdx);
-        setTelemetryText(ROW_TELEMETRY[activeScanIdx] || TELEMETRY_CYCLE[cycleIdx]);
-      });
-    });
-
-    if (blocks.length) {
-      setActiveScan(0);
-    }
-
-    if ((blocks.length || labelEl) && !prefersReduced) {
-      if (labelEl) labelEl.style.transition = "opacity 0.2s ease";
-      let ledgerVisible = false;
-
-      if ("IntersectionObserver" in window && (ledger || labelEl)) {
-        const obs = new IntersectionObserver(
-          (entries) => { ledgerVisible = Boolean(entries[0]?.isIntersecting); },
-          { threshold: 0.05 }
-        );
-        obs.observe(ledger || labelEl);
-      } else {
-        ledgerVisible = true;
-      }
-
-      setInterval(() => {
-        if (!ledgerVisible || document.hidden || hoveredRowIdx >= 0) return;
-        scanTick += 1;
-        activeScanIdx = (activeScanIdx + 1) % Math.max(1, blocks.length);
-        setActiveScan(activeScanIdx);
-        if (scanTick % 2 === 1) {
-          setTelemetryText(ROW_TELEMETRY[activeScanIdx] || TELEMETRY_CYCLE[cycleIdx]);
-        } else {
-          cycleIdx = (cycleIdx + 1) % TELEMETRY_CYCLE.length;
-          setTelemetryText(TELEMETRY_CYCLE[cycleIdx]);
-        }
-      }, 2400);
-    }
-
-    document.addEventListener("portfolio:langchange", () => {
-      const activeEntry = hoveredRowIdx >= 0 ? ROW_TELEMETRY[hoveredRowIdx] : currentTelemetryEntry;
-      if (labelEl && activeEntry) {
-        labelEl.textContent = htmlEl.lang === "nl" ? activeEntry.nl : activeEntry.en;
-      }
-    });
+    // Static clean Tech Stack & Tools card; no fake telemetry cycling needed.
   }
 
   /* =========================================================
