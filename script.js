@@ -1573,7 +1573,7 @@
     }
 
     if (cmd === "stack") {
-      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP · OpenCore");
+      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP · OpenCore\nAI: Claude Code · Cursor · Codex · Antigravity · Goose · Orca · T3 Code");
       return;
     }
 
