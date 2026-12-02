@@ -85,6 +85,7 @@
     <script src="./script.js?v=20261114k" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <canvas id="edoardo-dither-bg" class="edoardo-dither-bg" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main" data-en="Skip to content" data-nl="Ga naar inhoud">Skip to content</a>
 
@@ -317,6 +318,32 @@
             </p>
           </div>
 
+          <!-- FEATURED BUILD -->
+          <article class="featured-build" data-reveal>
+            <a class="shot-frame" href="https://orthese-site.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Orthese live site">
+              <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i><span>orthese-site.vercel.app</span></span>
+              <img src="./images/projects/orthese.webp" width="1200" height="800" loading="lazy" alt="Start page of the Orthese website" data-alt-en="Start page of the Orthese website" data-alt-nl="Startpagina van de Orthese-website" />
+            </a>
+            <div class="featured-copy">
+              <span class="featured-kicker" data-en="FEATURED BUILD" data-nl="UITGELICHT PROJECT">FEATURED BUILD</span>
+              <h3>Orthese</h3>
+              <p
+                data-en="My own website for an AI workspace: landing page, marketplace, documentation and a login with two-step verification. Mostly built with AI coding tools."
+                data-nl="Mijn eigen website voor een AI-werkruimte: landingspagina, marketplace, documentatie en een login met tweestapsverificatie. Grotendeels gebouwd met AI-codeertools."
+              >
+                My own website for an AI workspace: landing page, marketplace, documentation and a login with two-step verification. Mostly built with AI coding tools.
+              </p>
+              <div class="ws-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>PostgreSQL</span><span>Vercel</span></div>
+              <a class="ca-ticket-btn" href="https://orthese-site.vercel.app/" target="_blank" rel="noreferrer">
+                <span class="btn-label" data-odometer data-en="OPEN LIVE SITE" data-nl="OPEN LIVE SITE">OPEN LIVE SITE</span>
+                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
           <!-- XAI BOT EXPANDING PILL SWITCHER (PINNED REPOSITORIES ONLY) -->
           <div class="xai-pill-bar" id="xai-pill-bar" role="tablist" aria-label="Pinned Repository Switcher">
             <button type="button" class="xai-pill is-active" role="tab" aria-selected="true" data-pill-item="Neo">
@@ -355,6 +382,10 @@
 
               <div class="workspace-detail-pane">
                 <div>
+                  <figure class="shot-frame ws-shot">
+                    <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i><span id="ws-shot-label">Neo</span></span>
+                    <img id="ws-shot" src="./images/projects/neo.webp" width="1200" height="800" loading="lazy" alt="Screenshot of Neo" />
+                  </figure>
                   <div class="ws-status-badge" id="ws-status">LOCAL-FIRST · DESKTOP &amp; WEB</div>
                   <h3 class="ws-title" id="ws-title">Neo</h3>
                   <p class="ws-desc" id="ws-desc"></p>

@@ -1293,6 +1293,13 @@
     renderTraceLines(wsTrace, isNl ? item.traceNl : item.traceEn);
     if (wsStatus) wsStatus.textContent = isNl ? item.statusNl : item.statusEn;
     if (wsTitle) wsTitle.textContent = item.key;
+    const wsShot = document.getElementById("ws-shot");
+    if (wsShot) {
+      wsShot.src = `./images/projects/${item.key.toLowerCase()}.webp`;
+      wsShot.alt = isNl ? `Schermafbeelding van ${item.key}` : `Screenshot of ${item.key}`;
+      const wsShotLabel = document.getElementById("ws-shot-label");
+      if (wsShotLabel) wsShotLabel.textContent = item.key;
+    }
     if (wsDesc) wsDesc.textContent = isNl ? item.descNl : item.descEn;
 
     if (wsPoints) {
@@ -2677,4 +2684,31 @@
   initScrollReveal();
   loadRepos();
   initGithubContributions();
+})();
+
+/* =========================================================
+   SCROLL PROGRESS BAR
+   ========================================================= */
+(function initScrollProgress() {
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
+  let ticking = false;
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${ratio})`;
+    ticking = false;
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", update);
+  update();
 })();
