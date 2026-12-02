@@ -74,7 +74,6 @@
       statusNl: "OFFLINE-FIRST · LIVE PWA",
       path: "~/lukag712/Trinity",
       repoUrl: "https://github.com/LukaG712/Trinity",
-      liveUrl: "https://lukag712.github.io/Trinity",
       descEn:
         "A local-first wishlist and budget-tracking app that runs entirely in your browser without accounts, cloud sync, or tracking.",
       descNl:
@@ -88,7 +87,7 @@
         "▸ [pwa]     Service worker precached for offline launch",
         "▸ [privacy] 0 cookies · 0 analytics · 100% browser storage",
         "▸ [sync]    Wishlist & budget entries saved locally",
-        "✓ Deployed at https://lukag712.github.io/Trinity"
+        "✓ Ready to self-host · source on GitHub"
       ].join("\n"),
       traceNl: [
         "┌──────────────┐   CACHE   ┌───────────────┐   OPSLAG    ┌──────────────┐",
@@ -99,7 +98,7 @@
         "▸ [pwa]     Service worker voor offline gebruik gebouwd",
         "▸ [privacy] 0 cookies · 0 tracking · 100% lokale opslag",
         "▸ [sync]    Verlanglijstjes en budgetten lokaal opgeslagen",
-        "✓ Live op https://lukag712.github.io/Trinity"
+        "✓ Klaar voor zelf hosten · broncode op GitHub"
       ].join("\n"),
       pointsEn: [
         "Zero signups, zero tracking, zero external servers",
@@ -224,7 +223,6 @@
       description: WORKSPACE_DATA.Trinity.descEn,
       language: "TypeScript",
       html_url: "https://github.com/LukaG712/Trinity",
-      homepage: "https://lukag712.github.io/Trinity",
       topics: ["local-first", "pwa", "react", "typescript", "wishlist"]
     },
     {
@@ -723,7 +721,7 @@
     let rings = [];
 
     function buildRings() {
-      const rng = createRng(20071211);
+      const rng = createRng(424242);
       halfDesignPx = Math.max(height * 0.52, width * 0.55);
       const pxScale = Math.min(1.06, Math.max(0.68, halfDesignPx / 480));
 
@@ -1551,8 +1549,8 @@
       appendTermLine(
         isNl
           ? [
-              "NAAM:       Luka Gosseye (*11/12/2007)",
-              "LOCATIE:    Pastoor Eykenslaan 34, 2547 Lint",
+              "NAAM:       Luka Gosseye",
+              "LOCATIE:    2547 Lint, Antwerpen",
               "E-MAIL:     gosseyeluka@gmail.com",
               "OPLEIDING:  2023–2025 Applicatie- en Databeheer (Campus Sint-Ursula, Lier)",
               "            2019–2023 Bedrijf en Organisatie (Campus Sint-Ursula, Lier)",
@@ -1561,8 +1559,8 @@
               "TALEN:      Nederlands (Moedertaal) · Engels (Vlot) · Frans (Basiskennis)"
             ].join("\n")
           : [
-              "NAME:       Luka Gosseye (*11/12/2007)",
-              "LOCATION:   Pastoor Eykenslaan 34, 2547 Lint, Belgium",
+              "NAME:       Luka Gosseye",
+              "LOCATION:   2547 Lint, Antwerp, Belgium",
               "EMAIL:      gosseyeluka@gmail.com",
               "EDUCATION:  2023–2025 Application & Data Management (Campus Sint-Ursula, Lier)",
               "            2019–2023 Business & Organisation (Campus Sint-Ursula, Lier)",
@@ -1575,7 +1573,7 @@
     }
 
     if (cmd === "stack") {
-      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP · OpenCore");
+      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP · OpenCore\nAI: Claude Code · Cursor · Codex · Antigravity · Goose · Orca · T3 Code");
       return;
     }
 
@@ -1611,7 +1609,7 @@
   if (copyVcardBtn) {
     copyVcardBtn.addEventListener("click", () => {
       copyText(
-        "Luka Gosseye\nEmail: gosseyeluka@gmail.com\nAddress: Pastoor Eykenslaan 34, 2547 Lint\nGitHub: https://github.com/LukaG712",
+        "Luka Gosseye\nEmail: gosseyeluka@gmail.com\nLocation: 2547 Lint, Antwerp\nGitHub: https://github.com/LukaG712",
         "Contact details copied",
         "Contactgegevens gekopieerd"
       );
