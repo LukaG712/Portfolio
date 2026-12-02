@@ -235,6 +235,7 @@ textarea {
   object-fit: cover;
   filter: grayscale(100%) contrast(1.1);
   border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
 }
 
 .topbar-right-wrap {
@@ -831,6 +832,7 @@ textarea {
   border-radius: 4px;
   object-fit: cover;
   object-position: center 35%;
+  background: var(--surface-elevated);
   filter: grayscale(100%) contrast(1.1);
   transition: filter 0.3s ease;
 }
