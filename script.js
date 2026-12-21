@@ -8,7 +8,7 @@
   const CONTRIB_EXTERNAL_API = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`;
   const DEFAULT_PINNED_REPOS = ["Neo", "Trinity", "CortexMD", "Mimic"];
   const MAX_PINNED_REPOS = 6;
-  const REPO_CACHE_KEY = "luka-bw-pinned-repos-v3";
+  const REPO_CACHE_KEY = "luka-bw-repos-v4";
   const REPO_CACHE_TTL = 300 * 1000;
   const CONTRIB_CACHE_KEY = "luka-bw-gh-contrib-v1";
   const CONTRIB_CACHE_TTL = 600 * 1000;
@@ -16,9 +16,222 @@
   const LANG_KEY = "luka-bw-lang";
   const SOUND_KEY = "luka-bw-sound";
 
+  const ORTHESE_ECOSYSTEM = {
+    design: {
+      key: "design",
+      title: "Orthese Design",
+      statusEn: "FLAGSHIP PRODUCT · PUBLIC",
+      statusNl: "VLAGGENSCHIP · PUBLIEK",
+      platformEn: "WINDOWS · macOS · LINUX",
+      platformNl: "WINDOWS · macOS · LINUX",
+      traceEn: "FLAGSHIP // Local-first desktop studio · imports .orthese-handoff.json",
+      traceNl: "VLAGGENSCHIP // Lokale desktopstudio · importeert .orthese-handoff.json",
+      descEn:
+        "A local-first visual design and AI-assisted app-building studio (rebranded from Frontwork). Design on an obsidian multi-page canvas, install live UI kits without rebuilding, and edit real React + Vite + Tailwind codebases visually with AST diffs.",
+      descNl:
+        "Een local-first visuele ontwerp- en AI-appstudio (opvolger van Frontwork). Ontwerp op een donker canvas met meerdere pagina's, installeer live UI-kits zonder rebuild en bewerk echte React + Vite + Tailwind code visueel met AST-diffs.",
+      pointsEn: [
+        "12 live UI kits, 199 previewable components & 23 commercial-free display fonts",
+        "BYO AI providers (OpenRouter, OpenAI, Anthropic) via OS-encrypted safeStorage + built-in MCP server",
+        "Meta Astryx 7-theme system, React/HTML/SVG/PNG export & manual .orthese-handoff.json import"
+      ],
+      pointsNl: [
+        "12 live UI-kits, 199 componenten & 23 vrij te gebruiken display-fonts",
+        "Eigen AI-providers (OpenRouter, OpenAI, Anthropic) via OS-versleutelde safeStorage + ingebouwde MCP-server",
+        "Meta Astryx 7-themasysteem, React/HTML/SVG/PNG-export & handmatige .orthese-handoff.json import"
+      ],
+      tags: ["Electron", "React 19", "TypeScript", "Tailwind CSS", "Vite", "MCP"],
+      screenshot: "./images/projects/orthese-design.webp",
+      screenshotUrl: "https://frontwork-page.vercel.app/",
+      screenshotDomain: "frontwork-page.vercel.app",
+      actions: [
+        {
+          labelEn: "Live Showcase",
+          labelNl: "Live Showcase",
+          href: "https://frontwork-page.vercel.app/",
+          variant: "primary"
+        },
+        {
+          labelEn: "Source on GitHub",
+          labelNl: "Broncode op GitHub",
+          href: "https://github.com/LukaG712/OrtheseDesign",
+          variant: "secondary"
+        },
+        {
+          labelEn: "Releases",
+          labelNl: "Releases",
+          href: "https://github.com/LukaG712/OrtheseDesign/releases/latest",
+          variant: "secondary"
+        }
+      ],
+      privateBadge: false
+    },
+    hub: {
+      key: "hub",
+      title: "Orthese Hub",
+      statusEn: "IN DEVELOPMENT · WIN x64",
+      statusNl: "IN ONTWIKKELING · WIN x64",
+      platformEn: "OPTIONAL FAMILY MANAGER",
+      platformNl: "OPTIONELE APPBEHEERDER",
+      traceEn: "BOUNDARY // Optional doorway for releases & launch — never required to run apps",
+      traceNl: "GRENS // Optionele launcher voor updates — nooit verplicht om apps te draaien",
+      descEn:
+        "An optional family app manager for discovering, installing, checking releases, updating, and launching Orthese apps. The first implementation targets Windows x64, starting with Orthese Design release checks and launch workflows.",
+      descNl:
+        "Een optionele appbeheerder voor de Orthese-familie om apps te ontdekken, installeren, updaten en starten. De eerste versie richt zich op Windows x64, beginnend bij releases en updates van Orthese Design.",
+      pointsEn: [
+        "Optional doorway: every Orthese app stays independently useful and updatable",
+        "Initial Windows x64 slice focused on release checks, install/update & launch",
+        "No mandatory shared account, centralized data service, or runtime lock-in"
+      ],
+      pointsNl: [
+        "Optionele ingang: elke Orthese-app blijft volledig zelfstandig bruikbaar",
+        "Eerste Windows x64-versie gericht op releasechecks, installatie/update & starten",
+        "Geen verplicht gedeeld account, centrale cloudservice of runtime-lock-in"
+      ],
+      tags: ["Windows x64", "Desktop", "Release Flow", "Local-First"],
+      actions: [],
+      privateBadge: true,
+      privateLabelEn: "Private Repository · In Development",
+      privateLabelNl: "Privé Repository · In Ontwikkeling"
+    },
+    research: {
+      key: "research",
+      title: "Orthese Research",
+      statusEn: "EARLY SKETCH · WIN DESKTOP",
+      statusNl: "VROEGE SCHETS · WIN DESKTOP",
+      platformEn: "SINGLE-PAGE CAPTURE",
+      platformNl: "ENKELE-PAGINA CAPTURE",
+      traceEn: "HANDOFF // Exports versioned .orthese-handoff.json for explicit manual import into Design",
+      traceNl: "HANDOFF // Exporteert .orthese-handoff.json voor handmatige import in Orthese Design",
+      descEn:
+        "A narrow Windows desktop sketch for design research: capture one user-provided public page at a time with a viewport snapshot, selected semantic sections, local notes, and tags. No site crawling or persisted website cookies.",
+      descNl:
+        "Een gerichte Windows-desktopschets voor designresearch: leg één publieke pagina tegelijk vast met een viewport-snapshot, geselecteerde secties, lokale notities en tags. Zonder crawlen of opgeslagen cookies.",
+      pointsEn: [
+        "Public-address validation and pinned-egress proxy for safer capture boundaries",
+        "Exports versioned .orthese-handoff.json copies (validated up to 25 MiB in Design)",
+        "Strict privacy boundary: independent local storage with zero background sync"
+      ],
+      pointsNl: [
+        "Validatie van publieke adressen en pinned-egress proxy voor veilige capture-grenzen",
+        "Exporteert versiebeheerde .orthese-handoff.json bestanden (tot 25 MiB in Design)",
+        "Strikte privacygrens: volledig lokale opslag zonder automatische synchronisatie"
+      ],
+      tags: ["Windows Desktop", "Capture", "Privacy", ".orthese-handoff.json"],
+      actions: [],
+      privateBadge: true,
+      privateLabelEn: "Private Repository · Early Sketch",
+      privateLabelNl: "Privé Repository · Vroege Schets"
+    },
+    library: {
+      key: "library",
+      title: "Orthese Library",
+      statusEn: "EARLY SKETCH · WIN DESKTOP",
+      statusNl: "VROEGE SCHETS · WIN DESKTOP",
+      platformEn: "CURATED RESOURCE CATALOG",
+      platformNl: "GECUREERDE BRONNENCATALOGUS",
+      traceEn: "BOUNDARY // Independent catalog — provenance & license links, no live Design sync",
+      traceNl: "GRENS // Onafhankelijke catalogus — bron- en licentielinks, geen live sync",
+      descEn:
+        "An exploratory Windows desktop catalog for discovering, filtering, and organizing reusable design resources with upstream provenance, verified license references, compatibility notes, and persistent local collections.",
+      descNl:
+        "Een verkennende Windows-desktopcatalogus om herbruikbare designbronnen te doorzoeken en organiseren met herkomst, geverifieerde licenties, compatibiliteitsnotities en lokale collecties.",
+      pointsEn: [
+        "Curated catalog with search, category filters, and persistent local collections",
+        "Upstream provenance and license links checked directly against source projects",
+        "Standalone scope: marketplace transactions and Design sync intentionally deferred"
+      ],
+      pointsNl: [
+        "Gecureerde catalogus met zoeken, categoriefilters en lokale collecties",
+        "Herkomst en licentielinks rechtstreeks nagekeken bij de originele bronnen",
+        "Zelfstandige scope: marketplace en Design-koppeling bewust uitgesteld"
+      ],
+      tags: ["Windows Desktop", "Catalog", "Licensing", "Local Collections"],
+      actions: [],
+      privateBadge: true,
+      privateLabelEn: "Private Repository · Early Sketch",
+      privateLabelNl: "Privé Repository · Vroege Schets"
+    }
+  };
+
+  const CURATED_WORKBENCH_ORDER = [
+    "ScoutList",
+    "Neo",
+    "Trinity",
+    "CortexMD",
+    "Mimic",
+    "theorie",
+    "Street-Racing-Drag"
+  ];
+
   const WORKSPACE_DATA = {
+    ScoutList: {
+      key: "ScoutList",
+      label: "ScoutList",
+      primaryLang: "TypeScript",
+      kickerEn: "AI WISHLIST & READER PWA",
+      kickerNl: "AI-VERLANGLIJST & READER PWA",
+      statusEn: "LIVE PWA · CLOUD RUN",
+      statusNl: "LIVE PWA · CLOUD RUN",
+      path: "~/lukag712/ScoutList",
+      repoUrl: null,
+      repoPrivate: true,
+      liveUrl: "https://scoutlist-575731071064.europe-west2.run.app",
+      screenshot: "./images/projects/scoutlist.webp",
+      previewMeta: {
+        domain: "scoutlist-575731071064.europe-west2.run.app",
+        badgeEn: "LIVE ON CLOUD RUN",
+        badgeNl: "LIVE OP CLOUD RUN",
+        stats: [
+          { value: "8+", labelEn: "AI Providers", labelNl: "AI-providers" },
+          { value: "5/5", labelEn: "Rules Score", labelNl: "Rules Score" },
+          { value: "PWA", labelEn: "Mobile-First", labelNl: "Mobiel-first" }
+        ],
+        footEn: "INKSTONE & SAGE ZEN UI · SSRF GUARD",
+        footNl: "INKSTONE & SAGE ZEN UI · SSRF-BEVEILIGING"
+      },
+      descEn:
+        "AI-powered product discovery, GitHub repo scouting, Markdown Reader with repo sync, and mobile-first personal wishlist PWA deployed on Google Cloud Run with Firebase Auth and owner-only Firestore rules.",
+      descNl:
+        "AI-gestuurde productontdekking, GitHub-reposcouting, Markdown Reader met reposync en mobielgerichte verlanglijst-PWA op Google Cloud Run met Firebase Auth en strikte Firestore-regels.",
+      traceEn: [
+        "┌─────────────┐   BYOK API   ┌──────────────┐   OWNER DB   ┌────────────┐",
+        "│  NEXT PWA   │ ───────────▶ │   CLOUD RUN  │ ───────────▶ │ FIRESTORE  │",
+        "└─────────────┘              └──────────────┘              └────────────┘",
+        "",
+        "$ bun run build && PORT=8080 node server.js",
+        "▸ [discover] 8+ BYOK AI providers (Gemini, OpenCode, GitHub Models, Ollama)",
+        "▸ [reader]   GitHub .md browser, GFM, TOC & 1-click checklist import",
+        "▸ [security] Owner-only Firestore rules (5/5) + SSRF-protected URL add",
+        "✓ Live PWA running on Google Cloud Run"
+      ].join("\n"),
+      traceNl: [
+        "┌─────────────┐   BYOK API   ┌──────────────┐   OWNER DB   ┌────────────┐",
+        "│  NEXT PWA   │ ───────────▶ │   CLOUD RUN  │ ───────────▶ │ FIRESTORE  │",
+        "└─────────────┘              └──────────────┘              └────────────┘",
+        "",
+        "$ bun run build && PORT=8080 node server.js",
+        "▸ [discover] 8+ eigen AI-providers (Gemini, OpenCode, GitHub Models, Ollama)",
+        "▸ [reader]   GitHub .md-lezer, GFM, TOC & checklist-naar-wishlist import",
+        "▸ [security] Strikte Firestore-regels (5/5) + SSRF-veilige URL-extractie",
+        "✓ Live PWA actief op Google Cloud Run"
+      ].join("\n"),
+      pointsEn: [
+        "Multi-provider BYOK discovery incl. Gemini Search grounding & GitHub repo search",
+        "Full Markdown Reader with GFM, GitHub alerts, Reader Focus mode & repo sync",
+        "Owner-only Firestore rules (scored 5/5) and SSRF-protected URL quick-add"
+      ],
+      pointsNl: [
+        "Multi-provider BYOK-ontdekking incl. Gemini Search grounding & GitHub-repos",
+        "Volledige Markdown Reader met GFM, GitHub alerts, Focus-modus & reposync",
+        "Firestore-regels enkel voor eigenaar (5/5 score) en SSRF-veilige quick-add"
+      ],
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Firestore", "Cloud Run"]
+    },
     Neo: {
       key: "Neo",
+      label: "Neo",
       primaryLang: "Python · React",
       kickerEn: "LOCAL AI WORKSPACE",
       kickerNl: "LOKALE AI-WERKRUIMTE",
@@ -26,7 +239,9 @@
       statusNl: "LOCAL-FIRST · DESKTOP & WEB",
       path: "~/lukag712/Neo",
       repoUrl: "https://github.com/LukaG712/Neo",
+      repoPrivate: false,
       liveUrl: null,
+      screenshot: "./images/projects/neo.webp",
       descEn:
         "A private, local-first AI chat interface and model comparison dashboard supporting local Ollama models alongside cloud providers on your own machine.",
       descNl:
@@ -67,6 +282,7 @@
     },
     Trinity: {
       key: "Trinity",
+      label: "Trinity",
       primaryLang: "TypeScript",
       kickerEn: "PRIVACY-FIRST PWA",
       kickerNl: "PRIVACYVRIENDELIJKE PWA",
@@ -74,6 +290,9 @@
       statusNl: "OFFLINE-FIRST · LIVE PWA",
       path: "~/lukag712/Trinity",
       repoUrl: "https://github.com/LukaG712/Trinity",
+      repoPrivate: false,
+      liveUrl: null,
+      screenshot: "./images/projects/trinity.webp",
       descEn:
         "A local-first wishlist and budget-tracking app that runs entirely in your browser without accounts, cloud sync, or tracking.",
       descNl:
@@ -114,6 +333,7 @@
     },
     CortexMD: {
       key: "CortexMD",
+      label: "CortexMD",
       primaryLang: "TypeScript",
       kickerEn: "AI & PKM PLATFORM",
       kickerNl: "AI & KENNISPLATFORM",
@@ -121,7 +341,9 @@
       statusNl: "MARKDOWN-FIRST · ZELF-GEHOST",
       path: "~/lukag712/CortexMD",
       repoUrl: "https://github.com/LukaG712/CortexMD",
+      repoPrivate: false,
       liveUrl: null,
+      screenshot: "./images/projects/cortexmd.webp",
       descEn:
         "Self-hosted, Markdown-first, AI-native personal knowledge management platform inspired by Obsidian, Notion, and NotebookLM.",
       descNl:
@@ -162,6 +384,7 @@
     },
     Mimic: {
       key: "Mimic",
+      label: "Mimic",
       primaryLang: "JavaScript",
       kickerEn: "CDP WEB ARCHIVER & ANALYZER",
       kickerNl: "CDP WEB-ARCHIVER & ANALYSE",
@@ -169,7 +392,9 @@
       statusNl: "CDP ENGINE · OPEN SOURCE",
       path: "~/lukag712/Mimic",
       repoUrl: "https://github.com/LukaG712/Mimic",
+      repoPrivate: false,
       liveUrl: null,
+      screenshot: "./images/projects/mimic.webp",
       descEn:
         "Capture live websites into self-contained offline directories via Chrome DevTools Protocol (CDP), complete with a local caching proxy and static JS bundle analysis via REA.",
       descNl:
@@ -207,37 +432,243 @@
         "Automatische desktop- en mobiele viewport-verificatie"
       ],
       tags: ["JavaScript", "Node.js", "CDP", "Python", "REA", "Archiver"]
+    },
+    theorie: {
+      key: "theorie",
+      label: "Theorie B",
+      primaryLang: "JavaScript",
+      kickerEn: "OFFLINE EXAM & SPACED-REP PWA",
+      kickerNl: "OFFLINE EXAMEN & HERHAAL-PWA",
+      statusEn: "LIVE PWA · ZERO DEPENDENCIES",
+      statusNl: "LIVE PWA · NUL DEPENDENCIES",
+      path: "~/lukag712/theorie",
+      repoUrl: "https://github.com/LukaG712/theorie",
+      repoPrivate: false,
+      liveUrl: "https://lukag712.github.io/theorie/",
+      screenshot: "./images/projects/theorie.webp",
+      previewMeta: {
+        domain: "lukag712.github.io/theorie/",
+        badgeEn: "LIVE · OFFLINE PWA",
+        badgeNl: "LIVE · OFFLINE PWA",
+        stats: [
+          { value: "1,034", labelEn: "Questions", labelNl: "Vragen" },
+          { value: "35", labelEn: "Topics", labelNl: "Onderwerpen" },
+          { value: "7", labelEn: "Arcade Modes", labelNl: "Arcademodi" }
+        ],
+        footEn: "DUTCH TTS + 15S TIMER · JSON BACKUP",
+        footNl: "NL SPRAAK + 15S TIMER · JSON-BACK-UP"
+      },
+      descEn:
+        "Zero-dependency static offline PWA for the Belgian driver's license B theory exam with 1,034 questions across 35 syllabus topics, 50-point heavy-fault rules, Dutch speech synthesis, spaced repetition, and 7 arcade modes.",
+      descNl:
+        "Statische offline PWA zonder externe packages voor het Belgische theorie-examen rijbewijs B: 1.034 vragen over 35 onderwerpen, 50-puntenregels, Nederlandse voorleesfunctie, slim herhalen en 7 arcademodi.",
+      traceEn: [
+        "┌─────────────┐   SW CACHE   ┌──────────────┐   LOCAL DB   ┌────────────┐",
+        "│  STATIC UI  │ ───────────▶ │ QUESTIONS.JS │ ───────────▶ │ STORAGE    │",
+        "└─────────────┘              └──────────────┘              └────────────┘",
+        "",
+        "$ node validate.mjs",
+        "▸ [bank]   1,034 unique questions across 35 syllabus topics",
+        "▸ [rules]  50-pt exam (41/50 pass, 2x heavy fault instant fail)",
+        "▸ [srs]    Spaced repetition (1/3/7/14/30d) + Dutch TTS 15s timer",
+        "✓ Live at lukag712.github.io/theorie/"
+      ].join("\n"),
+      traceNl: [
+        "┌─────────────┐   SW CACHE   ┌──────────────┐   LOCAL DB   ┌────────────┐",
+        "│  STATIC UI  │ ───────────▶ │ QUESTIONS.JS │ ───────────▶ │ STORAGE    │",
+        "└─────────────┘              └──────────────┘              └────────────┘",
+        "",
+        "$ node validate.mjs",
+        "▸ [bank]   1.034 unieke vragen over 35 syllabusonderwerpen",
+        "▸ [regels] 50-puntenexamen (41/50 geslaagd, 2x zware fout gezakt)",
+        "▸ [srs]    Slim herhalen (1/3/7/14/30d) + NL voorlezen & 15s timer",
+        "✓ Live op lukag712.github.io/theorie/"
+      ].join("\n"),
+      pointsEn: [
+        "Official-style 50-point exam scoring, heavy-fault rules & Dutch TTS 15s timer",
+        "Spaced repetition, flashcards, traffic sign battle & 7 arcade quiz modes",
+        "Keyboard accessible, offline installable & JSON progress backup/restore"
+      ],
+      pointsNl: [
+        "50-puntenexamen met zware foutenregels, NL-spraak & 15-secondentimer",
+        "Slim herhalen, studiekaarten, Borden Battle & 7 arcademodi",
+        "Toetsenbordtoegankelijk, offline installeerbaar & JSON-back-up/herstel"
+      ],
+      tags: ["JavaScript", "PWA", "Offline-First", "Accessibility", "Spaced Repetition"]
+    },
+    "Street-Racing-Drag": {
+      key: "Street-Racing-Drag",
+      label: "Street Drag",
+      primaryLang: "JavaScript",
+      kickerEn: "PHASER 4 ES-MODULE ARCADE GAME",
+      kickerNl: "PHASER 4 ES-MODULE ARCADEGAME",
+      statusEn: "LIVE WEB GAME · NO BUNDLER",
+      statusNl: "LIVE WEBGAME · ZONDER BUNDLER",
+      path: "~/lukag712/Street-Racing-Drag",
+      repoUrl: "https://github.com/LukaG712/Street-Racing-Drag",
+      repoPrivate: false,
+      liveUrl: "https://lukag712.github.io/Street-Racing-Drag/",
+      screenshot: "./images/projects/street-racing-drag.webp",
+      previewMeta: {
+        domain: "lukag712.github.io/Street-Racing-Drag/",
+        badgeEn: "LIVE · PHASER 4",
+        badgeNl: "LIVE · PHASER 4",
+        stats: [
+          { value: "85", labelEn: "Real Engines", labelNl: "Echte Motoren" },
+          { value: "144", labelEn: "Tune Parts", labelNl: "Onderdelen" },
+          { value: "16 Ch", labelEn: "Story Mode", labelNl: "Story Mode" }
+        ],
+        footEn: "PURE ES MODULES · ZERO BUILD STEP",
+        footNl: "PURE ES-MODULES · GEEN BUILDSTAP"
+      },
+      descEn:
+        "Browser-based arcade drag racing game built with Phaser 4 using pure ES modules and zero bundler. Features a 16-chapter Story Mode, 85 real-world engines, 144 standalone parts, Launch Lab reaction trainer, and a simulated 1/4-mile dyno garage.",
+      descNl:
+        "Arcade dragracing-game in de browser gebouwd met Phaser 4 en pure ES-modules zonder bundler. Met 16-hoofdstukken Story Mode, 85 echte motoren, 144 losse onderdelen, Launch Lab reactietrainer en 1/4-mijl dynogarage.",
+      traceEn: [
+        "┌─────────────┐   ES MODS    ┌──────────────┐   PHYSICS    ┌────────────┐",
+        "│  PHASER 4   │ ───────────▶ │ GARAGE/SHOP  │ ───────────▶ │ 1/4-MILE   │",
+        "└─────────────┘              └──────────────┘              └────────────┘",
+        "",
+        "$ python3 -m http.server 8080 # zero build step",
+        "▸ [story]  16 chapters across 3 acts + Pink Slip Boss Battles",
+        "▸ [builds] 85 real-world engines + 144 standalone parts (16 slots)",
+        "▸ [lab]    Sportsman & Pro tree reaction trainer + dyno telemetry",
+        "✓ Live at lukag712.github.io/Street-Racing-Drag/"
+      ].join("\n"),
+      traceNl: [
+        "┌─────────────┐   ES MODS    ┌──────────────┐   PHYSICS    ┌────────────┐",
+        "│  PHASER 4   │ ───────────▶ │ GARAGE/SHOP  │ ───────────▶ │ 1/4-MILE   │",
+        "└─────────────┘              └──────────────┘              └────────────┘",
+        "",
+        "$ python3 -m http.server 8080 # geen buildstap",
+        "▸ [story]  16 hoofdstukken in 3 aktes + Pink Slip Boss Battles",
+        "▸ [builds] 85 echte motoren + 144 losse onderdelen (16 slots)",
+        "▸ [lab]    Sportsman & Pro tree reactietrainer + dynotelemetrie",
+        "✓ Live op lukag712.github.io/Street-Racing-Drag/"
+      ].join("\n"),
+      pointsEn: [
+        "Pure ES modules — zero bundler or build step required",
+        "85 real-world engines (incl. 15 crate-only legends) & 144 performance parts",
+        "16-chapter Story Mode, Launch Lab trainer & live pixel-art dyno turntable"
+      ],
+      pointsNl: [
+        "Pure ES-modules — geen bundler of buildstap nodig",
+        "85 echte motoren (incl. 15 crate-exclusives) & 144 losse onderdelen",
+        "16-hoofdstukken Story Mode, Launch Lab trainer & live dynogarage"
+      ],
+      tags: ["JavaScript", "Phaser 4", "ES Modules", "Game Dev", "Zero-Build"]
     }
   };
 
-  const FALLBACK_REPOS = [
+  const CATALOG_PROJECTS = [
     {
-      name: "Neo",
-      description: WORKSPACE_DATA.Neo.descEn,
-      language: "Python",
-      html_url: "https://github.com/LukaG712/Neo",
-      topics: ["ai", "ollama", "fastapi", "react", "electron"]
+      name: "OrtheseDesign",
+      displayName: "Orthese Design",
+      categories: ["ai", "tools"],
+      ortheseApp: "design",
+      language: "TypeScript",
+      repoUrl: "https://github.com/LukaG712/OrtheseDesign",
+      repoPrivate: false,
+      liveUrl: "https://frontwork-page.vercel.app/",
+      descEn:
+        "Flagship local-first visual design & AI app-building studio. 12 live UI kits, 199 components, AST React code editing, BYO AI & MCP server.",
+      descNl:
+        "Vlaggenschip local-first visuele ontwerp- en AI-appstudio. 12 live UI-kits, 199 componenten, AST React-bewerking, eigen AI & MCP-server.",
+      topics: ["Electron", "React 19", "Tailwind CSS", "MCP"]
     },
     {
-      name: "Trinity",
-      description: WORKSPACE_DATA.Trinity.descEn,
+      name: "ScoutList",
+      displayName: "ScoutList",
+      categories: ["ai", "web"],
+      workbenchKey: "ScoutList",
       language: "TypeScript",
-      html_url: "https://github.com/LukaG712/Trinity",
-      topics: ["local-first", "pwa", "react", "typescript", "wishlist"]
+      repoUrl: null,
+      repoPrivate: true,
+      liveUrl: "https://scoutlist-575731071064.europe-west2.run.app",
+      descEn:
+        "AI-powered product discovery, GitHub repo scouting, Markdown Reader & repo sync, and mobile-first wishlist PWA on Google Cloud Run.",
+      descNl:
+        "AI-gedreven productontdekking, GitHub-reposcouting, Markdown Reader met reposync en mobiele verlanglijst-PWA op Google Cloud Run.",
+      topics: ["Next.js", "Firebase", "Firestore", "Cloud Run"]
+    },
+    {
+      name: "Neo",
+      displayName: "Neo",
+      categories: ["ai", "tools"],
+      workbenchKey: "Neo",
+      language: "Python · React",
+      repoUrl: "https://github.com/LukaG712/Neo",
+      repoPrivate: false,
+      liveUrl: null,
+      descEn: WORKSPACE_DATA.Neo.descEn,
+      descNl: WORKSPACE_DATA.Neo.descNl,
+      topics: ["FastAPI", "Electron", "Ollama", "Local AI"]
     },
     {
       name: "CortexMD",
-      description: WORKSPACE_DATA.CortexMD.descEn,
+      displayName: "CortexMD",
+      categories: ["ai", "web"],
+      workbenchKey: "CortexMD",
       language: "TypeScript",
-      html_url: "https://github.com/LukaG712/CortexMD",
-      topics: ["ai", "markdown", "nextjs", "pkm", "rag", "sqlite"]
+      repoUrl: "https://github.com/LukaG712/CortexMD",
+      repoPrivate: false,
+      liveUrl: null,
+      descEn: WORKSPACE_DATA.CortexMD.descEn,
+      descNl: WORKSPACE_DATA.CortexMD.descNl,
+      topics: ["Next.js", "SQLite", "RAG", "Markdown"]
+    },
+    {
+      name: "Trinity",
+      displayName: "Trinity",
+      categories: ["web"],
+      workbenchKey: "Trinity",
+      language: "TypeScript",
+      repoUrl: "https://github.com/LukaG712/Trinity",
+      repoPrivate: false,
+      liveUrl: null,
+      descEn: WORKSPACE_DATA.Trinity.descEn,
+      descNl: WORKSPACE_DATA.Trinity.descNl,
+      topics: ["React", "PWA", "Docker", "Offline-First"]
     },
     {
       name: "Mimic",
-      description: WORKSPACE_DATA.Mimic.descEn,
+      displayName: "Mimic",
+      categories: ["tools"],
+      workbenchKey: "Mimic",
       language: "JavaScript",
-      html_url: "https://github.com/LukaG712/Mimic",
-      topics: ["cdp", "nodejs", "python", "offline-proxy", "archiver"]
+      repoUrl: "https://github.com/LukaG712/Mimic",
+      repoPrivate: false,
+      liveUrl: null,
+      descEn: WORKSPACE_DATA.Mimic.descEn,
+      descNl: WORKSPACE_DATA.Mimic.descNl,
+      topics: ["Node.js", "CDP", "Python", "REA"]
+    },
+    {
+      name: "theorie",
+      displayName: "Theorie B",
+      categories: ["web"],
+      workbenchKey: "theorie",
+      language: "JavaScript",
+      repoUrl: "https://github.com/LukaG712/theorie",
+      repoPrivate: false,
+      liveUrl: "https://lukag712.github.io/theorie/",
+      descEn: WORKSPACE_DATA.theorie.descEn,
+      descNl: WORKSPACE_DATA.theorie.descNl,
+      topics: ["PWA", "Offline-First", "Dutch TTS", "Zero-Deps"]
+    },
+    {
+      name: "Street-Racing-Drag",
+      displayName: "Street Drag",
+      categories: ["web"],
+      workbenchKey: "Street-Racing-Drag",
+      language: "JavaScript",
+      repoUrl: "https://github.com/LukaG712/Street-Racing-Drag",
+      repoPrivate: false,
+      liveUrl: "https://lukag712.github.io/Street-Racing-Drag/",
+      descEn: WORKSPACE_DATA["Street-Racing-Drag"].descEn,
+      descNl: WORKSPACE_DATA["Street-Racing-Drag"].descNl,
+      topics: ["Phaser 4", "ES Modules", "Game Dev", "Zero-Build"]
     }
   ];
 
@@ -255,6 +686,21 @@
   const topbarRightWrap = document.querySelector(".topbar-right-wrap");
   const toastEl = document.getElementById("copy-toast");
 
+  // Orthese Ecosystem elements
+  const ortheseTabBar = document.getElementById("orthese-app-tabs");
+  const ortheseTopologySvg = document.getElementById("orthese-topology-svg");
+  const ortheseTraceBar = document.getElementById("orthese-trace-bar");
+  const ortheseStatus = document.getElementById("orthese-status");
+  const orthesePlatform = document.getElementById("orthese-platform");
+  const ortheseAppTitle = document.getElementById("orthese-app-title");
+  const ortheseAppDesc = document.getElementById("orthese-app-desc");
+  const ortheseAppPoints = document.getElementById("orthese-app-points");
+  const ortheseAppTags = document.getElementById("orthese-app-tags");
+  const ortheseAppActions = document.getElementById("orthese-app-actions");
+  const ortheseShotWrap = document.getElementById("orthese-shot-wrap");
+  const ortheseShot = document.getElementById("orthese-shot");
+  const ortheseShotLabel = document.getElementById("orthese-shot-label");
+
   // Workspace elements
   const pillBar = document.getElementById("xai-pill-bar");
   const wsKicker = document.getElementById("ws-kicker");
@@ -267,6 +713,10 @@
   const wsTags = document.getElementById("ws-tags");
   const wsRepoBtn = document.getElementById("ws-repo-btn");
   const wsLiveBtn = document.getElementById("ws-live-btn");
+  const wsPrivateBadge = document.getElementById("ws-private-badge");
+  const wsShot = document.getElementById("ws-shot");
+  const wsShotPreview = document.getElementById("ws-shot-preview");
+  const wsShotLabel = document.getElementById("ws-shot-label");
 
   // Repo Index elements
   const repoGrid = document.getElementById("home-projects");
@@ -297,9 +747,10 @@
   const cmdInput = document.getElementById("cmd-input");
   const cmdResults = document.getElementById("cmd-results");
 
-  let activeWorkspaceKey = "Neo";
+  let activeOrtheseApp = "design";
+  let activeWorkspaceKey = "ScoutList";
   let activeFilter = "all";
-  let renderedRepos = [];
+  let catalogProjects = CATALOG_PROJECTS.map((p) => ({ ...p }));
   let contribPayload = null;
   let toastTimer = null;
   let cmdSelectedIndex = 0;
@@ -515,8 +966,9 @@
 
     animateHeroWords();
     buildAllOdometers();
+    renderOrtheseApp(activeOrtheseApp);
     renderWorkspace(activeWorkspaceKey);
-    if (renderedRepos.length) renderRepoGrid(renderedRepos);
+    renderRepoGrid(catalogProjects);
     if (contribPayload) renderContributionMatrix(contribPayload);
     setSound(soundEnabled, false);
     document.dispatchEvent(new CustomEvent("portfolio:langchange"));
@@ -1189,20 +1641,146 @@
   }
 
   /* =========================================================
-     5. XAI-BOT EXPANDING PILL WORKSPACE (PINNED REPOSITORIES)
+     5. ORTHESE ECOSYSTEM SHOWCASE & WORKBENCH CONTROLLER
      ========================================================= */
+  function renderOrtheseApp(appKey) {
+    const app = ORTHESE_ECOSYSTEM[appKey] || ORTHESE_ECOSYSTEM.design;
+    activeOrtheseApp = app.key;
+    const isNl = htmlEl.lang === "nl";
+
+    if (ortheseTabBar) {
+      ortheseTabBar.querySelectorAll(".orthese-tab[data-orthese-app]").forEach((btn) => {
+        const active = btn.dataset.ortheseApp === activeOrtheseApp;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    if (ortheseTopologySvg) {
+      ortheseTopologySvg.querySelectorAll("[data-orthese-node]").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.ortheseNode === activeOrtheseApp);
+      });
+    }
+
+    if (ortheseTraceBar) {
+      ortheseTraceBar.innerHTML = `<code>${escapeHtml(isNl ? app.traceNl : app.traceEn)}</code>`;
+    }
+    if (ortheseShotWrap && ortheseShot) {
+      if (app.screenshot) {
+        ortheseShotWrap.hidden = false;
+        ortheseShotWrap.href = app.screenshotUrl || "#orthese-ecosystem";
+        ortheseShot.onerror = () => {
+          ortheseShotWrap.hidden = true;
+        };
+        ortheseShot.src = app.screenshot;
+        ortheseShot.alt = isNl ? `Schermafbeelding van ${app.title}` : `Screenshot of ${app.title}`;
+        if (ortheseShotLabel) {
+          ortheseShotLabel.textContent = app.screenshotDomain || app.title;
+        }
+      } else {
+        ortheseShot.onerror = null;
+        ortheseShotWrap.hidden = true;
+      }
+    }
+    if (ortheseStatus) ortheseStatus.textContent = isNl ? app.statusNl : app.statusEn;
+    if (orthesePlatform) orthesePlatform.textContent = isNl ? app.platformNl : app.platformEn;
+    if (ortheseAppTitle) ortheseAppTitle.textContent = app.title;
+    if (ortheseAppDesc) ortheseAppDesc.textContent = isNl ? app.descNl : app.descEn;
+
+    if (ortheseAppPoints) {
+      const list = isNl ? app.pointsNl : app.pointsEn;
+      ortheseAppPoints.innerHTML = list.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
+    }
+    if (ortheseAppTags) {
+      ortheseAppTags.innerHTML = app.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join("");
+    }
+
+    if (ortheseAppActions) {
+      const parts = [];
+      (app.actions || []).forEach((act) => {
+        const label = isNl ? act.labelNl : act.labelEn;
+        const cls = act.variant === "primary" ? "ws-btn-primary" : "ws-btn-secondary";
+        parts.push(
+          `<a class="${cls}" href="${escapeHtml(act.href)}" target="_blank" rel="noreferrer"><span class="ws-btn-label" data-odometer>${escapeHtml(label)}</span><span class="ws-btn-icon" aria-hidden="true">↗</span></a>`
+        );
+      });
+      if (app.privateBadge) {
+        const pLabel = isNl ? app.privateLabelNl : app.privateLabelEn;
+        parts.push(`<span class="orthese-private-badge">${escapeHtml(pLabel)}</span>`);
+      }
+      ortheseAppActions.innerHTML = parts.join("");
+      ortheseAppActions.querySelectorAll("[data-odometer]").forEach(buildOdometerElement);
+    }
+  }
+
+  function initOrtheseEcosystem() {
+    if (ortheseTabBar) {
+      const tabs = [...ortheseTabBar.querySelectorAll(".orthese-tab[data-orthese-app]")];
+      ortheseTabBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".orthese-tab[data-orthese-app]");
+        if (!btn) return;
+        playUiSound("click");
+        renderOrtheseApp(btn.dataset.ortheseApp);
+      });
+      ortheseTabBar.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const idx = tabs.findIndex((t) => t.dataset.ortheseApp === activeOrtheseApp);
+        if (idx === -1) return;
+        e.preventDefault();
+        const nextIdx = e.key === "ArrowRight"
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        playUiSound("click");
+        renderOrtheseApp(tabs[nextIdx].dataset.ortheseApp);
+      });
+    }
+
+    if (ortheseTopologySvg) {
+      ortheseTopologySvg.querySelectorAll("[data-orthese-node]").forEach((node) => {
+        const activate = () => {
+          playUiSound("click");
+          renderOrtheseApp(node.dataset.ortheseNode);
+        };
+        node.addEventListener("click", activate);
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
+  }
+
   function buildDynamicWorkspaceEntry(repo) {
     const lang = repo.language || "Code";
     const topics = Array.isArray(repo.topics) && repo.topics.length ? repo.topics.slice(0, 6) : [lang];
     return {
       key: repo.name,
+      label: repo.name,
+      primaryLang: lang,
       kickerEn: `${lang.toUpperCase()} PINNED REPOSITORY`,
       kickerNl: `${lang.toUpperCase()} VASTGEZETTE REPOSITORY`,
       statusEn: "OPEN SOURCE · GITHUB",
       statusNl: "OPEN SOURCE · GITHUB",
       path: `~/lukag712/${repo.name}`,
       repoUrl: repo.html_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}`,
+      repoPrivate: false,
       liveUrl: repo.homepage || null,
+      screenshot: null,
+      previewMeta: {
+        domain: `github.com/${GITHUB_USERNAME}/${repo.name}`,
+        badgeEn: "GITHUB REPO",
+        badgeNl: "GITHUB REPO",
+        stats: [
+          { value: lang, labelEn: "Language", labelNl: "Taal" },
+          { value: String(topics.length), labelEn: "Topics", labelNl: "Topics" },
+          { value: repo.homepage ? "Live" : "Source", labelEn: "Status", labelNl: "Status" }
+        ],
+        footEn: "DYNAMICALLY SYNCED FROM GITHUB",
+        footNl: "DYNAMISCH GESYNCHRONISEERD MET GITHUB"
+      },
       descEn: repo.description || "Pinned open-source repository on GitHub.",
       descNl: repo.description || "Vastgezette open-source repository op GitHub.",
       traceEn: [
@@ -1254,15 +1832,54 @@
       .join("");
   }
 
-  function syncPinnedPills(repos) {
-    if (!pillBar) return;
-    const pinnedNames = repos.slice(0, MAX_PINNED_REPOS).map((r) => r.name);
-    if (!pinnedNames.length) return;
+  function renderWorkspacePreview(item, isNl) {
+    if (!wsShotPreview) return;
+    const meta = item.previewMeta || {
+      domain: item.liveUrl ? item.liveUrl.replace(/^https?:\/\//, "") : `github.com/${GITHUB_USERNAME}/${item.key}`,
+      badgeEn: item.liveUrl ? "LIVE APP" : "PREVIEW",
+      badgeNl: item.liveUrl ? "LIVE APP" : "PREVIEW",
+      stats: [
+        { value: item.primaryLang || "Code", labelEn: "Stack", labelNl: "Stack" },
+        { value: String((item.tags || []).length), labelEn: "Tech Tags", labelNl: "Tags" },
+        { value: item.repoPrivate ? "Private" : "Public", labelEn: "Source", labelNl: "Broncode" }
+      ],
+      footEn: item.path,
+      footNl: item.path
+    };
+    const statsHtml = (meta.stats || [])
+      .slice(0, 3)
+      .map(
+        (s) =>
+          `<div class="ws-preview-stat"><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(isNl ? s.labelNl : s.labelEn)}</span></div>`
+      )
+      .join("");
 
-    pillBar.innerHTML = pinnedNames
-      .map((name) => {
-        const active = name === activeWorkspaceKey;
-        return `<button type="button" class="xai-pill${active ? " is-active" : ""}" role="tab" aria-selected="${String(active)}" data-pill-item="${escapeHtml(name)}"><span class="pill-indicator" aria-hidden="true"><span class="pill-dot"></span></span><span>${escapeHtml(name)}</span></button>`;
+    wsShotPreview.innerHTML = `
+      <div class="ws-preview-top">
+        <div>
+          <div class="ws-preview-kicker">${escapeHtml(isNl ? item.kickerNl : item.kickerEn)}</div>
+          <div class="ws-preview-title">${escapeHtml(item.label || item.key)}</div>
+          <div class="ws-preview-domain">${escapeHtml(meta.domain)}</div>
+        </div>
+        <span class="ws-preview-badge">${escapeHtml(isNl ? meta.badgeNl : meta.badgeEn)}</span>
+      </div>
+      <div class="ws-preview-stats">${statsHtml}</div>
+      <div class="ws-preview-foot">
+        <span>${escapeHtml(isNl ? meta.footNl : meta.footEn)}</span>
+        <span>${escapeHtml(item.primaryLang || "")}</span>
+      </div>
+    `;
+  }
+
+  function syncWorkbenchPills() {
+    if (!pillBar) return;
+    const keys = CURATED_WORKBENCH_ORDER.filter((k) => Boolean(WORKSPACE_DATA[k]));
+    if (!keys.length) return;
+    pillBar.innerHTML = keys
+      .map((key) => {
+        const active = key === activeWorkspaceKey;
+        const label = WORKSPACE_DATA[key].label || key;
+        return `<button type="button" class="xai-pill${active ? " is-active" : ""}" role="tab" aria-selected="${String(active)}" data-pill-item="${escapeHtml(key)}"><span class="pill-indicator" aria-hidden="true"><span class="pill-dot"></span></span><span>${escapeHtml(label)}</span></button>`;
       })
       .join("");
   }
@@ -1275,11 +1892,24 @@
         renderWorkspace(btn.dataset.pillItem);
       }
     });
+    pillBar.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const pills = [...pillBar.querySelectorAll(".xai-pill[data-pill-item]")];
+      const idx = pills.findIndex((p) => p.dataset.pillItem === activeWorkspaceKey);
+      if (idx === -1) return;
+      e.preventDefault();
+      const nextIdx = e.key === "ArrowRight"
+        ? (idx + 1) % pills.length
+        : (idx - 1 + pills.length) % pills.length;
+      pills[nextIdx].focus();
+      playUiSound("click");
+      renderWorkspace(pills[nextIdx].dataset.pillItem);
+    });
   }
 
   function renderWorkspace(key) {
-    const item = WORKSPACE_DATA[key] || WORKSPACE_DATA.Neo || Object.values(WORKSPACE_DATA)[0];
-    activeWorkspaceKey = key in WORKSPACE_DATA ? key : item.key;
+    const item = WORKSPACE_DATA[key] || WORKSPACE_DATA.ScoutList || Object.values(WORKSPACE_DATA)[0];
+    activeWorkspaceKey = item.key;
     const isNl = htmlEl.lang === "nl";
 
     document.querySelectorAll(".xai-pill[data-pill-item]").forEach((btn) => {
@@ -1292,14 +1922,31 @@
     if (wsPath) wsPath.textContent = item.path;
     renderTraceLines(wsTrace, isNl ? item.traceNl : item.traceEn);
     if (wsStatus) wsStatus.textContent = isNl ? item.statusNl : item.statusEn;
-    if (wsTitle) wsTitle.textContent = item.key;
-    const wsShot = document.getElementById("ws-shot");
-    if (wsShot) {
-      wsShot.src = `./images/projects/${item.key.toLowerCase()}.webp`;
-      wsShot.alt = isNl ? `Schermafbeelding van ${item.key}` : `Screenshot of ${item.key}`;
-      const wsShotLabel = document.getElementById("ws-shot-label");
-      if (wsShotLabel) wsShotLabel.textContent = item.key;
+    if (wsTitle) wsTitle.textContent = item.label || item.key;
+
+    if (wsShotLabel) {
+      wsShotLabel.textContent = item.previewMeta?.domain || (item.liveUrl ? item.liveUrl.replace(/^https?:\/\//, "") : item.key);
     }
+
+    if (wsShot && wsShotPreview) {
+      if (item.screenshot) {
+        wsShot.onerror = () => {
+          wsShot.hidden = true;
+          renderWorkspacePreview(item, isNl);
+          wsShotPreview.hidden = false;
+        };
+        wsShot.src = item.screenshot;
+        wsShot.alt = isNl ? `Schermafbeelding van ${item.label || item.key}` : `Screenshot of ${item.label || item.key}`;
+        wsShot.hidden = false;
+        wsShotPreview.hidden = true;
+      } else {
+        wsShot.onerror = null;
+        wsShot.hidden = true;
+        renderWorkspacePreview(item, isNl);
+        wsShotPreview.hidden = false;
+      }
+    }
+
     if (wsDesc) wsDesc.textContent = isNl ? item.descNl : item.descEn;
 
     if (wsPoints) {
@@ -1311,22 +1958,29 @@
     }
 
     if (wsRepoBtn) {
-      const isInternal = item.repoUrl.startsWith("#");
-      wsRepoBtn.href = item.repoUrl;
-      wsRepoBtn.target = isInternal ? "_self" : "_blank";
-      const repoLabel = wsRepoBtn.querySelector(".ws-btn-label") || wsRepoBtn;
-      const repoIcon = wsRepoBtn.querySelector(".ws-btn-icon");
-      repoLabel.textContent = isInternal
-        ? isNl ? "Bekijk in CV Dossier" : "View in CV Dossier"
-        : isNl ? "Broncode op GitHub" : "Source on GitHub";
-      if (repoIcon) repoIcon.textContent = isInternal ? "↓" : "↗";
-      buildOdometerElement(repoLabel);
+      if (item.repoPrivate || !item.repoUrl) {
+        wsRepoBtn.hidden = true;
+      } else {
+        wsRepoBtn.hidden = false;
+        const isInternal = item.repoUrl.startsWith("#");
+        wsRepoBtn.href = item.repoUrl;
+        wsRepoBtn.target = isInternal ? "_self" : "_blank";
+        wsRepoBtn.className = item.liveUrl ? "ws-btn-secondary" : "ws-btn-primary";
+        const repoLabel = wsRepoBtn.querySelector(".ws-btn-label") || wsRepoBtn;
+        const repoIcon = wsRepoBtn.querySelector(".ws-btn-icon");
+        repoLabel.textContent = isInternal
+          ? isNl ? "Bekijk in CV Dossier" : "View in CV Dossier"
+          : isNl ? "Broncode op GitHub" : "Source on GitHub";
+        if (repoIcon) repoIcon.textContent = isInternal ? "↓" : "↗";
+        buildOdometerElement(repoLabel);
+      }
     }
 
     if (wsLiveBtn) {
       if (item.liveUrl) {
         wsLiveBtn.hidden = false;
         wsLiveBtn.href = item.liveUrl;
+        wsLiveBtn.className = "ws-btn-primary";
         const liveLabel = wsLiveBtn.querySelector(".ws-btn-label") || wsLiveBtn;
         const liveIcon = wsLiveBtn.querySelector(".ws-btn-icon");
         liveLabel.textContent = isNl ? "Open Live App" : "Launch Live App";
@@ -1336,74 +1990,86 @@
         wsLiveBtn.hidden = true;
       }
     }
+
+    if (wsPrivateBadge) {
+      wsPrivateBadge.hidden = !item.repoPrivate;
+    }
   }
 
   /* =========================================================
-     6. PINNED GITHUB REPO INDEX + HALFTONE HOVER CARDS (MAX 6 PINNED)
+     6. FULL PROJECT CATALOG (8 CURATED BUILDS)
      ========================================================= */
-  function categorizeRepo(repo) {
-    if (repo.name === "CortexMD" || repo.name === "Neo") return "ai";
-    const text = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")}`.toLowerCase();
-    return text.includes("ai") || text.includes("ollama") || text.includes("rag") ? "ai" : "tools";
-  }
-
-  function resolveOnlyPinnedRepos(rawRepos, pinnedNames = DEFAULT_PINNED_REPOS) {
-    const order = (Array.isArray(pinnedNames) && pinnedNames.length ? pinnedNames : DEFAULT_PINNED_REPOS).slice(0, MAX_PINNED_REPOS);
-    const byLower = new Map((rawRepos || []).map((r) => [String(r.name || "").toLowerCase(), r]));
-    const pinned = [];
-
-    order.forEach((name, idx) => {
-      const hit = byLower.get(name.toLowerCase());
-      if (hit) {
-        pinned.push(hit);
-        if (!WORKSPACE_DATA[hit.name]) {
-          WORKSPACE_DATA[hit.name] = buildDynamicWorkspaceEntry(hit, idx);
-        }
-      }
-    });
-
-    if (pinned.length) return pinned;
-    return FALLBACK_REPOS.slice(0, MAX_PINNED_REPOS);
-  }
-
-  function renderRepoGrid(repos) {
+  function renderRepoGrid(projects) {
     if (!repoGrid) return;
-    renderedRepos = repos.slice(0, MAX_PINNED_REPOS);
+    const list = (projects && projects.length ? projects : CATALOG_PROJECTS);
     const isNl = htmlEl.lang === "nl";
 
     repoGrid.innerHTML = "";
-    renderedRepos.forEach((repo) => {
-      const curated = WORKSPACE_DATA[repo.name];
-      const cat = categorizeRepo(repo);
-      const desc = curated ? (isNl ? curated.descNl : curated.descEn) : repo.description || "GitHub repository.";
-      const primaryLang = curated?.primaryLang || repo.language || "Code";
-      const rawTopics = Array.isArray(repo.topics) ? repo.topics : [];
-      const topics = (
-        curated?.tags
-          ? curated.tags.filter((t) => t.toLowerCase() !== primaryLang.toLowerCase())
-          : rawTopics
-      ).slice(0, 4);
+    list.forEach((proj) => {
+      const desc = isNl ? (proj.descNl || proj.descEn) : (proj.descEn || proj.description || "Software project.");
+      const cats = Array.isArray(proj.categories) ? proj.categories : ["tools"];
+      const topics = Array.isArray(proj.topics) ? proj.topics.slice(0, 4) : [];
+      const title = proj.displayName || proj.name;
 
-      const card = document.createElement("a");
+      const card = document.createElement("article");
       card.className = "mono-repo-card";
-      card.href = repo.html_url;
-      card.target = "_blank";
-      card.rel = "noreferrer";
-      card.dataset.category = cat;
-      card.dataset.search = `${repo.name} ${desc} ${primaryLang} ${repo.language || ""} ${topics.join(" ")} ${rawTopics.join(" ")}`.toLowerCase();
+      card.dataset.categories = cats.join(" ");
+      card.dataset.search = `${proj.name} ${title} ${desc} ${proj.language || ""} ${topics.join(" ")}`.toLowerCase();
+
+      const liveBadgeHtml = proj.liveUrl
+        ? `<span class="repo-live-badge">LIVE</span>`
+        : "";
+
+      const inspectTargetAttr = proj.ortheseApp
+        ? `data-inspect-orthese="${escapeHtml(proj.ortheseApp)}"`
+        : `data-inspect-ws="${escapeHtml(proj.workbenchKey || proj.name)}"`;
+
+      const liveLinkHtml = proj.liveUrl
+        ? `<a class="repo-action-link is-live" href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noreferrer">${isNl ? "Live ↗" : "Live ↗"}</a>`
+        : "";
+
+      const sourceHtml = proj.repoPrivate || !proj.repoUrl
+        ? `<span class="repo-action-private">${isNl ? "Privé repo" : "Private repo"}</span>`
+        : `<a class="repo-action-link" href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>`;
 
       card.innerHTML = `
         <div class="repo-card-top">
-          <h3>${escapeHtml(repo.name)}</h3>
-          <span class="repo-lang-badge">${escapeHtml(primaryLang)} <span aria-hidden="true">↗</span></span>
+          <h3>${escapeHtml(title)}</h3>
+          <div class="repo-card-badges">
+            ${liveBadgeHtml}
+            <span class="repo-lang-badge">${escapeHtml(proj.language || "Code")}</span>
+          </div>
         </div>
         <p>${escapeHtml(desc)}</p>
         <div class="repo-card-topics">${topics.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>
+        <div class="repo-card-actions">
+          <button type="button" class="repo-action-btn" ${inspectTargetAttr}>${isNl ? "Inspecteer" : "Inspect"}</button>
+          ${liveLinkHtml}
+          ${sourceHtml}
+        </div>
       `;
 
       repoGrid.appendChild(card);
     });
     filterRepos();
+  }
+
+  if (repoGrid) {
+    repoGrid.addEventListener("click", (e) => {
+      const ortheseBtn = e.target.closest("[data-inspect-orthese]");
+      if (ortheseBtn) {
+        playUiSound("click");
+        renderOrtheseApp(ortheseBtn.dataset.inspectOrthese);
+        document.getElementById("orthese-ecosystem")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const wsBtn = e.target.closest("[data-inspect-ws]");
+      if (wsBtn) {
+        playUiSound("click");
+        renderWorkspace(wsBtn.dataset.inspectWs);
+        document.getElementById("workspace-frame")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   }
 
   function filterRepos() {
@@ -1414,7 +2080,8 @@
     let count = 0;
 
     cards.forEach((c) => {
-      const okCat = activeFilter === "all" || c.dataset.category === activeFilter;
+      const cats = (c.dataset.categories || "").split(/\s+/).filter(Boolean);
+      const okCat = activeFilter === "all" || cats.includes(activeFilter);
       const okQ = !q || c.dataset.search.includes(q);
       const show = okCat && okQ;
       c.hidden = !show;
@@ -1424,68 +2091,60 @@
     if (searchEmpty) searchEmpty.hidden = count > 0;
     if (searchStatus) {
       searchStatus.textContent = isNl
-        ? `${count} van ${cards.length} vastgezette repositories`
-        : `Showing ${count} of ${cards.length} pinned repositories`;
+        ? `${count} van ${cards.length} softwareprojecten`
+        : `Showing ${count} of ${cards.length} software builds`;
     }
   }
 
+  function enrichCatalogFromRemote(remoteRepos) {
+    if (!Array.isArray(remoteRepos) || !remoteRepos.length) return;
+    const byLower = new Map(remoteRepos.map((r) => [String(r.name || "").toLowerCase(), r]));
+    catalogProjects = CATALOG_PROJECTS.map((base) => {
+      const hit = byLower.get(base.name.toLowerCase());
+      if (!hit) return { ...base };
+      return {
+        ...base,
+        repoUrl: base.repoPrivate ? null : (hit.html_url || base.repoUrl),
+        liveUrl: base.liveUrl
+      };
+    });
+    renderRepoGrid(catalogProjects);
+  }
+
   async function loadRepos() {
-    renderRepoGrid(FALLBACK_REPOS);
+    syncWorkbenchPills();
+    renderRepoGrid(catalogProjects);
     try {
       const cached = JSON.parse(localStorage.getItem(REPO_CACHE_KEY) || "null");
       if (cached && Date.now() - cached.ts < REPO_CACHE_TTL && cached.data?.length) {
-        const pinnedCached = cached.data.slice(0, MAX_PINNED_REPOS);
-        pinnedCached.forEach((r, i) => {
-          if (!WORKSPACE_DATA[r.name]) WORKSPACE_DATA[r.name] = buildDynamicWorkspaceEntry(r, i);
-        });
-        syncPinnedPills(pinnedCached);
-        renderRepoGrid(pinnedCached);
-        if (!pinnedCached.some((r) => r.name === activeWorkspaceKey) && pinnedCached[0]) {
-          renderWorkspace(pinnedCached[0].name);
-        }
+        enrichCatalogFromRemote(cached.data);
         return;
       }
     } catch { /* ignore */ }
 
     try {
-      let pinnedRepos = null;
-
-      // Primary: local server endpoint reading exact GitHub pinned list (up to 6 pinned repos)
+      let remoteRepos = null;
       try {
         const localRes = await fetch(PINNED_API_URL);
         if (localRes.ok && (localRes.headers.get("content-type") || "").includes("json")) {
           const data = await localRes.json();
-          if (Array.isArray(data) && data.length) {
-            pinnedRepos = data.slice(0, MAX_PINNED_REPOS);
-            pinnedRepos.forEach((r, i) => {
-              if (!WORKSPACE_DATA[r.name]) WORKSPACE_DATA[r.name] = buildDynamicWorkspaceEntry(r, i);
-            });
-          }
+          if (Array.isArray(data) && data.length) remoteRepos = data;
         }
       } catch { /* fallback below */ }
 
-      // Fallback: GitHub REST filtered strictly to known pinned repositories (max 6)
-      if (!pinnedRepos) {
+      if (!remoteRepos) {
         const r = await fetch(GITHUB_API_URL);
         if (r.ok) {
           const data = await r.json();
-          if (Array.isArray(data) && data.length) {
-            pinnedRepos = resolveOnlyPinnedRepos(data, DEFAULT_PINNED_REPOS);
-          }
+          if (Array.isArray(data) && data.length) remoteRepos = data;
         }
       }
 
-      if (pinnedRepos && pinnedRepos.length) {
+      if (remoteRepos && remoteRepos.length) {
         try {
-          localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: pinnedRepos }));
+          localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: remoteRepos }));
         } catch { /* ignore */ }
-        syncPinnedPills(pinnedRepos);
-        renderRepoGrid(pinnedRepos);
-        if (!pinnedRepos.some((r) => r.name === activeWorkspaceKey) && pinnedRepos[0]) {
-          renderWorkspace(pinnedRepos[0].name);
-        } else {
-          renderWorkspace(activeWorkspaceKey);
-        }
+        enrichCatalogFromRemote(remoteRepos);
       }
     } catch { /* ignore */ }
   }
@@ -1536,17 +2195,44 @@
     if (cmd === "help" || cmd === "ls") {
       appendTermLine(
         isNl
-          ? "Beschikbare commando's: projects · cv · stack · contact · clear"
-          : "Available commands: projects · cv · stack · contact · clear"
+          ? "Beschikbare commando's: orthese · projects · cv · stack · contact · clear"
+          : "Available commands: orthese · projects · cv · stack · contact · clear"
+      );
+      return;
+    }
+
+    if (cmd === "orthese") {
+      appendTermLine(
+        isNl
+          ? [
+              "ORTHESE ECOSYSTEEM // Local-first softwarefamilie (geen verplicht account):",
+              "01. Orthese Design   [VLAGGENSCHIP] Visual studio, React & AI, 12 UI-kits, MCP",
+              "02. Orthese Hub      [IN ONTW.]     Optionele Windows x64 appbeheerder/updater",
+              "03. Orthese Research [SCHETS]       Enkele-pagina capture -> .orthese-handoff.json",
+              "04. Orthese Library  [SCHETS]       Gecureerde catalogus met licentiecontrole",
+              "Showcase: https://frontwork-page.vercel.app/"
+            ].join("\n")
+          : [
+              "ORTHESE ECOSYSTEM // Local-first software family (no mandatory account):",
+              "01. Orthese Design   [FLAGSHIP] Visual studio, React & AI, 12 UI kits, MCP",
+              "02. Orthese Hub      [IN DEV]   Optional Windows x64 app manager/updater",
+              "03. Orthese Research [SKETCH]   Single-page capture -> .orthese-handoff.json",
+              "04. Orthese Library  [SKETCH]   Curated catalog with license checks",
+              "Showcase: https://frontwork-page.vercel.app/"
+            ].join("\n")
       );
       return;
     }
 
     if (cmd === "projects") {
-      const list = (renderedRepos.length ? renderedRepos : FALLBACK_REPOS).slice(0, MAX_PINNED_REPOS);
+      const list = catalogProjects.length ? catalogProjects : CATALOG_PROJECTS;
       appendTermLine(
         list
-          .map((r, i) => `${String(i + 1).padStart(2, "0")}. ${r.name.padEnd(10, " ")} · ${WORKSPACE_DATA[r.name]?.descEn || r.description || "GitHub pinned repository"}`)
+          .map((p, i) => {
+            const name = (p.displayName || p.name).padEnd(14, " ");
+            const status = p.liveUrl ? "[LIVE] " : p.repoPrivate ? "[PRIV] " : "       ";
+            return `${String(i + 1).padStart(2, "0")}. ${name} ${status}${isNl ? p.descNl : p.descEn}`;
+          })
           .join("\n")
       );
       return;
@@ -1580,7 +2266,11 @@
     }
 
     if (cmd === "stack") {
-      appendTermLine("TypeScript · JavaScript · Python · React · Next.js · Node.js · FastAPI · SQLite · Docker · Ollama · CDP · OpenCore\nAI: Claude Code · Cursor · Codex · Antigravity · Goose · Orca · T3 Code");
+      appendTermLine(
+        "TypeScript · JavaScript · Python · React · Next.js · Tailwind CSS · Vite · Electron · FastAPI · Node.js · Phaser 4\n" +
+        "Data/Cloud: Firestore · Firebase Auth · Google Cloud Run · MCP · SQLite · Docker · Ollama · CDP · OpenCore\n" +
+        "AI: Claude Code · Cursor · Codex · Antigravity · Goose · Orca · T3 Code"
+      );
       return;
     }
 
@@ -1687,11 +2377,14 @@
   function getCommands() {
     const isNl = htmlEl.lang === "nl";
     return [
+      { label: isNl ? "Ga naar Orthese Ecosysteem" : "Jump to Orthese Ecosystem", cat: "ECO", run: () => document.getElementById("orthese-ecosystem")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Projecten (Works)" : "Jump to Works & Workspace", cat: "NAV", run: () => document.getElementById("works")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Architectuur & Terminal" : "Jump to Architecture & Terminal", cat: "NAV", run: () => document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar CV Dossier" : "Jump to CV Dossier", cat: "NAV", run: () => document.getElementById("dossier")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar FAQ" : "Jump to FAQ", cat: "NAV", run: () => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Contact" : "Jump to Contact", cat: "NAV", run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: isNl ? "Open Orthese Design Showcase" : "Open Orthese Design Showcase", cat: "EXT", run: () => window.open("https://frontwork-page.vercel.app/", "_blank", "noopener,noreferrer") },
+      { label: isNl ? "Open ScoutList Live PWA" : "Launch ScoutList Live PWA", cat: "EXT", run: () => window.open("https://scoutlist-575731071064.europe-west2.run.app", "_blank", "noopener,noreferrer") },
       { label: isNl ? "Kopieer e-mail (gosseyeluka@gmail.com)" : "Copy Email (gosseyeluka@gmail.com)", cat: "E", run: () => copyText("gosseyeluka@gmail.com", "Email copied", "E-mail gekopieerd") },
       { label: isNl ? "Wissel taal (EN / NL)" : "Switch Language (EN / NL)", cat: "L", run: () => applyLanguage(isNl ? "en" : "nl", true) },
       { label: isNl ? "Wissel zwart/wit thema" : "Toggle Dark / Light Monochrome", cat: "T", run: toggleTheme },
@@ -1868,7 +2561,7 @@
     const seams = [...document.querySelectorAll("[data-ascii-seam]")];
     if (!seams.length) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const BANNER = "LUKA GOSSEYE · TYPESCRIPT · PYTHON · NEXT.JS · FASTAPI · SQLITE · OLLAMA · CDP · DOCKER · ";
+    const BANNER = "ORTHESE · LUKA GOSSEYE · TYPESCRIPT · PYTHON · ELECTRON · NEXT.JS · FASTAPI · CLOUD RUN · FIREBASE · MCP · OLLAMA · CDP · DOCKER · ";
     const OCTAVES = [[0.045, 0.08], [0.12, 0.045], [0.33, 0.025]];
 
     function cellHash(x, y, z) {
@@ -2675,6 +3368,7 @@
 
   setTheme(savedTheme, false);
   setSound(savedSound !== "off", false);
+  initOrtheseEcosystem();
   applyLanguage(savedLang, false);
   initEdoardoDitherBg();
   initSpiralStage();
