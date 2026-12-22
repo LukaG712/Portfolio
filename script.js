@@ -73,8 +73,8 @@
       statusNl: "IN ONTWIKKELING · WIN x64",
       platformEn: "OPTIONAL FAMILY MANAGER",
       platformNl: "OPTIONELE APPBEHEERDER",
-      traceEn: "BOUNDARY // Optional doorway for releases & launch — never required to run apps",
-      traceNl: "GRENS // Optionele launcher voor updates — nooit verplicht om apps te draaien",
+      traceEn: "BOUNDARY // Optional doorway for releases & launch; never required to run apps",
+      traceNl: "GRENS // Optionele launcher voor updates, maar nooit verplicht om apps te draaien",
       descEn:
         "An optional family app manager for discovering, installing, checking releases, updating, and launching Orthese apps. The first implementation targets Windows x64, starting with Orthese Design release checks and launch workflows.",
       descNl:
@@ -131,8 +131,8 @@
       statusNl: "VROEGE SCHETS · WIN DESKTOP",
       platformEn: "CURATED RESOURCE CATALOG",
       platformNl: "GECUREERDE BRONNENCATALOGUS",
-      traceEn: "BOUNDARY // Independent catalog — provenance & license links, no live Design sync",
-      traceNl: "GRENS // Onafhankelijke catalogus — bron- en licentielinks, geen live sync",
+      traceEn: "BOUNDARY // Independent catalog: provenance & license links, no live Design sync",
+      traceNl: "GRENS // Onafhankelijke catalogus: bron- en licentielinks, geen live sync",
       descEn:
         "An exploratory Windows desktop catalog for discovering, filtering, and organizing reusable design resources with upstream provenance, verified license references, compatibility notes, and persistent local collections.",
       descNl:
@@ -548,12 +548,12 @@
         "✓ Live op lukag712.github.io/Street-Racing-Drag/"
       ].join("\n"),
       pointsEn: [
-        "Pure ES modules — zero bundler or build step required",
+        "Pure ES modules; zero bundler or build step required",
         "85 real-world engines (incl. 15 crate-only legends) & 144 performance parts",
         "16-chapter Story Mode, Launch Lab trainer & live pixel-art dyno turntable"
       ],
       pointsNl: [
-        "Pure ES-modules — geen bundler of buildstap nodig",
+        "Pure ES-modules; geen bundler of buildstap nodig",
         "85 echte motoren (incl. 15 crate-exclusives) & 144 losse onderdelen",
         "16-hoofdstukken Story Mode, Launch Lab trainer & live dynogarage"
       ],
@@ -2361,8 +2361,8 @@
         if (formFeedback) {
           formFeedback.hidden = false;
           formFeedback.textContent = isNl
-            ? "Verzenden mislukt — stuur rechtstreeks een e-mail naar gosseyeluka@gmail.com."
-            : "Delivery failed — please email gosseyeluka@gmail.com directly.";
+            ? "Verzenden mislukt: stuur rechtstreeks een e-mail naar gosseyeluka@gmail.com."
+            : "Delivery failed: please email gosseyeluka@gmail.com directly.";
         }
         showToast(isNl ? "Verzenden mislukt" : "Submission failed");
       } finally {

@@ -1,4 +1,4 @@
-# Luka Gosseye — Portfolio & CV Dossier
+# Luka Gosseye: Portfolio & CV Dossier
 
 Bilingual (`EN` / `NL`) monochrome portfolio website for **Luka Gosseye**, built with vanilla HTML/CSS/JS, WebGL shaders, and zero build tooling. Ready for static + serverless deployment on **Netlify** or local execution with Node.js.
 
