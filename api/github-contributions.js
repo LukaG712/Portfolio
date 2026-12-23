@@ -1,4 +1,4 @@
-const { resolveGithubContributions } = require("../server.js");
+const { resolveGithubContributions } = require("../local-server.js");
 
 module.exports = async function handler(_req, res) {
   try {

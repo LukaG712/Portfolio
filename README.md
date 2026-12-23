@@ -17,7 +17,7 @@ Bilingual (`EN` / `NL`) monochrome portfolio website for **Luka Gosseye**, built
 npm start
 ```
 
-Runs `server.js` at `http://localhost:3005`, serving static assets along with `/api/pinned-repos` and `/api/github-contributions`.
+Runs `local-server.js` at `http://localhost:3005`, serving static assets along with `/api/pinned-repos` and `/api/github-contributions`.
 
 ## Vercel Deployment
 

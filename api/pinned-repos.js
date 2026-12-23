@@ -1,4 +1,4 @@
-const { resolvePinnedRepos } = require("../server.js");
+const { resolvePinnedRepos } = require("../local-server.js");
 
 module.exports = async function handler(_req, res) {
   try {

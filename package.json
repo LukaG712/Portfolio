@@ -2,8 +2,7 @@
   "name": "luka-gosseye-portfolio",
   "version": "2.0.0",
   "description": "Architectural bilingual portfolio & CV dossier for Luka Gosseye",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node local-server.js"
   }
 }
