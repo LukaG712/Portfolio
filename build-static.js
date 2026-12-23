@@ -160,7 +160,7 @@ async function buildSite() {
     fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
   }
 
-  for (const dir of ["fonts", "images"]) {
+  for (const dir of ["fonts", "images", "orthese"]) {
     const srcDir = path.join(ROOT, dir);
     const destDir = path.join(OUT, dir);
     if (fs.existsSync(srcDir)) {

@@ -310,6 +310,8 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === "/" || pathname === "") {
     pathname = "/index.html";
+  } else if (pathname.endsWith("/")) {
+    pathname += "index.html";
   }
 
   const resolvedPath = path.resolve(ROOT, pathname.replace(/^\/+/, ""));
