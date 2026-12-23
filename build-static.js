@@ -152,49 +152,56 @@ async function captureWebsiteScreenshots() {
   }
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
+async function buildSite() {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
 
-for (const file of ["index.html", "styles.css", "script.js", "Luka_Gosseye_CV.pdf"]) {
-  fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
-}
-
-for (const dir of ["fonts", "images"]) {
-  const srcDir = path.join(ROOT, dir);
-  const destDir = path.join(OUT, dir);
-  if (fs.existsSync(srcDir)) {
-    fs.cpSync(srcDir, destDir, { recursive: true });
+  for (const file of ["index.html", "styles.css", "script.js", "Luka_Gosseye_CV.pdf"]) {
+    fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
   }
-}
 
-const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
+  for (const dir of ["fonts", "images"]) {
+    const srcDir = path.join(ROOT, dir);
+    const destDir = path.join(OUT, dir);
+    if (fs.existsSync(srcDir)) {
+      fs.cpSync(srcDir, destDir, { recursive: true });
+    }
+  }
 
-try {
-  for (const { slug, sourceDir, repo } of WEBSITE_REPOS) {
-    const localSource = path.resolve(ROOT, "..", sourceDir);
-    let source = localSource;
+  const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
 
-    if (!fs.existsSync(source)) {
-      source = path.join(temporaryRoot, slug);
-      try {
-        execFileSync("git", ["clone", "--depth", "1", repo, source], { stdio: "inherit", env: gitEnvironment });
-      } catch (error) {
-        const accessHint = githubToken
-          ? "Check that GITHUB_TOKEN has read access to the repository."
-          : "Set GITHUB_TOKEN in the Vercel project environment with read access to this repository.";
-        throw new Error(`Unable to clone ${repo}. ${accessHint}`, { cause: error });
+  try {
+    for (const { slug, sourceDir, repo } of WEBSITE_REPOS) {
+      const localSource = path.resolve(ROOT, "..", sourceDir);
+      let source = localSource;
+
+      if (!fs.existsSync(source)) {
+        source = path.join(temporaryRoot, slug);
+        try {
+          execFileSync("git", ["clone", "--depth", "1", repo, source], { stdio: "inherit", env: gitEnvironment });
+        } catch (error) {
+          const accessHint = githubToken
+            ? "Check that GITHUB_TOKEN has read access to the repository."
+            : "Set GITHUB_TOKEN in the Vercel project environment with read access to this repository.";
+          throw new Error(`Unable to clone ${repo}. ${accessHint}`, { cause: error });
+        }
       }
+
+      fs.cpSync(source, path.join(OUT, slug), {
+        recursive: true,
+        filter: (file) => !path.relative(source, file).split(path.sep).some((part) => [".git", "node_modules", ".vercel"].includes(part))
+      });
     }
 
-    fs.cpSync(source, path.join(OUT, slug), {
-      recursive: true,
-      filter: (file) => !path.relative(source, file).split(path.sep).some((part) => [".git", "node_modules", ".vercel"].includes(part))
-    });
+    await captureWebsiteScreenshots();
+  } finally {
+    fs.rmSync(temporaryRoot, { recursive: true, force: true });
   }
 
-  await captureWebsiteScreenshots();
-} finally {
-  fs.rmSync(temporaryRoot, { recursive: true, force: true });
+  console.log("Built portfolio and website showcases at ./site");
 }
 
-console.log("Built portfolio and website showcases at ./site");
+buildSite().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
