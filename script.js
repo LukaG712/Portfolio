@@ -1232,6 +1232,8 @@
 
           slots.push({
             theta0,
+            cosTheta0: Math.cos(theta0),
+            sinTheta0: Math.sin(theta0),
             atlasIdx,
             isBaseDot: !showAsLetter,
             sizePx: showAsLetter ? letterSizePx * (0.85 + 0.15 * bandWeight) : 5 * pxScale,
@@ -1511,14 +1513,15 @@
         const scaleMult = 1 + rippleInf * RIPPLE_SCALE_BOOST;
         const letterBaseAlpha = ringAlpha * ring.ringDim;
         const dotAlpha = letterBaseAlpha * 0.48;
+        const cosRot = Math.cos(rotOffset);
+        const sinRot = Math.sin(rotOffset);
 
         ctx.fillStyle = htmlEl.getAttribute("data-theme") === "light" ? "#0A0A0A" : "#FAFAFA";
 
         for (let i = 0; i < ring.slots.length; i++) {
           const slot = ring.slots[i];
-          const theta = slot.theta0 + rotOffset;
-          let x = cx + Math.cos(theta) * rCurr;
-          let y = cy + Math.sin(theta) * rCurr;
+          let x = cx + (slot.cosTheta0 * cosRot - slot.sinTheta0 * sinRot) * rCurr;
+          let y = cy + (slot.sinTheta0 * cosRot + slot.cosTheta0 * sinRot) * rCurr;
 
           if (cCharge > 0.02 && slot.canShake) {
             const tremorMag = cCharge * halfDesignPx * 0.0022;
@@ -1564,7 +1567,7 @@
           } else {
             ctx.globalAlpha = letterBaseAlpha;
             const drawPx = (slot.sizePx / 44) * CELL_PX * scaleMult;
-            drawAtlasGlyph(slot.atlasIdx, x, y, theta + Math.PI * 0.5, drawPx);
+            drawAtlasGlyph(slot.atlasIdx, x, y, slot.theta0 + rotOffset + Math.PI * 0.5, drawPx);
           }
         }
       }
