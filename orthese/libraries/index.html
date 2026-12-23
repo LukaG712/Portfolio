@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080a0e" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Explore five Orthese Design kits, including reusable UI systems and a display type pack."
@@ -14,13 +14,14 @@
       property="og:description"
       content="Five focused kits for dashboards, typography, SaaS, commerce, and editorial design."
     />
-    <title>Orthese Design Libraries</title>
+    <title>Design Libraries · Orthese</title>
     <link rel="stylesheet" href="../styles.css" />
   </head>
-  <body>
+  <body class="library-page">
     <a class="skip-link" href="#main" data-en="Skip to content" data-nl="Ga naar inhoud">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="../" aria-label="Orthese, return to ecosystem overview">
+    <div class="library-shell">
+      <aside class="library-sidebar" aria-label="Library navigation">
+        <a class="brand library-brand" href="../" aria-label="Orthese, return to ecosystem overview">
         <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <rect x="3" y="3" width="34" height="34" rx="10" stroke="currentColor" stroke-opacity=".35" />
           <ellipse cx="20" cy="20" rx="13" ry="5" transform="rotate(42 20 20)" stroke="currentColor" stroke-width="1.5" />
@@ -28,159 +29,136 @@
           <circle cx="20" cy="20" r="2.3" fill="#b7d0ff" />
         </svg>
         <span>Orthese</span>
-      </a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a href="../" data-en="Overview" data-nl="Overzicht">Overview</a>
-        <a href="../../#orthese-ecosystem" data-en="Portfolio" data-nl="Portfolio">Portfolio</a>
-        <a href="https://github.com/LukaG712/OrtheseDesign" target="_blank" rel="noreferrer">
-          <span data-en="Design app" data-nl="Design-app">Design app</span>
-          <span aria-hidden="true">↗</span>
         </a>
-        <button id="language-toggle" type="button" aria-label="Switch language to Dutch">NL</button>
-      </nav>
-    </header>
+        <label class="library-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="library-search" type="search" placeholder="Quick Search" aria-label="Search design libraries" />
+          <kbd>⌘K</kbd>
+        </label>
+        <nav class="library-nav" aria-label="Design library sections">
+          <p class="sidebar-label" data-en="DESIGN LIBRARIES" data-nl="DESIGNBIBLIOTHEKEN">DESIGN LIBRARIES</p>
+          <a class="library-nav-link is-active" href="#collection"><span data-en="All libraries" data-nl="Alle bibliotheken">All libraries</span><span class="nav-count">05</span></a>
+          <a class="library-nav-link" href="#studio-kit"><span>Studio Kit</span></a>
+          <a class="library-nav-link" href="#display-pack"><span data-en="Display Type Pack" data-nl="Display Type Pack">Display Type Pack</span></a>
+          <a class="library-nav-link" href="#obsidian"><span>Obsidian SaaS Pro</span></a>
+          <a class="library-nav-link" href="#glass-commerce"><span>Glass &amp; Commerce</span></a>
+          <a class="library-nav-link" href="#minimal-editorial"><span>Minimal Editorial</span></a>
+          <p class="sidebar-label sidebar-label-spaced" data-en="ORTHese DESIGN" data-nl="ORTHese DESIGN">ORTHese DESIGN</p>
+          <a class="library-nav-link" href="../"><span data-en="Ecosystem overview" data-nl="Ecosysteemoverzicht">Ecosystem overview</span><span aria-hidden="true">↗</span></a>
+          <a class="library-nav-link" href="https://github.com/LukaG712/OrtheseDesign" target="_blank" rel="noreferrer"><span data-en="Design app" data-nl="Design-app">Design app</span><span aria-hidden="true">↗</span></a>
+        </nav>
+        <p class="sidebar-footnote" data-en="Five focused kits for your next interface." data-nl="Vijf gerichte kits voor je volgende interface.">Five focused kits for your next interface.</p>
+      </aside>
 
-    <main id="main">
-      <section class="hero library-hero" aria-labelledby="hero-title">
-        <p class="eyebrow" data-en="ORTHese DESIGN / KIT COLLECTION" data-nl="ORTHese DESIGN / KITCOLLECTIE">ORTHese DESIGN / KIT COLLECTION</p>
-        <h1 id="hero-title">
-          <span data-en="A better place" data-nl="Een sterk vertrekpunt">A better place</span>
-          <span class="hero-accent" data-en="to start designing." data-nl="om te ontwerpen.">to start designing.</span>
-        </h1>
-        <p class="hero-copy"
-          data-en="Explore five focused kits made for Orthese Design, including reusable UI systems and a display type pack. Preview the pieces, find a visual direction, then bring a kit into your workspace."
-          data-nl="Ontdek vijf gerichte kits voor Orthese Design, waaronder herbruikbare UI-systemen en een display-letterpakket. Bekijk de onderdelen, kies een visuele richting en neem een kit mee naar je werkruimte.">
-          Explore five focused kits made for Orthese Design, including reusable UI systems and a display type pack. Preview the pieces, find a visual direction, then bring a kit into your workspace.
-        </p>
-        <div class="library-hero-actions">
-          <a class="primary-link" href="#kits">
-            <span data-en="Explore the collection" data-nl="Bekijk de collectie">Explore the collection</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a class="secondary-link" href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer">
-            <span data-en="Open the live showcase" data-nl="Open de live showcase">Open the live showcase</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="hero-index" aria-hidden="true"><span>Orthese Design</span><span>LIVE KIT REGISTRY / 05 PACKS</span></div>
-      </section>
+      <main class="library-content" id="main">
+        <header class="catalog-topbar">
+          <a href="../" data-en="Orthese ecosystem" data-nl="Orthese-ecosysteem">Orthese ecosystem</a>
+          <div class="catalog-actions">
+            <a href="../../#orthese-ecosystem" data-en="Portfolio" data-nl="Portfolio">Portfolio</a>
+            <a href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer" data-en="Live showcase ↗" data-nl="Live showcase ↗">Live showcase ↗</a>
+            <button id="language-toggle" type="button" aria-label="Switch language to Dutch">NL</button>
+          </div>
+        </header>
 
-      <section class="kits-section" id="kits" aria-labelledby="kits-title">
-        <div class="section-heading">
-          <p class="eyebrow" data-en="THE COLLECTION" data-nl="DE COLLECTIE">THE COLLECTION</p>
-          <h2 id="kits-title" data-en="Five distinct starting points." data-nl="Vijf verschillende vertrekpunten.">Five distinct starting points.</h2>
-          <p class="kits-intro"
-            data-en="From a full component system to a focused typography pack, each kit has its own visual language and documented contents."
-            data-nl="Van een volledig componentsysteem tot een gericht typografiepakket: elke kit heeft een eigen visuele taal en beschreven inhoud.">
-            From a full component system to a focused typography pack, each kit has its own visual language and documented contents.
-          </p>
-        </div>
+        <section class="catalog-heading" id="collection" aria-labelledby="catalog-title">
+          <div>
+            <p class="catalog-eyebrow" data-en="ORTHese DESIGN / RESOURCE CATALOG" data-nl="ORTHese DESIGN / BRONNENCATALOGUS">ORTHese DESIGN / RESOURCE CATALOG</p>
+            <h1 id="catalog-title"><span data-en="Design libraries" data-nl="Designbibliotheken">Design libraries</span><span class="catalog-total">05</span></h1>
+            <p class="catalog-description" data-en="A small collection of focused visual systems and reusable design kits. Choose a starting point, then explore it in Orthese Design."
+              data-nl="Een compacte collectie van gerichte visuele systemen en herbruikbare designkits. Kies een vertrekpunt en ontdek het in Orthese Design.">
+              A small collection of focused visual systems and reusable design kits. Choose a starting point, then explore it in Orthese Design.
+            </p>
+          </div>
+          <p class="catalog-result-count" id="result-count" aria-live="polite">5 libraries</p>
+        </section>
 
-        <div class="kit-grid">
-          <article class="product-card kit-card kit-card-featured">
-            <div>
-              <div class="product-meta"><span>01 / 05</span><span class="status status-beta" data-en="FLAGSHIP COMPONENT KIT" data-nl="VLAGGENSCHIP-COMPONENTKIT">FLAGSHIP COMPONENT KIT</span></div>
-              <h3>Orthese Design Studio Kit</h3>
-              <p data-en="A broad collection for dashboards and agentic interfaces, with foundations, base components, charts, and workflow blocks."
-                data-nl="Een brede collectie voor dashboards en agentische interfaces, met foundations, basiscomponenten, grafieken en workflowblokken.">
-                A broad collection for dashboards and agentic interfaces, with foundations, base components, charts, and workflow blocks.
-              </p>
-              <div class="kit-facts"><span data-en="93 components" data-nl="93 componenten">93 components</span><span data-en="16 tokens" data-nl="16 tokens">16 tokens</span></div>
+        <section class="library-grid" aria-label="Orthese Design libraries">
+          <article class="library-card" id="studio-kit" data-search="studio kit dashboard agentic interface components charts workflows tokens">
+            <div class="library-preview preview-studio" aria-hidden="true">
+              <div class="mock-window-bar"><i></i><i></i><i></i><span>Studio Kit</span></div>
+              <div class="studio-mock-layout">
+                <div class="mock-sidebar"><b></b><i></i><i></i><i></i><i></i></div>
+                <div class="studio-mock-main"><div class="mock-heading-line"></div><div class="mock-stats"><i></i><i></i><i></i></div><div class="mock-chart"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+              </div>
             </div>
-            <aside class="kit-feature-summary" aria-label="Studio Kit contents">
-              <span data-en="Inside the kit" data-nl="In de kit">Inside the kit</span>
-              <ul>
-                <li><span data-en="Foundations" data-nl="Foundations">Foundations</span></li>
-                <li><span data-en="Base components" data-nl="Basiscomponenten">Base components</span><strong>50</strong></li>
-                <li><span data-en="Agentic blocks" data-nl="Agentische blokken">Agentic blocks</span><strong>19</strong></li>
-                <li><span data-en="Charts" data-nl="Grafieken">Charts</span><strong>19</strong></li>
-              </ul>
-            </aside>
+            <div class="library-card-copy">
+              <div class="library-card-title"><h2>Orthese Design Studio Kit</h2><span class="card-bookmark" aria-hidden="true">◇</span></div>
+              <p data-en="A complete UI system for dashboards, charts, and agentic workflows." data-nl="Een compleet UI-systeem voor dashboards, grafieken en agentische workflows.">A complete UI system for dashboards, charts, and agentic workflows.</p>
+              <div class="library-card-footer"><span data-en="93 components · 16 tokens" data-nl="93 componenten · 16 tokens">93 components · 16 tokens</span><a href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer" aria-label="Preview the Studio Kit in Orthese Design">↗</a></div>
+            </div>
           </article>
 
-          <article class="product-card kit-card">
-            <div class="product-meta"><span>02 / 05</span><span class="status" data-en="DISPLAY TYPOGRAPHY" data-nl="DISPLAYTYPOGRAFIE">DISPLAY TYPOGRAPHY</span></div>
-            <h3>Orthese Design Display Type Pack</h3>
-            <p data-en="A type-led pack for expressive posters and headings, spanning streetwear, brutalist, pixel, and handwritten styles."
-              data-nl="Een typografisch pakket voor expressieve posters en koppen, met streetwear-, brutalistische, pixel- en handgeschreven stijlen.">
-              A type-led pack for expressive posters and headings, spanning streetwear, brutalist, pixel, and handwritten styles.
-            </p>
-            <div class="kit-facts"><span data-en="12 display fonts" data-nl="12 displaylettertypes">12 display fonts</span><span data-en="6 poster tokens" data-nl="6 postertokens">6 poster tokens</span><span>SIL OFL / Apache 2.0</span></div>
+          <article class="library-card" id="display-pack" data-search="display type typography fonts poster streetwear brutalist pixel handwritten">
+            <div class="library-preview preview-type" aria-hidden="true">
+              <div class="type-sample type-sample-large">Aa</div><div class="type-sample type-sample-serif">Type</div><div class="type-sample type-sample-pixel">Rr</div><div class="type-sample type-sample-script">Studio</div>
+            </div>
+            <div class="library-card-copy">
+              <div class="library-card-title"><h2>Orthese Design Display Type Pack</h2><span class="card-bookmark" aria-hidden="true">◇</span></div>
+              <p data-en="Expressive display faces for posters, headlines, and visual identities." data-nl="Expressieve displaylettertypes voor posters, koppen en visuele identiteiten.">Expressive display faces for posters, headlines, and visual identities.</p>
+              <div class="library-card-footer"><span data-en="12 fonts · 6 poster tokens" data-nl="12 lettertypes · 6 postertokens">12 fonts · 6 poster tokens</span><a href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer" aria-label="Preview the Display Type Pack in Orthese Design">↗</a></div>
+            </div>
           </article>
 
-          <article class="product-card kit-card">
-            <div class="product-meta"><span>03 / 05</span><span class="status" data-en="SAAS INTERFACES" data-nl="SAAS-INTERFACES">SAAS INTERFACES</span></div>
-            <h3>Obsidian SaaS Pro</h3>
-            <p data-en="High-contrast dark interface primitives for SaaS products, with a compact set of pieces and matching tokens."
-              data-nl="Contrasterende donkere interface-elementen voor SaaS-producten, met een compacte set onderdelen en bijpassende tokens.">
-              High-contrast dark interface primitives for SaaS products, with a compact set of pieces and matching tokens.
-            </p>
-            <div class="kit-facts"><span data-en="6 primitives" data-nl="6 elementen">6 primitives</span><span data-en="5 tokens" data-nl="5 tokens">5 tokens</span><span data-en="Dark" data-nl="Donker">Dark</span></div>
+          <article class="library-card" id="obsidian" data-search="obsidian saas pro dark interface primitives dashboard">
+            <div class="library-preview preview-obsidian" aria-hidden="true">
+              <div class="obsidian-panel"><div class="obsidian-top"><b></b><span>Overview</span><i></i></div><div class="obsidian-stat"><span>Monthly revenue</span><strong>€24,580</strong><small>↗ 12.8%</small></div><div class="obsidian-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </div>
+            <div class="library-card-copy">
+              <div class="library-card-title"><h2>Obsidian SaaS Pro</h2><span class="card-bookmark" aria-hidden="true">◇</span></div>
+              <p data-en="A compact dark-mode toolkit for polished SaaS interfaces." data-nl="Een compacte dark-mode toolkit voor verfijnde SaaS-interfaces.">A compact dark-mode toolkit for polished SaaS interfaces.</p>
+              <div class="library-card-footer"><span data-en="6 primitives · 5 tokens" data-nl="6 elementen · 5 tokens">6 primitives · 5 tokens</span><a href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer" aria-label="Preview Obsidian SaaS Pro in Orthese Design">↗</a></div>
+            </div>
           </article>
 
-          <article class="product-card kit-card">
-            <div class="product-meta"><span>04 / 05</span><span class="status" data-en="E-COMMERCE" data-nl="E-COMMERCE">E-COMMERCE</span></div>
-            <h3>Glass &amp; Commerce</h3>
-            <p data-en="Storefront and checkout components for shaping product browsing and purchase experiences."
-              data-nl="Storefront- en checkoutcomponenten voor het vormgeven van productontdekking en aankoopervaringen.">
-              Storefront and checkout components for shaping product browsing and purchase experiences.
-            </p>
-            <div class="kit-facts"><span data-en="5 components" data-nl="5 componenten">5 components</span><span data-en="4 tokens" data-nl="4 tokens">4 tokens</span></div>
+          <article class="library-card" id="glass-commerce" data-search="glass commerce ecommerce storefront product checkout shop">
+            <div class="library-preview preview-commerce" aria-hidden="true">
+              <div class="commerce-shop"><div class="commerce-nav"><b>FORME</b><span>NEW ARRIVALS　 OBJECTS　 JOURNAL</span><i>⌕　♡　▢</i></div><div class="commerce-products"><div class="commerce-product product-one"><b></b><span></span></div><div class="commerce-product product-two"><b></b><span></span></div><div class="commerce-product product-three"><b></b><span></span></div></div><div class="commerce-caption">Objects for everyday rituals</div></div>
+            </div>
+            <div class="library-card-copy">
+              <div class="library-card-title"><h2>Glass &amp; Commerce</h2><span class="card-bookmark" aria-hidden="true">◇</span></div>
+              <p data-en="Storefront and checkout building blocks for considered shopping experiences." data-nl="Storefront- en checkoutblokken voor doordachte winkelervaringen.">Storefront and checkout building blocks for considered shopping experiences.</p>
+              <div class="library-card-footer"><span data-en="5 components · 4 tokens" data-nl="5 componenten · 4 tokens">5 components · 4 tokens</span><a href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer" aria-label="Preview Glass and Commerce in Orthese Design">↗</a></div>
+            </div>
           </article>
 
-          <article class="product-card kit-card">
-            <div class="product-meta"><span>05 / 05</span><span class="status" data-en="EDITORIAL" data-nl="EDITORIAAL">EDITORIAL</span></div>
-            <h3>Minimal Editorial</h3>
-            <p data-en="A warm paper-and-ink visual system for editorial layouts and publishing-focused interfaces."
-              data-nl="Een warm visueel systeem van papier en inkt voor redactionele lay-outs en publicatiegerichte interfaces.">
-              A warm paper-and-ink visual system for editorial layouts and publishing-focused interfaces.
-            </p>
-            <div class="kit-facts"><span data-en="5 components" data-nl="5 componenten">5 components</span><span data-en="4 tokens" data-nl="4 tokens">4 tokens</span><span data-en="Warm palette" data-nl="Warm palet">Warm palette</span></div>
+          <article class="library-card" id="minimal-editorial" data-search="minimal editorial publishing paper ink magazine layout">
+            <div class="library-preview preview-editorial" aria-hidden="true">
+              <div class="editorial-page"><span>FIELD NOTES　 /　 VOL. 08</span><h3>On making<br />space to think.</h3><div class="editorial-rule"></div><p>Ideas grow better when they have room to breathe.</p><div class="editorial-bottom"><i></i><b>FORM &amp; FUNCTION</b></div></div>
+            </div>
+            <div class="library-card-copy">
+              <div class="library-card-title"><h2>Minimal Editorial</h2><span class="card-bookmark" aria-hidden="true">◇</span></div>
+              <p data-en="A warm paper-and-ink system for editorial pages and publishing interfaces." data-nl="Een warm papier-en-inktsysteem voor redactionele pagina's en publicatie-interfaces.">A warm paper-and-ink system for editorial pages and publishing interfaces.</p>
+              <div class="library-card-footer"><span data-en="5 components · 4 tokens" data-nl="5 componenten · 4 tokens">5 components · 4 tokens</span><a href="https://frontwork-page.vercel.app/" target="_blank" rel="noreferrer" aria-label="Preview Minimal Editorial in Orthese Design">↗</a></div>
+            </div>
           </article>
-        </div>
-      </section>
-
-      <section class="library-process" aria-labelledby="process-title">
-        <div>
-          <p class="eyebrow" data-en="FROM BROWSE TO BUILD" data-nl="VAN BEKIJKEN NAAR BOUWEN">FROM BROWSE TO BUILD</p>
-          <h2 id="process-title" data-en="A kit should be easy to try, not a commitment." data-nl="Een kit moet je makkelijk kunnen proberen.">A kit should be easy to try, not a commitment.</h2>
-        </div>
-        <ol class="process-list">
-          <li><div><strong data-en="Preview first" data-nl="Eerst bekijken">Preview first</strong><span data-en="Inspect a kit in the interactive preview before adding it."
-            data-nl="Bekijk een kit in de interactieve preview voordat je die toevoegt.">Inspect a kit in the interactive preview before adding it.</span></div></li>
-          <li><div><strong data-en="Install in Design" data-nl="Installeren in Design">Install in Design</strong><span data-en="Add a kit from the in-app registry without rebuilding the app."
-            data-nl="Voeg een kit toe via het register in de app, zonder de app opnieuw te bouwen.">Add a kit from the in-app registry without rebuilding the app.</span></div></li>
-          <li><div><strong data-en="Keep it portable" data-nl="Houd het draagbaar">Keep it portable</strong><span data-en="Import or export a .frontwork-kit.json pack when you want to move a kit manually."
-            data-nl="Importeer of exporteer een .frontwork-kit.json-pakket om een kit handmatig te verplaatsen.">Import or export a .frontwork-kit.json pack when you want to move a kit manually.</span></div></li>
-        </ol>
-      </section>
-
-      <p class="library-note">
-        <span data-en="This page showcases Orthese Design's own UI kits and typography packs. Orthese Library is a separate app for curated third-party resources. "
-          data-nl="Deze pagina toont de eigen UI-kits en typografiepakketten van Orthese Design. Orthese Library is een afzonderlijke app voor samengestelde bronnen van derden. ">
-          This page showcases Orthese Design's own UI kits and typography packs. Orthese Library is a separate app for curated third-party resources.
-        </span>
-        <a href="../" data-en="Return to the ecosystem overview." data-nl="Terug naar het ecosysteemoverzicht.">Return to the ecosystem overview.</a>
-      </p>
-    </main>
-
-    <footer class="site-footer">
-      <a class="brand footer-brand" href="../">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="34" height="34" rx="10" stroke="currentColor" stroke-opacity=".35" />
-          <ellipse cx="20" cy="20" rx="13" ry="5" transform="rotate(42 20 20)" stroke="currentColor" stroke-width="1.5" />
-          <ellipse cx="20" cy="20" rx="13" ry="5" transform="rotate(-42 20 20)" stroke="#83adff" stroke-width="1.5" />
-          <circle cx="20" cy="20" r="2.3" fill="#b7d0ff" />
-        </svg>
-        <span>Orthese</span>
-      </a>
-      <p data-en="Five kits. One design workspace." data-nl="Vijf kits. Eén ontwerpwerkruimte.">Five kits. One design workspace.</p>
-      <a class="footer-back" href="../" data-en="Back to overview ↗" data-nl="Terug naar overzicht ↗">Back to overview ↗</a>
-    </footer>
+        </section>
+        <p class="search-empty" id="search-empty" hidden data-en="No libraries match that search." data-nl="Geen bibliotheken gevonden voor deze zoekopdracht.">No libraries match that search.</p>
+        <footer class="catalog-footer">
+          <span data-en="Orthese Design · Five focused kits" data-nl="Orthese Design · Vijf gerichte kits">Orthese Design · Five focused kits</span>
+          <a href="../" data-en="About the Orthese ecosystem ↗" data-nl="Over het Orthese-ecosysteem ↗">About the Orthese ecosystem ↗</a>
+        </footer>
+      </main>
+    </div>
 
     <script>
       (() => {
         const toggle = document.getElementById("language-toggle");
+        const search = document.getElementById("library-search");
+        const cards = [...document.querySelectorAll(".library-card")];
+        const resultCount = document.getElementById("result-count");
+        const emptyMessage = document.getElementById("search-empty");
+        const updateSearch = () => {
+          const query = search.value.trim().toLowerCase();
+          const visibleCards = cards.filter((card) => {
+            const matches = `${card.dataset.search} ${card.textContent}`.toLowerCase().includes(query);
+            card.hidden = !matches;
+            return matches;
+          });
+          resultCount.textContent = document.documentElement.lang === "nl"
+            ? `${visibleCards.length} ${visibleCards.length === 1 ? "bibliotheek" : "bibliotheken"}`
+            : `${visibleCards.length} ${visibleCards.length === 1 ? "library" : "libraries"}`;
+          emptyMessage.hidden = visibleCards.length > 0;
+        };
         const setLanguage = (language) => {
           document.documentElement.lang = language;
           document.querySelectorAll("[data-en][data-nl]").forEach((element) => {
@@ -188,6 +166,9 @@
           });
           toggle.textContent = language === "en" ? "NL" : "EN";
           toggle.setAttribute("aria-label", language === "en" ? "Switch language to Dutch" : "Schakel over naar Engels");
+          search.placeholder = language === "en" ? "Quick Search" : "Snel zoeken";
+          search.setAttribute("aria-label", language === "en" ? "Search design libraries" : "Zoek designbibliotheken");
+          updateSearch();
           try {
             localStorage.setItem("luka-bw-lang", language);
           } catch {}
@@ -199,6 +180,13 @@
         } catch {}
         setLanguage(language);
         toggle.addEventListener("click", () => setLanguage(document.documentElement.lang === "en" ? "nl" : "en"));
+        search.addEventListener("input", updateSearch);
+        document.addEventListener("keydown", (event) => {
+          if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+            event.preventDefault();
+            search.focus();
+          }
+        });
       })();
     </script>
   </body>
