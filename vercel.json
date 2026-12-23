@@ -8,7 +8,13 @@
       "maxDuration": 30
     }
   },
+  "redirects": [
+    { "source": "/portfolio", "destination": "/portfolio/", "permanent": true },
+    { "source": "/orthese", "destination": "/portfolio/orthese/", "permanent": true },
+    { "source": "/orthese/:path*", "destination": "/portfolio/orthese/:path*", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/portfolio/api/:path*", "destination": "/api/:path*" },
     { "source": "/pink-asphalt", "destination": "/pink-asphalt/index.html" },
     { "source": "/pink-asphalt/:path*", "destination": "/pink-asphalt/index.html" },
     { "source": "/everything", "destination": "/everything/index.html" },

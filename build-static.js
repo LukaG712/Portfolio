@@ -9,6 +9,7 @@ const sharp = require("sharp");
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, "site");
+const PORTFOLIO_OUT = path.join(OUT, "portfolio");
 const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const gitEnvironment = {
   ...process.env,
@@ -125,7 +126,7 @@ async function captureWebsiteScreenshots() {
         const imageBuffer = await sharp(screenshotBuffer)
           .webp({ quality: 82 })
           .toBuffer();
-        await fs.promises.writeFile(path.join(OUT, "images", "websites", screenshot), imageBuffer);
+        await fs.promises.writeFile(path.join(PORTFOLIO_OUT, "images", "websites", screenshot), imageBuffer);
         screenshotVersions.set(screenshot, crypto.createHash("sha256").update(imageBuffer).digest("hex").slice(0, 12));
         console.log(`Generated ${screenshot} from the latest ${slug} build`);
       } finally {
@@ -133,7 +134,7 @@ async function captureWebsiteScreenshots() {
       }
     }
 
-    const indexPath = path.join(OUT, "index.html");
+    const indexPath = path.join(PORTFOLIO_OUT, "index.html");
     let indexHtml = await fs.promises.readFile(indexPath, "utf8");
     for (const { screenshot } of WEBSITE_REPOS) {
       const source = `src="./images/websites/${screenshot}"`;
@@ -155,14 +156,19 @@ async function captureWebsiteScreenshots() {
 async function buildSite() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(PORTFOLIO_OUT, { recursive: true });
+
+  for (const file of ["index.html", "styles.css"]) {
+    fs.copyFileSync(path.join(ROOT, "landing", file), path.join(OUT, file));
+  }
 
   for (const file of ["index.html", "styles.css", "script.js", "Luka_Gosseye_CV.pdf"]) {
-    fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
+    fs.copyFileSync(path.join(ROOT, file), path.join(PORTFOLIO_OUT, file));
   }
 
   for (const dir of ["fonts", "images", "orthese"]) {
     const srcDir = path.join(ROOT, dir);
-    const destDir = path.join(OUT, dir);
+    const destDir = path.join(PORTFOLIO_OUT, dir);
     if (fs.existsSync(srcDir)) {
       fs.cpSync(srcDir, destDir, { recursive: true });
     }
