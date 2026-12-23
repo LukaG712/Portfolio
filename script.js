@@ -24,41 +24,29 @@
       statusNl: "BETA · IN ONTWIKKELING",
       platformEn: "WINDOWS · macOS · LINUX",
       platformNl: "WINDOWS · macOS · LINUX",
-      traceEn: "FLAGSHIP // Local-first desktop studio · imports .orthese-handoff.json",
-      traceNl: "VLAGGENSCHIP // Lokale desktopstudio · importeert .orthese-handoff.json",
+      traceEn: "BETA · FLAGSHIP // Local-first visual studio · imports .orthese-handoff.json",
+      traceNl: "BÈTA · VLAGGENSCHIP // Lokale visuele studio · importeert .orthese-handoff.json",
       descEn:
-        "A local-first visual design and AI-assisted app-building studio (rebranded from Frontwork). Design on an obsidian multi-page canvas, install live UI kits without rebuilding, and edit real React + Vite + Tailwind codebases visually with AST diffs.",
+        "A local-first studio for multi-page interface design and AI-assisted app building. Compose on a flexible canvas, install reusable UI kits, and make code-aware visual edits to real React + Vite + Tailwind projects. Research moves into Design only through an explicit handoff file.",
       descNl:
-        "Een local-first visuele ontwerp- en AI-appstudio (opvolger van Frontwork). Ontwerp op een donker canvas met meerdere pagina's, installeer live UI-kits zonder rebuild en bewerk echte React + Vite + Tailwind code visueel met AST-diffs.",
+        "Een local-first studio voor interfaceontwerp met meerdere pagina's en AI-ondersteund apps bouwen. Werk op een flexibel canvas, installeer herbruikbare UI-kits en bewerk echte React + Vite + Tailwind-projecten visueel met codebewuste aanpassingen. Onderzoek wordt alleen via een expliciet overdrachtsbestand in Design geïmporteerd.",
       pointsEn: [
-        "12 live UI kits, 199 previewable components & 23 commercial-free display fonts",
-        "BYO AI providers (OpenRouter, OpenAI, Anthropic) via OS-encrypted safeStorage + built-in MCP server",
-        "Meta Astryx 7-theme system, React/HTML/SVG/PNG export & manual .orthese-handoff.json import"
+        "Multi-page canvas with reusable UI kits that can be installed without rebuilding",
+        "Bring OpenRouter, OpenAI, or Anthropic credentials, protected with OS encryption",
+        "Code-aware editing for real React projects, with React, HTML, SVG, and PNG export"
       ],
       pointsNl: [
-        "12 live UI-kits, 199 componenten & 23 vrij te gebruiken display-fonts",
-        "Eigen AI-providers (OpenRouter, OpenAI, Anthropic) via OS-versleutelde safeStorage + ingebouwde MCP-server",
-        "Meta Astryx 7-themasysteem, React/HTML/SVG/PNG-export & handmatige .orthese-handoff.json import"
+        "Canvas met meerdere pagina's en herbruikbare UI-kits die zonder rebuild te installeren zijn",
+        "Gebruik OpenRouter-, OpenAI- of Anthropic-gegevens, beschermd met OS-versleuteling",
+        "Codebewuste bewerking van echte React-projecten, met export naar React, HTML, SVG en PNG"
       ],
-      tags: ["Electron", "React 19", "TypeScript", "Tailwind CSS", "Vite", "MCP"],
+      tags: ["Electron", "React 19", "TypeScript", "Tailwind CSS", "Vite"],
       actions: [
         {
-          labelEn: "Live Showcase",
-          labelNl: "Live Showcase",
+          labelEn: "Open Product Preview",
+          labelNl: "Bekijk productpreview",
           href: "https://frontwork-page.vercel.app/",
           variant: "primary"
-        },
-        {
-          labelEn: "Source on GitHub",
-          labelNl: "Broncode op GitHub",
-          href: "https://github.com/LukaG712/OrtheseDesign",
-          variant: "secondary"
-        },
-        {
-          labelEn: "Releases",
-          labelNl: "Releases",
-          href: "https://github.com/LukaG712/OrtheseDesign/releases/latest",
-          variant: "secondary"
         }
       ],
       privateBadge: false
@@ -102,9 +90,9 @@
       traceEn: "HANDOFF // Exports versioned .orthese-handoff.json for explicit manual import into Design",
       traceNl: "HANDOFF // Exporteert .orthese-handoff.json voor handmatige import in Orthese Design",
       descEn:
-        "A narrow Windows desktop sketch for design research: capture one user-provided public page at a time with a viewport snapshot, selected semantic sections, local notes, and tags. No site crawling or persisted website cookies.",
+        "A Windows desktop app in development for design research: capture one user-provided public page at a time with a viewport snapshot, selected semantic sections, local notes, and tags. No site crawling or persisted website cookies.",
       descNl:
-        "Een gerichte Windows-desktopschets voor designresearch: leg één publieke pagina tegelijk vast met een viewport-snapshot, geselecteerde secties, lokale notities en tags. Zonder crawlen of opgeslagen cookies.",
+        "Een Windows-desktopapp in ontwikkeling voor designresearch: leg één publieke pagina tegelijk vast met een viewport-snapshot, geselecteerde secties, lokale notities en tags. Zonder crawlen of opgeslagen cookies.",
       pointsEn: [
         "Public-address validation and pinned-egress proxy for safer capture boundaries",
         "Exports versioned .orthese-handoff.json copies (validated up to 25 MiB in Design)",
@@ -565,14 +553,15 @@
       categories: ["ai", "tools"],
       ortheseApp: "design",
       language: "TypeScript",
-      repoUrl: "https://github.com/LukaG712/OrtheseDesign",
-      repoPrivate: false,
+      repoUrl: null,
+      repoPrivate: true,
+      hideSource: true,
       liveUrl: "https://frontwork-page.vercel.app/",
       descEn:
-        "Flagship local-first visual design & AI app-building studio. 12 live UI kits, 199 components, AST React code editing, BYO AI & MCP server.",
+        "Beta-stage local-first visual design and AI-assisted app-building studio for multi-page interfaces and real React projects.",
       descNl:
-        "Vlaggenschip local-first visuele ontwerp- en AI-appstudio. 12 live UI-kits, 199 componenten, AST React-bewerking, eigen AI & MCP-server.",
-      topics: ["Electron", "React 19", "Tailwind CSS", "MCP"]
+        "Local-first studio in bèta voor visueel ontwerp en AI-ondersteund apps bouwen, gericht op interfaces met meerdere pagina's en echte React-projecten.",
+      topics: ["Electron", "React 19", "Tailwind CSS", "Vite"]
     },
     {
       name: "ScoutList",
@@ -2008,9 +1997,11 @@
         ? `<a class="repo-action-link is-live" href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noreferrer">${isNl ? "Live ↗" : "Live ↗"}</a>`
         : "";
 
-      const sourceHtml = proj.repoPrivate || !proj.repoUrl
-        ? `<span class="repo-action-private">${isNl ? "Privé repo" : "Private repo"}</span>`
-        : `<a class="repo-action-link" href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>`;
+      const sourceHtml = proj.hideSource
+        ? ""
+        : proj.repoPrivate || !proj.repoUrl
+          ? `<span class="repo-action-private">${isNl ? "Privé repo" : "Private repo"}</span>`
+          : `<a class="repo-action-link" href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>`;
 
       card.innerHTML = `
         <div class="repo-card-top">
@@ -2186,18 +2177,18 @@
         isNl
           ? [
               "ORTHESE ECOSYSTEEM // Local-first softwarefamilie (geen verplicht account):",
-              "01. Orthese Design   [VLAGGENSCHIP] Visual studio, React & AI, 12 UI-kits, MCP",
+              "01. Orthese Design   [BÈTA]          Visuele studio, React & AI",
               "02. Orthese Hub      [IN ONTW.]     Optionele Windows x64 appbeheerder/updater",
-              "03. Orthese Research [SCHETS]       Enkele-pagina capture -> .orthese-handoff.json",
-              "04. Orthese Library  [SCHETS]       Gecureerde catalogus met licentiecontrole",
+              "03. Orthese Research [IN ONTW.]     Enkele-pagina capture -> .orthese-handoff.json",
+              "04. Orthese Library  [IN ONTW.]     Gecureerde catalogus met licentiecontrole",
               "Showcase: https://frontwork-page.vercel.app/"
             ].join("\n")
           : [
               "ORTHESE ECOSYSTEM // Local-first software family (no mandatory account):",
-              "01. Orthese Design   [FLAGSHIP] Visual studio, React & AI, 12 UI kits, MCP",
-              "02. Orthese Hub      [IN DEV]   Optional Windows x64 app manager/updater",
-              "03. Orthese Research [SKETCH]   Single-page capture -> .orthese-handoff.json",
-              "04. Orthese Library  [SKETCH]   Curated catalog with license checks",
+              "01. Orthese Design   [BETA]          Visual studio, React & AI",
+              "02. Orthese Hub      [IN DEV]        Optional Windows x64 app manager/updater",
+              "03. Orthese Research [IN DEV]        Single-page capture -> .orthese-handoff.json",
+              "04. Orthese Library  [IN DEV]        Curated catalog with license checks",
               "Showcase: https://frontwork-page.vercel.app/"
             ].join("\n")
       );

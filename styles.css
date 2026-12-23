@@ -3116,12 +3116,12 @@ a.shot-frame:hover img {
 }
 
 .orthese-eco-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  padding: clamp(20px, 2.5vw, 28px);
+  align-items: center;
+  gap: 18px 32px;
+  padding: clamp(20px, 2.5vw, 24px);
   border-bottom: 1px solid var(--border);
   background: var(--surface-elevated);
 }
@@ -3167,6 +3167,7 @@ a.shot-frame:hover img {
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .orthese-eco-pills span {
@@ -3650,6 +3651,14 @@ a.shot-frame:hover img {
 }
 
 @media (max-width: 900px) {
+  .orthese-eco-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orthese-eco-pills {
+    justify-content: flex-start;
+  }
+
   .orthese-tab-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
