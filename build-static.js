@@ -3,7 +3,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const { execFileSync } = require("child_process");
-const lambdaChromium = require("@sparticuz/chromium");
+const lambdaChromium = require("@sparticuz/chromium").default;
 const { chromium: playwrightChromium } = require("playwright-core");
 const sharp = require("sharp");
 
