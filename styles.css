@@ -515,7 +515,7 @@ textarea {
 .hero-headline {
   margin: 0 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(38px, 4.2vw, 62px);
+  font-size: 3.875rem;
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -960,7 +960,7 @@ textarea {
    COMMON SECTION TYPOGRAPHY & REVEALS
    ========================================================= */
 .section-shell {
-  padding-block: clamp(68px, 8vw, 112px);
+  padding-block: 7rem;
 }
 
 .section-header {
@@ -989,7 +989,7 @@ textarea {
 .display-h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: 2.75rem;
   font-weight: 500;
   letter-spacing: -0.038em;
   line-height: 1.04;
@@ -2014,21 +2014,24 @@ textarea {
 
 .tool-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 4px;
   margin-top: 6px;
+  overflow-x: auto;
 }
 
 .tool-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 9px 4px 7px;
+  flex: none;
+  gap: 5px;
+  padding: 3px 6px 3px 5px;
   border: 1px solid var(--border-strong);
   border-radius: 2px;
   color: var(--ink);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -3017,7 +3020,7 @@ a.shot-frame:hover img {
 
 .featured-copy h3 {
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: 2.75rem;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -3146,7 +3149,7 @@ a.shot-frame:hover img {
 .orthese-eco-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: 2.5rem;
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -3575,7 +3578,7 @@ a.shot-frame:hover img {
 .ws-preview-title {
   margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -3735,7 +3738,7 @@ a.shot-frame:hover img {
 .website-showcase-heading h3 {
   margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: 2.25rem;
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -3762,12 +3765,19 @@ a.shot-frame:hover img {
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
+  color: inherit;
+  text-decoration: none;
   transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
 .website-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-strong);
+}
+
+.website-card:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -3px;
 }
 
 .website-preview {
@@ -3825,23 +3835,6 @@ a.shot-frame:hover img {
   line-height: 1.6;
 }
 
-.website-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 18px;
-}
-
-.website-card-tags span {
-  padding: 4px 6px;
-  border: 1px solid var(--border);
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.035em;
-}
-
 @media (max-width: 980px) {
   .website-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3875,6 +3868,84 @@ a.shot-frame:hover img {
 @media (prefers-reduced-motion: reduce) {
   .website-card {
     transition: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero-headline {
+    font-size: 3rem;
+  }
+
+  .display-h2,
+  .featured-copy h3 {
+    font-size: 2.25rem;
+  }
+
+  .orthese-eco-title {
+    font-size: 2.25rem;
+  }
+
+  .ws-preview-title {
+    font-size: 1.5rem;
+  }
+
+  .website-showcase-heading h3 {
+    font-size: 2rem;
+  }
+
+  .section-shell {
+    padding-block: 5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-headline {
+    font-size: 2.5rem;
+  }
+
+  .display-h2,
+  .featured-copy h3 {
+    font-size: 2rem;
+  }
+
+  .orthese-eco-title {
+    font-size: 1.875rem;
+  }
+
+  .ws-preview-title {
+    font-size: 1.375rem;
+  }
+
+  .website-showcase-heading h3 {
+    font-size: 1.75rem;
+  }
+
+  .section-shell {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-headline {
+    font-size: 2.25rem;
+  }
+
+  .display-h2,
+  .featured-copy h3,
+  .orthese-eco-title {
+    font-size: 1.75rem;
+  }
+
+  .ws-preview-title {
+    font-size: 1.25rem;
+  }
+
+  .website-showcase-heading h3 {
+    font-size: 1.5rem;
+  }
+
+  .section-shell {
+    padding-block: 2.5rem;
   }
 }
 

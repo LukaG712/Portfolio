@@ -89,14 +89,14 @@
       tags: ["Windows x64", "Desktop", "Release Flow", "Local-First"],
       actions: [],
       privateBadge: true,
-      privateLabelEn: "Private Repository · In Development",
-      privateLabelNl: "Privé Repository · In Ontwikkeling"
+      privateLabelEn: "In Development",
+      privateLabelNl: "In Ontwikkeling"
     },
     research: {
       key: "research",
       title: "Orthese Research",
-      statusEn: "EARLY SKETCH · WIN DESKTOP",
-      statusNl: "VROEGE SCHETS · WIN DESKTOP",
+      statusEn: "IN DEVELOPMENT · WIN DESKTOP",
+      statusNl: "IN ONTWIKKELING · WIN DESKTOP",
       platformEn: "SINGLE-PAGE CAPTURE",
       platformNl: "ENKELE-PAGINA CAPTURE",
       traceEn: "HANDOFF // Exports versioned .orthese-handoff.json for explicit manual import into Design",
@@ -118,14 +118,14 @@
       tags: ["Windows Desktop", "Capture", "Privacy", ".orthese-handoff.json"],
       actions: [],
       privateBadge: true,
-      privateLabelEn: "Private Repository · Early Sketch",
-      privateLabelNl: "Privé Repository · Vroege Schets"
+      privateLabelEn: "In Development",
+      privateLabelNl: "In Ontwikkeling"
     },
     library: {
       key: "library",
       title: "Orthese Library",
-      statusEn: "EARLY SKETCH · WIN DESKTOP",
-      statusNl: "VROEGE SCHETS · WIN DESKTOP",
+      statusEn: "IN DEVELOPMENT · WIN DESKTOP",
+      statusNl: "IN ONTWIKKELING · WIN DESKTOP",
       platformEn: "CURATED RESOURCE CATALOG",
       platformNl: "GECUREERDE BRONNENCATALOGUS",
       traceEn: "BOUNDARY // Independent catalog: provenance & license links, no live Design sync",
@@ -147,8 +147,8 @@
       tags: ["Windows Desktop", "Catalog", "Licensing", "Local Collections"],
       actions: [],
       privateBadge: true,
-      privateLabelEn: "Private Repository · Early Sketch",
-      privateLabelNl: "Privé Repository · Vroege Schets"
+      privateLabelEn: "In Development",
+      privateLabelNl: "In Ontwikkeling"
     }
   };
 
