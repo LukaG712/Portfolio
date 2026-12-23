@@ -4,6 +4,18 @@ const { execFileSync } = require("child_process");
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, "site");
+const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+const gitEnvironment = {
+  ...process.env,
+  GIT_TERMINAL_PROMPT: "0"
+};
+
+if (githubToken) {
+  gitEnvironment.GIT_CONFIG_COUNT = "1";
+  gitEnvironment.GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader";
+  gitEnvironment.GIT_CONFIG_VALUE_0 = `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${githubToken}`).toString("base64")}`;
+}
+
 const WEBSITE_REPOS = [
   { slug: "pink-asphalt", sourceDir: "pink-asphalt", repo: "https://github.com/LukaG712/Pink-Asphalt.git" },
   { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git" },
@@ -34,7 +46,14 @@ try {
 
     if (!fs.existsSync(source)) {
       source = path.join(temporaryRoot, slug);
-      execFileSync("git", ["clone", "--depth", "1", repo, source], { stdio: "inherit" });
+      try {
+        execFileSync("git", ["clone", "--depth", "1", repo, source], { stdio: "inherit", env: gitEnvironment });
+      } catch (error) {
+        const accessHint = githubToken
+          ? "Check that GITHUB_TOKEN has read access to the repository."
+          : "Set GITHUB_TOKEN in the Vercel project environment with read access to this repository.";
+        throw new Error(`Unable to clone ${repo}. ${accessHint}`, { cause: error });
+      }
     }
 
     fs.cpSync(source, path.join(OUT, slug), {
