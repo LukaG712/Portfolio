@@ -3154,6 +3154,7 @@
       const cell = document.createElement("button");
       cell.type = "button";
       cell.className = "gh-contrib-cell";
+      cell.tabIndex = -1;
       cell.dataset.level = String(level);
       cell.dataset.date = d.date;
       cell.dataset.count = String(count);
