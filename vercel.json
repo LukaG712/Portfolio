@@ -7,5 +7,13 @@
     "api/*.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/pink-asphalt", "destination": "/pink-asphalt/index.html" },
+    { "source": "/pink-asphalt/:path*", "destination": "/pink-asphalt/index.html" },
+    { "source": "/everything", "destination": "/everything/index.html" },
+    { "source": "/everything/:path*", "destination": "/everything/index.html" },
+    { "source": "/kraftwerk", "destination": "/kraftwerk/index.html" },
+    { "source": "/kraftwerk/:path*", "destination": "/kraftwerk/index.html" }
+  ]
 }

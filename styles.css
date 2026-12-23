@@ -3710,6 +3710,231 @@ a.shot-frame:hover img {
   }
 }
 
+.website-showcase {
+  margin-top: clamp(48px, 6vw, 78px);
+}
+
+.website-showcase-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.website-showcase-kicker {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.website-showcase-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 8px 1px 0;
+  background: var(--accent-primary);
+}
+
+.website-showcase-heading h3 {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.website-showcase-heading p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.website-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.website-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.website-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.website-preview {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.website-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.website-card-content {
+  display: flex;
+  min-height: 260px;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px;
+}
+
+.website-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 550;
+  letter-spacing: 0.045em;
+}
+
+.website-card-meta span:last-child {
+  color: var(--ink-dim);
+  text-align: right;
+}
+
+.website-card-content h4 {
+  margin: 15px 0 7px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.website-card-content p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.website-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.website-card-tags span {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.035em;
+}
+
+.website-source-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.website-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.website-repo-link {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.website-repo-link:hover {
+  color: var(--ink);
+}
+
+.website-source-link span:last-child {
+  color: var(--ink-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.website-source-link:hover span:last-child {
+  transform: translate(2px, -2px);
+  color: var(--accent-primary);
+}
+
+.website-source-link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .website-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .website-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 680px) {
+  .website-showcase-heading {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .website-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .website-card:last-child {
+    grid-column: auto;
+  }
+
+  .website-card-content {
+    min-height: 238px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .website-card,
+  .website-source-link span:last-child {
+    transition: none;
+  }
+}
+
 @media print {
   .edoardo-dither-bg,
   .edoardo-topbar,

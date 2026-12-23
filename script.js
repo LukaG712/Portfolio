@@ -2349,13 +2349,15 @@
     const isNl = htmlEl.lang === "nl";
     return [
       { label: isNl ? "Ga naar Orthese Ecosysteem" : "Jump to Orthese Ecosystem", cat: "ECO", run: () => document.getElementById("orthese-ecosystem")?.scrollIntoView({ behavior: "smooth" }) },
-      { label: isNl ? "Ga naar Projecten (Works)" : "Jump to Works & Workspace", cat: "NAV", run: () => document.getElementById("works")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: isNl ? "Ga naar Websites" : "Jump to Websites", cat: "NAV", run: () => document.getElementById("works")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Architectuur & Terminal" : "Jump to Architecture & Terminal", cat: "NAV", run: () => document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar CV Dossier" : "Jump to CV Dossier", cat: "NAV", run: () => document.getElementById("dossier")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar FAQ" : "Jump to FAQ", cat: "NAV", run: () => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Contact" : "Jump to Contact", cat: "NAV", run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Open Orthese Design Showcase" : "Open Orthese Design Showcase", cat: "EXT", run: () => window.open("https://frontwork-page.vercel.app/", "_blank", "noopener,noreferrer") },
-      { label: isNl ? "Open ScoutList Live PWA" : "Launch ScoutList Live PWA", cat: "EXT", run: () => window.open("https://scoutlist-575731071064.europe-west2.run.app", "_blank", "noopener,noreferrer") },
+      { label: isNl ? "Open Pink Asphalt-demo" : "Open Pink Asphalt demo", cat: "EXT", run: () => window.open("https://gosseye.dev/pink-asphalt/", "_blank", "noopener,noreferrer") },
+      { label: isNl ? "Open Everything-demo" : "Open Everything demo", cat: "EXT", run: () => window.open("https://gosseye.dev/everything/", "_blank", "noopener,noreferrer") },
+      { label: isNl ? "Open Kraftwerk Labs-demo" : "Open Kraftwerk Labs demo", cat: "EXT", run: () => window.open("https://gosseye.dev/kraftwerk/", "_blank", "noopener,noreferrer") },
       { label: isNl ? "Kopieer e-mail (gosseyeluka@gmail.com)" : "Copy Email (gosseyeluka@gmail.com)", cat: "E", run: () => copyText("gosseyeluka@gmail.com", "Email copied", "E-mail gekopieerd") },
       { label: isNl ? "Wissel taal (EN / NL)" : "Switch Language (EN / NL)", cat: "L", run: () => applyLanguage(isNl ? "en" : "nl", true) },
       { label: isNl ? "Wissel zwart/wit thema" : "Toggle Dark / Light Monochrome", cat: "T", run: toggleTheme },
