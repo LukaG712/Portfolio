@@ -41,9 +41,6 @@
         "Meta Astryx 7-themasysteem, React/HTML/SVG/PNG-export & handmatige .orthese-handoff.json import"
       ],
       tags: ["Electron", "React 19", "TypeScript", "Tailwind CSS", "Vite", "MCP"],
-      screenshot: "./images/projects/orthese-design.webp",
-      screenshotUrl: "https://frontwork-page.vercel.app/",
-      screenshotDomain: "frontwork-page.vercel.app",
       actions: [
         {
           labelEn: "Live Showcase",
@@ -697,9 +694,6 @@
   const ortheseAppPoints = document.getElementById("orthese-app-points");
   const ortheseAppTags = document.getElementById("orthese-app-tags");
   const ortheseAppActions = document.getElementById("orthese-app-actions");
-  const ortheseShotWrap = document.getElementById("orthese-shot-wrap");
-  const ortheseShot = document.getElementById("orthese-shot");
-  const ortheseShotLabel = document.getElementById("orthese-shot-label");
 
   // Workspace elements
   const pillBar = document.getElementById("xai-pill-bar");
@@ -1667,23 +1661,6 @@
 
     if (ortheseTraceBar) {
       ortheseTraceBar.innerHTML = `<code>${escapeHtml(isNl ? app.traceNl : app.traceEn)}</code>`;
-    }
-    if (ortheseShotWrap && ortheseShot) {
-      if (app.screenshot) {
-        ortheseShotWrap.hidden = false;
-        ortheseShotWrap.href = app.screenshotUrl || "#orthese-ecosystem";
-        ortheseShot.onerror = () => {
-          ortheseShotWrap.hidden = true;
-        };
-        ortheseShot.src = app.screenshot;
-        ortheseShot.alt = isNl ? `Schermafbeelding van ${app.title}` : `Screenshot of ${app.title}`;
-        if (ortheseShotLabel) {
-          ortheseShotLabel.textContent = app.screenshotDomain || app.title;
-        }
-      } else {
-        ortheseShot.onerror = null;
-        ortheseShotWrap.hidden = true;
-      }
     }
     if (ortheseStatus) ortheseStatus.textContent = isNl ? app.statusNl : app.statusEn;
     if (orthesePlatform) orthesePlatform.textContent = isNl ? app.platformNl : app.platformEn;

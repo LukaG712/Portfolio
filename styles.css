@@ -3476,14 +3476,6 @@ a.shot-frame:hover img {
   gap: 20px;
 }
 
-.orthese-shot {
-  margin: 0 0 16px;
-}
-
-.orthese-shot[hidden] {
-  display: none;
-}
-
 .orthese-meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -3765,13 +3757,11 @@ a.shot-frame:hover img {
 
 .website-card {
   display: flex;
-  position: relative;
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
-  cursor: pointer;
   transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
@@ -3852,66 +3842,6 @@ a.shot-frame:hover img {
   letter-spacing: 0.035em;
 }
 
-.website-source-link {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--ink);
-  font-size: 11.5px;
-  font-weight: 550;
-  text-decoration: none;
-}
-
-.website-source-link::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-
-.website-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.website-repo-link {
-  position: relative;
-  z-index: 1;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.website-repo-link:hover {
-  color: var(--ink);
-}
-
-.website-source-link span:last-child {
-  color: var(--ink-muted);
-  transition: transform 0.18s ease, color 0.18s ease;
-}
-
-.website-source-link:hover span:last-child {
-  transform: translate(2px, -2px);
-  color: var(--accent-primary);
-}
-
-.website-source-link:focus-visible {
-  outline: none;
-}
-
-.website-source-link:focus-visible::after {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: -3px;
-}
-
 @media (max-width: 980px) {
   .website-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3943,8 +3873,7 @@ a.shot-frame:hover img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .website-card,
-  .website-source-link span:last-child {
+  .website-card {
     transition: none;
   }
 }
