@@ -2056,7 +2056,7 @@ textarea {
   color: #FAFAFA;
   font-family: var(--font-mono);
   font-size: 12px;
-  min-height: 340px;
+  min-height: 265px;
   overflow: hidden;
 }
 

@@ -20,8 +20,8 @@
     design: {
       key: "design",
       title: "Orthese Design",
-      statusEn: "FLAGSHIP PRODUCT · PUBLIC",
-      statusNl: "VLAGGENSCHIP · PUBLIEK",
+      statusEn: "BETA · IN DEVELOPMENT",
+      statusNl: "BETA · IN ONTWIKKELING",
       platformEn: "WINDOWS · macOS · LINUX",
       platformNl: "WINDOWS · macOS · LINUX",
       traceEn: "FLAGSHIP // Local-first desktop studio · imports .orthese-handoff.json",
