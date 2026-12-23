@@ -19,4 +19,4 @@ for (const dir of ["fonts", "images"]) {
   }
 }
 
-console.log("Built static Netlify publish directory at ./site");
+console.log("Built static site at ./site");

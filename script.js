@@ -2320,54 +2320,25 @@
   }
 
   if (contactForm) {
-    contactForm.addEventListener("submit", async (e) => {
+    contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const isNl = htmlEl.lang === "nl";
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
       playUiSound("toggle");
+      const formData = new FormData(contactForm);
+      const name = formData.get("name");
+      const email = formData.get("email");
+      const subject = formData.get("subject") || (isNl ? "Bericht via portfolio" : "Portfolio message");
+      const message = formData.get("message");
+      const body = `${isNl ? "Naam" : "Name"}: ${name}\n${isNl ? "E-mail" : "Email"}: ${email}\n\n${message}`;
+      window.location.href = `mailto:gosseyeluka@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      if (["localhost", "127.0.0.1", ""].includes(window.location.hostname)) {
-        if (formFeedback) {
-          formFeedback.hidden = false;
-          formFeedback.textContent = isNl
-            ? "Lokaal voorbeeld: op Netlify wordt dit formulier verzonden. Direct mailen kan naar gosseyeluka@gmail.com."
-            : "Local preview: on Netlify this form submits natively. Direct email: gosseyeluka@gmail.com.";
-        }
-        showToast(isNl ? "Bericht gevalideerd (lokaal)" : "Message validated (local)");
-        contactForm.reset();
-        if (charCounter) charCounter.textContent = "0 / 2000";
-        return;
+      if (formFeedback) {
+        formFeedback.hidden = false;
+        formFeedback.textContent = isNl
+          ? "Je e-mailapp opent met een vooraf ingevuld bericht. Werkt dat niet? Mail rechtstreeks naar gosseyeluka@gmail.com."
+          : "Your email app should open with a prefilled message. If it doesn’t, email gosseyeluka@gmail.com directly.";
       }
-
-      if (submitBtn) submitBtn.disabled = true;
-      try {
-        const body = new URLSearchParams(new FormData(contactForm)).toString();
-        const res = await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        if (formFeedback) {
-          formFeedback.hidden = false;
-          formFeedback.textContent = isNl
-            ? "Bericht verzonden! Ik antwoord doorgaans binnen 24 uur via e-mail."
-            : "Message sent! I typically reply by email within 24 hours.";
-        }
-        showToast(isNl ? "Bericht verzonden" : "Message sent");
-        contactForm.reset();
-        if (charCounter) charCounter.textContent = "0 / 2000";
-      } catch {
-        if (formFeedback) {
-          formFeedback.hidden = false;
-          formFeedback.textContent = isNl
-            ? "Verzenden mislukt: stuur rechtstreeks een e-mail naar gosseyeluka@gmail.com."
-            : "Delivery failed: please email gosseyeluka@gmail.com directly.";
-        }
-        showToast(isNl ? "Verzenden mislukt" : "Submission failed");
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
+      showToast(isNl ? "E-mailconcept voorbereid" : "Email draft prepared");
     });
   }
 
