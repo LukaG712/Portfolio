@@ -158,7 +158,7 @@ async function buildSite() {
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(PORTFOLIO_OUT, { recursive: true });
 
-  for (const file of ["index.html", "styles.css", "CV_Luka_Gosseye.pdf"]) {
+  for (const file of ["index.html", "styles.css", "CV_Luka_Gosseye.pdf", "CV_Luka_Gosseye_EN.pdf"]) {
     fs.copyFileSync(path.join(ROOT, "landing", file), path.join(OUT, file));
   }
 
