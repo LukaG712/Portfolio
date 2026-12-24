@@ -25,11 +25,11 @@
       platformEn: "WINDOWS · macOS · LINUX",
       platformNl: "WINDOWS · macOS · LINUX",
       traceEn: "BETA · FLAGSHIP // Local-first visual studio · imports .orthese-handoff.json",
-      traceNl: "BÈTA · VLAGGENSCHIP // Lokale visuele studio · importeert .orthese-handoff.json",
+      traceNl: "BÈTA · VLAGGENSCHIP // Lokale ontwerpstudio · importeert .orthese-handoff.json",
       descEn:
         "A local-first studio for multi-page interface design and AI-assisted app building. Compose on a flexible canvas, install reusable UI kits, and make code-aware visual edits to real React + Vite + Tailwind projects. Research moves into Design only through an explicit handoff file.",
       descNl:
-        "Een local-first studio voor interfaceontwerp met meerdere pagina's en AI-ondersteund apps bouwen. Werk op een flexibel canvas, installeer herbruikbare UI-kits en bewerk echte React + Vite + Tailwind-projecten visueel met codebewuste aanpassingen. Onderzoek wordt alleen via een expliciet overdrachtsbestand in Design geïmporteerd.",
+        "Een local-first studio om interfaces met meerdere pagina's te ontwerpen en apps te bouwen met AI-ondersteuning. Werk op een flexibel canvas, installeer herbruikbare UI-kits en bewerk echte React + Vite + Tailwind-projecten visueel met codebewuste aanpassingen. Onderzoek wordt alleen via een expliciet overdrachtsbestand in Design geïmporteerd.",
       pointsEn: [
         "Multi-page canvas with reusable UI kits that can be installed without rebuilding",
         "Bring OpenRouter, OpenAI, or Anthropic credentials, protected with OS encryption",
@@ -57,13 +57,13 @@
       statusEn: "IN DEVELOPMENT · WIN x64",
       statusNl: "IN ONTWIKKELING · WIN x64",
       platformEn: "OPTIONAL FAMILY MANAGER",
-      platformNl: "OPTIONELE APPBEHEERDER",
+      platformNl: "OPTIONELE BEHEERAPP",
       traceEn: "BOUNDARY // Optional doorway for releases & launch; never required to run apps",
       traceNl: "GRENS // Optionele launcher voor updates, maar nooit verplicht om apps te draaien",
       descEn:
         "An optional family app manager for discovering, installing, checking releases, updating, and launching Orthese apps. The first implementation targets Windows x64, starting with Orthese Design release checks and launch workflows.",
       descNl:
-        "Een optionele appbeheerder voor de Orthese-familie om apps te ontdekken, installeren, updaten en starten. De eerste versie richt zich op Windows x64, beginnend bij releases en updates van Orthese Design.",
+        "Een optionele beheerapp voor de Orthese-familie om apps te ontdekken, installeren, updaten en starten. De eerste versie richt zich op Windows x64, beginnend bij releases en updates van Orthese Design.",
       pointsEn: [
         "Optional doorway: every Orthese app stays independently useful and updatable",
         "Initial Windows x64 slice focused on release checks, install/update & launch",
@@ -71,7 +71,7 @@
       ],
       pointsNl: [
         "Optionele ingang: elke Orthese-app blijft volledig zelfstandig bruikbaar",
-        "Eerste Windows x64-versie gericht op releasechecks, installatie/update & starten",
+        "Eerste Windows x64-versie om releases te controleren, apps te installeren, bij te werken en te starten",
         "Geen verplicht gedeeld account, centrale cloudservice of runtime-lock-in"
       ],
       tags: ["Windows x64", "Desktop", "Release Flow", "Local-First"],
@@ -86,13 +86,13 @@
       statusEn: "IN DEVELOPMENT · WIN DESKTOP",
       statusNl: "IN ONTWIKKELING · WIN DESKTOP",
       platformEn: "SINGLE-PAGE CAPTURE",
-      platformNl: "ENKELE-PAGINA CAPTURE",
+      platformNl: "ÉÉN PAGINA VASTLEGGEN",
       traceEn: "HANDOFF // Exports versioned .orthese-handoff.json for explicit manual import into Design",
       traceNl: "HANDOFF // Exporteert .orthese-handoff.json voor handmatige import in Orthese Design",
       descEn:
         "A Windows desktop app in development for design research: capture one user-provided public page at a time with a viewport snapshot, selected semantic sections, local notes, and tags. No site crawling or persisted website cookies.",
       descNl:
-        "Een Windows-desktopapp in ontwikkeling voor designresearch: leg één publieke pagina tegelijk vast met een viewport-snapshot, geselecteerde secties, lokale notities en tags. Zonder crawlen of opgeslagen cookies.",
+        "Een Windows-desktopapp in ontwikkeling voor ontwerpgericht onderzoek: leg één publieke pagina tegelijk vast met een schermafbeelding, geselecteerde secties, lokale notities en tags. Zonder websites te crawlen of cookies op te slaan.",
       pointsEn: [
         "Public-address validation and pinned-egress proxy for safer capture boundaries",
         "Exports versioned .orthese-handoff.json copies (validated up to 25 MiB in Design)",
@@ -560,7 +560,7 @@
       descEn:
         "Beta-stage local-first visual design and AI-assisted app-building studio for multi-page interfaces and real React projects.",
       descNl:
-        "Local-first studio in bèta voor visueel ontwerp en AI-ondersteund apps bouwen, gericht op interfaces met meerdere pagina's en echte React-projecten.",
+        "Local-first ontwerpstudio in bèta voor interfaceontwerp en apps bouwen met AI-ondersteuning, gericht op interfaces met meerdere pagina's en echte React-projecten.",
       topics: ["Electron", "React 19", "Tailwind CSS", "Vite"]
     },
     {
