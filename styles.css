@@ -247,7 +247,7 @@ textarea {
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   height: 100%;
 }
@@ -263,7 +263,11 @@ textarea {
 }
 
 .topbar-nav {
-  flex: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  flex: none;
+  transform: translate(-50%, -50%);
 }
 
 .topbar-nav a {
@@ -2847,7 +2851,9 @@ textarea {
   }
 
   .topbar-nav {
+    position: static;
     flex: none;
+    transform: none;
   }
 
   .topbar-nav ul {
