@@ -13,14 +13,14 @@
     <meta property="og:title" content="Luka Gosseye: Web &amp; Software Builder" />
     <meta
       property="og:description"
-      content="A minimalist portfolio featuring the Orthese ecosystem, distinctive website concepts, an interactive terminal, and the CV dossier of Luka Gosseye."
+      content="A portfolio featuring the Orthese ecosystem and selected website projects by Luka Gosseye."
     />
     <meta property="og:image" content="https://gosseye.dev/images/og-luka.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Luka Gosseye: Web &amp; Software Builder" />
     <meta
       name="twitter:description"
-      content="A minimalist portfolio featuring the Orthese ecosystem, distinctive website concepts, an interactive terminal, and the CV dossier of Luka Gosseye."
+      content="A portfolio featuring the Orthese ecosystem and selected website projects by Luka Gosseye."
     />
     <meta name="twitter:image" content="https://gosseye.dev/images/og-luka.jpg" />
     <link
@@ -98,7 +98,7 @@
     <canvas id="edoardo-dither-bg" class="edoardo-dither-bg" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main" data-en="Skip to content" data-nl="Ga naar inhoud">Skip to content</a>
 
-    <!-- TOP BAR INSPIRED BY EDOARDO LUNARDI (12-COL, 44PX, AVATAR + NAV + SHORTCUT KEYS + PING + CLOCK) -->
+    <!-- PORTFOLIO NAVIGATION -->
     <header class="edoardo-topbar">
       <div class="topbar-left">
         <a class="topbar-brand" href="#top" draggable="false">
@@ -116,11 +116,8 @@
       <div class="topbar-right-wrap">
         <nav class="topbar-nav" id="site-nav" aria-label="Main navigation">
           <ul>
-            <li><a href="#top" data-nav="top" data-odometer data-en="Home" data-nl="Start">Home</a></li>
-            <li><a href="#works" data-nav="works" data-odometer data-en="Websites" data-nl="Websites">Websites</a></li>
-            <li><a href="#architecture" data-nav="architecture" data-odometer data-en="Architecture" data-nl="Architectuur">Architecture</a></li>
-            <li><a href="#dossier" data-nav="dossier" data-odometer data-en="Dossier" data-nl="Dossier">Dossier</a></li>
-            <li><a href="#faq" data-nav="faq" data-odometer data-en="FAQ" data-nl="FAQ">FAQ</a></li>
+            <li><a href="#orthese-ecosystem" data-nav="orthese-ecosystem" data-odometer data-en="Orthese" data-nl="Orthese">Orthese</a></li>
+            <li><a href="#websites" data-nav="websites" data-odometer data-en="Websites" data-nl="Websites">Websites</a></li>
             <li><a href="#contact" data-nav="contact" data-odometer data-en="Contact" data-nl="Contact">Contact</a></li>
           </ul>
         </nav>
@@ -129,30 +126,14 @@
           <button
             type="button"
             class="tele-btn"
-            id="top-email-btn"
-            title="Copy gosseyeluka@gmail.com (press E)"
-            aria-label="Copy email address"
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <rect x="1.5" y="3" width="13" height="10" rx="1.5"></rect>
-              <path d="m2 4 6 4.5L14 4"></path>
-            </svg>
-            <kbd>E</kbd>
-            <span class="tele-label" data-en="Email" data-nl="E-mail">Email</span>
-          </button>
-
-          <button
-            type="button"
-            class="tele-btn"
             id="top-lang-btn"
-            title="Switch language NL / EN (press L)"
+            title="Switch language NL / EN"
             aria-label="Switch language"
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="8" r="6"></circle>
               <path d="M2 8h12M8 2a9.5 9.5 0 0 1 0 12M8 2a9.5 9.5 0 0 0 0 12"></path>
             </svg>
-            <kbd>L</kbd>
             <span class="tele-label" id="lang-badge-text">EN</span>
           </button>
 
@@ -160,64 +141,15 @@
             type="button"
             class="tele-btn"
             id="top-theme-btn"
-            title="Toggle Dark / Light monochrome theme (press T)"
+            title="Toggle Dark / Light monochrome theme"
             aria-label="Toggle color theme"
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="8" r="5.5"></circle>
               <path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5Z" fill="currentColor"></path>
             </svg>
-            <kbd>T</kbd>
             <span class="tele-label" id="theme-badge-text">DARK</span>
           </button>
-
-          <button
-            type="button"
-            class="tele-btn"
-            id="top-sound-btn"
-            title="Toggle UI sound (press M)"
-            aria-label="Toggle UI sound"
-            aria-pressed="true"
-          >
-            <svg class="sound-icon-on" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M2 6h2.8L8.5 3v10L4.8 10H2z"></path>
-              <path d="M10.8 5.5a3.5 3.5 0 0 1 0 5M12.8 3.7a6 6 0 0 1 0 8.6"></path>
-            </svg>
-            <svg class="sound-icon-off" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M2 6h2.8L8.5 3v10L4.8 10H2z"></path>
-              <path d="m11 6 3.5 4m0-4L11 10"></path>
-            </svg>
-            <kbd>M</kbd>
-            <span class="tele-label" id="sound-badge-text" data-en="Sound" data-nl="Geluid">Sound</span>
-          </button>
-
-          <button
-            type="button"
-            class="tele-btn"
-            id="cmd-trigger"
-            title="Open Command Palette (press K or Ctrl+K)"
-            aria-label="Open command palette"
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="6.8" cy="6.8" r="4.3"></circle>
-              <path d="m10.2 10.2 3.5 3.5"></path>
-            </svg>
-            <kbd>K</kbd>
-            <span class="tele-label" data-en="Search" data-nl="Zoek">Search</span>
-          </button>
-
-          <div class="tele-status" aria-label="Availability status">
-            <span class="ping-wrap" aria-hidden="true">
-              <span class="ping-ring"></span>
-              <span class="ping-core"></span>
-            </span>
-            <span class="tele-mono-text" data-en="AVAILABLE NOW" data-nl="DIRECT BESCHIKBAAR">AVAILABLE NOW</span>
-          </div>
-
-          <div class="tele-clock" id="local-clock" title="Local time in Lint, Belgium (Europe/Brussels)">
-            <span>--:--:--</span>
-            <span class="tele-loc">[LINT]</span>
-          </div>
         </div>
       </div>
 
@@ -244,10 +176,10 @@
 
             <p
               class="hero-subcopy"
-              data-en="I'm Luka Gosseye, trained in Application &amp; Data Management at Campus Sint-Ursula Lier. I design and build distinctive web experiences, from storefront concepts to the Orthese local-first product family. Available now for my first role in IT."
+              data-en="I'm Luka Gosseye, a graduate of the Application &amp; Data Management program at Campus Sint-Ursula Lier. I design and build distinctive web experiences, from storefront concepts to the Orthese local-first product family. Available now for my first role in IT."
               data-nl="Ik ben Luka Gosseye, afgestudeerd in Applicatie- en Databeheer op Campus Sint-Ursula Lier. Ik ontwerp en bouw onderscheidende webervaringen, van winkelconcepten tot de local-first productfamilie Orthese. Direct beschikbaar voor mijn eerste job in IT."
             >
-              I'm Luka Gosseye, trained in Application &amp; Data Management at Campus Sint-Ursula Lier. I design and build distinctive web experiences, from storefront concepts to the Orthese local-first product family. Available now for my first role in IT.
+              I'm Luka Gosseye, a graduate of the Application &amp; Data Management program at Campus Sint-Ursula Lier. I design and build distinctive web experiences, from storefront concepts to the Orthese local-first product family. Available now for my first role in IT.
             </p>
 
             <div class="hero-cta-group">
@@ -259,13 +191,6 @@
                 </svg>
               </a>
 
-              <a class="ca-ghost-btn" href="#dossier">
-                <span class="btn-label" data-odometer data-en="READ DOSSIER" data-nl="BEKIJK CV DOSSIER">READ DOSSIER</span>
-                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="m19 12-7 7-7-7"></path>
-                </svg>
-              </a>
             </div>
 
 
@@ -309,7 +234,7 @@
         </div>
       </section>
 
-      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+      <div class="section-divider" aria-hidden="true"></div>
 
       <!-- SECTION 01: ORTHESE ECOSYSTEM + WEBSITE SHOWCASE -->
       <section class="section-shell border-bottom" id="works" aria-labelledby="works-title">
@@ -544,6 +469,12 @@
             </div>
           </section>
 
+          <div class="skills-line" data-reveal>
+            <span data-en="CORE SKILLS" data-nl="KERNVAARDIGHEDEN">CORE SKILLS</span>
+            <p>TypeScript · JavaScript · Python · React · SQL · HTML &amp; CSS</p>
+          </div>
+
+          <template>
           <!-- LIVE GITHUB CONTRIBUTION MATRIX (53 WEEKS · MONOCHROME BLOCKS) -->
           <div class="gh-contrib-block" id="gh-contrib-block" data-reveal>
             <div class="gh-contrib-head">
@@ -597,11 +528,13 @@
               </div>
             </div>
           </div>
+          </template>
         </div>
       </section>
 
-      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+      <div class="section-divider" aria-hidden="true"></div>
 
+      <template>
       <!-- SECTION 02: ASYMMETRIC ARCHITECTURE SPINE + SYSTEM SPEC + INTERACTIVE TERMINAL -->
       <section class="section-shell border-bottom" id="architecture" aria-labelledby="arch-title">
         <div class="container">
@@ -734,152 +667,9 @@
           </div>
         </div>
       </section>
+      </template>
 
-      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
-
-      <!-- SECTION 03: CURRICULUM VITAE & DOSSIER -->
-      <section class="section-shell border-bottom" id="dossier" aria-labelledby="dossier-title">
-        <div class="container">
-          <div class="dossier-top-row">
-            <div class="section-header" style="margin-bottom:0">
-              <h2 id="dossier-title" class="display-h2" data-en="Experience, Education &amp; Credentials" data-nl="Ervaring, Opleidingen &amp; Gegevens">
-                Experience, Education &amp; Credentials
-              </h2>
-            </div>
-            <div class="dossier-btn-row">
-              <a class="ca-ticket-btn" id="download-cv-btn" href="./Luka_Gosseye_CV.pdf" download>
-                <span class="btn-label" data-odometer data-en="DOWNLOAD CV (PDF)" data-nl="DOWNLOAD CV (PDF)">DOWNLOAD CV (PDF)</span>
-                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="m19 12-7 7-7-7"></path>
-                </svg>
-              </a>
-              <button type="button" class="ca-ghost-btn" id="print-cv-btn">
-                <span class="btn-label" data-odometer data-en="PRINT / SAVE CV PDF" data-nl="PRINT / BEWAAR CV PDF">PRINT / SAVE CV PDF</span>
-                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </button>
-              <button type="button" class="ca-ghost-btn" id="copy-vcard-btn">
-                <span class="btn-label" data-odometer data-en="COPY DETAILS" data-nl="KOPIEER GEGEVENS">COPY DETAILS</span>
-                <svg class="factory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="dossier-bento-grid">
-            <article class="dossier-pane">
-              <span class="pane-idx"><span data-en="WORK EXPERIENCE" data-nl="WERKERVARING">WORK EXPERIENCE</span></span>
-              <div class="cv-item">
-                <div class="cv-meta"><span data-en="IT INTERNSHIP · HELPDESK" data-nl="IT-STAGE · HELPDESK">IT INTERNSHIP · HELPDESK</span><span>LIER, BE</span></div>
-                <h3 data-en="IT Helpdesk Intern · Heilig Hartziekenhuis Lier" data-nl="IT-stage, Helpdesk · Heilig Hartziekenhuis Lier">
-                  IT Helpdesk Intern · Heilig Hartziekenhuis Lier
-                </h3>
-                <p
-                  data-en="Supporting hospital staff with ICT issues by phone and on-site. Patient, customer-oriented troubleshooting of hardware, software, and workstations."
-                  data-nl="Ondersteuning bieden aan medewerkers bij ICT-problemen, telefonisch of ter plaatse. Klantgericht en geduldig oplossen van hardware-, software- en werkplekproblemen."
-                >
-                  Supporting hospital staff with ICT issues by phone and on-site. Patient, customer-oriented troubleshooting of hardware, software, and workstations.
-                </p>
-              </div>
-              <div class="cv-item">
-                <div class="cv-meta"><span data-en="SCHOOL PROJECT · PROVISIONING" data-nl="SCHOOLPROJECT · UITROL">SCHOOL PROJECT · PROVISIONING</span><span>LIER, BE</span></div>
-                <h3 data-en="Student Laptop Rollout · Campus Sint-Ursula" data-nl="Laptops uitrollen op school · Campus Sint-Ursula">
-                  Student Laptop Rollout · Campus Sint-Ursula
-                </h3>
-                <p
-                  data-en="Assisting with rolling out laptops to students and guiding them step-by-step through setting up their user profiles on the devices."
-                  data-nl="Meehelpen bij het uitrollen van laptops naar studenten en hen begeleiden bij het instellen van hun profiel op de toestellen."
-                >
-                  Assisting with rolling out laptops to students and guiding them step-by-step through setting up their user profiles on the devices.
-                </p>
-              </div>
-            </article>
-
-            <article class="dossier-pane">
-              <span class="pane-idx"><span data-en="EDUCATION" data-nl="OPLEIDINGEN">EDUCATION</span></span>
-              <div class="cv-item">
-                <div class="cv-meta"><span>2023 – 2025</span><span>CAMPUS SINT-URSULA, LIER</span></div>
-                <h3 data-en="Application and Data Management" data-nl="Applicatie- en Databeheer">
-                  Application and Data Management
-                </h3>
-                <p
-                  data-en="Software engineering, database management, data flows, and applied IT systems administration."
-                  data-nl="Applicatieontwikkeling, databeheer, databanken en toegepast IT-systeembeheer."
-                >
-                  Software engineering, database management, data flows, and applied IT systems administration.
-                </p>
-              </div>
-              <div class="cv-item">
-                <div class="cv-meta"><span>2019 – 2023</span><span>CAMPUS SINT-URSULA, LIER</span></div>
-                <h3 data-en="Business and Organisation" data-nl="Bedrijf en Organisatie">
-                  Business and Organisation
-                </h3>
-                <p
-                  data-en="Administration, structured workflows, communication, and foundational business tooling."
-                  data-nl="Administratie, gestructureerde bedrijfsprocessen, communicatie en digitale kantoortools."
-                >
-                  Administration, structured workflows, communication, and foundational business tooling.
-                </p>
-              </div>
-            </article>
-
-            <article class="dossier-pane">
-              <span class="pane-idx"><span data-en="WORKING STYLE" data-nl="WERKSTIJL">WORKING STYLE</span></span>
-              <ul class="cv-strengths">
-                <li>
-                  <strong data-en="Accurate with an eye for detail" data-nl="Nauwkeurig en oog voor detail">Accurate with an eye for detail</strong>
-                  <span data-en="Clean interfaces, careful verification, and structured troubleshooting." data-nl="Strakke interfaces, zorgvuldige controle en gestructureerd werken.">
-                    Clean interfaces, careful verification, and structured troubleshooting.
-                  </span>
-                </li>
-                <li>
-                  <strong data-en="Flexible and eager to learn" data-nl="Flexibel en bereid om bij te leren">Flexible and eager to learn</strong>
-                  <span data-en="Open to new challenges, frameworks, and unfamiliar technical environments." data-nl="Staat altijd open voor nieuwe uitdagingen en vaardigheden.">
-                    Open to new challenges, frameworks, and unfamiliar technical environments.
-                  </span>
-                </li>
-                <li>
-                  <strong data-en="Positive, practical work ethic" data-nl="Positieve en praktische werkhouding">Positive, practical work ethic</strong>
-                  <span data-en="Motivated starter who communicates calmly and gets things done." data-nl="Gemotiveerde starter die geduldig communiceert en doorpakt.">
-                    Motivated starter who communicates calmly and gets things done.
-                  </span>
-                </li>
-              </ul>
-            </article>
-
-            <article class="dossier-pane">
-              <span class="pane-idx"><span data-en="LANGUAGES &amp; IDENTITY" data-nl="TALEN &amp; GEGEVENS">LANGUAGES &amp; IDENTITY</span></span>
-              <div class="cv-lang-bars">
-                <div class="lang-row">
-                  <div class="lang-top"><span data-en="Dutch" data-nl="Nederlands">Dutch</span><span data-en="Native" data-nl="Moedertaal">Native</span></div>
-                  <div class="lang-track"><span style="transform:scaleX(1)"></span></div>
-                </div>
-                <div class="lang-row">
-                  <div class="lang-top"><span data-en="English" data-nl="Engels">English</span><span data-en="Good" data-nl="Goed">Good</span></div>
-                  <div class="lang-track"><span style="transform:scaleX(0.85)"></span></div>
-                </div>
-                <div class="lang-row">
-                  <div class="lang-top"><span data-en="French" data-nl="Frans">French</span><span data-en="Basic knowledge" data-nl="Basiskennis">Basic knowledge</span></div>
-                  <div class="lang-track"><span style="transform:scaleX(0.4)"></span></div>
-                </div>
-              </div>
-              <div class="cv-identity-box">
-                <div><span>NAME</span><strong>Luka Gosseye</strong></div>
-                <div><span>ADDRESS</span><strong>2547 Lint, Antwerpen</strong></div>
-                <div><span>EMAIL</span><a href="mailto:gosseyeluka@gmail.com">gosseyeluka@gmail.com</a></div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
-
+      <template>
       <!-- SECTION 04: STICKY-LEFT ANIMATED FAQ -->
       <section class="section-shell border-bottom" id="faq" aria-labelledby="faq-title">
         <div class="container faq-split-grid">
@@ -1075,8 +865,7 @@
           </div>
         </div>
       </section>
-
-      <div class="ascii-seam" data-ascii-seam aria-hidden="true"></div>
+      </template>
 
       <!-- SECTION 05: CONTACT & TRANSMISSION -->
       <section class="section-shell" id="contact" aria-labelledby="contact-title">
@@ -1147,27 +936,11 @@
       <div class="container footer-row">
         <span>© <span id="year">2026</span> LUKA GOSSEYE · LINT, BELGIUM</span>
         <div class="footer-links">
-          <a href="#top" data-en="Top" data-nl="Boven">Top</a>
           <a href="#works" data-en="Works" data-nl="Werk">Works</a>
-          <a href="#dossier" data-en="Dossier" data-nl="Dossier">Dossier</a>
-          <a href="https://github.com/LukaG712" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#contact" data-en="Contact" data-nl="Contact">Contact</a>
         </div>
-        <span class="mono-hint" data-en="PRESS K FOR COMMANDS" data-nl="DRUK OP K VOOR COMMANDO'S">PRESS K FOR COMMANDS</span>
       </div>
     </footer>
-
-    <!-- COMMAND PALETTE MODAL -->
-    <div class="cmd-overlay" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-title">
-      <div class="cmd-box">
-        <div class="cmd-head">
-          <span class="cmd-gt">&gt;</span>
-          <label class="visually-hidden" id="cmd-title" for="cmd-input">Command Palette</label>
-          <input type="text" id="cmd-input" placeholder="Search commands, projects, CV..." data-placeholder-en="Search commands, projects, CV..." data-placeholder-nl="Zoek commando's, projecten, CV..." autocomplete="off" />
-          <button type="button" class="cmd-esc" id="cmd-close-btn">ESC</button>
-        </div>
-        <div class="cmd-list" id="cmd-results" role="listbox"></div>
-      </div>
-    </div>
 
     <div class="toast-pill" id="copy-toast" role="status" aria-live="polite"></div>
   </body>

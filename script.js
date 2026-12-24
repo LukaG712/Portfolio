@@ -660,14 +660,10 @@
 
   const htmlEl = document.documentElement;
   const heroTitleEl = document.getElementById("hero-title");
-  const topEmailBtn = document.getElementById("top-email-btn");
   const topLangBtn = document.getElementById("top-lang-btn");
   const topThemeBtn = document.getElementById("top-theme-btn");
-  const topSoundBtn = document.getElementById("top-sound-btn");
   const langBadgeText = document.getElementById("lang-badge-text");
   const themeBadgeText = document.getElementById("theme-badge-text");
-  const soundBadgeText = document.getElementById("sound-badge-text");
-  const localClockEl = document.getElementById("local-clock");
   const menuToggleBtn = document.getElementById("menu-toggle");
   const topbarRightWrap = document.querySelector(".topbar-right-wrap");
   const toastEl = document.getElementById("copy-toast");
@@ -909,7 +905,6 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", selected === "light" ? "#FAFAFA" : "#020202");
     if (themeBadgeText) themeBadgeText.textContent = selected === "dark" ? "DARK" : "LIGHT";
-    if (redrawAsciiSeams) redrawAsciiSeams();
     if (redrawDitherBg) redrawDitherBg();
     if (redrawSpiral) redrawSpiral();
     if (persist) {
@@ -970,13 +965,6 @@
     } else {
       htmlEl.setAttribute("data-sound-off", "");
     }
-    if (topSoundBtn) topSoundBtn.setAttribute("aria-pressed", String(soundEnabled));
-    if (soundBadgeText) {
-      const isNl = htmlEl.lang === "nl";
-      soundBadgeText.textContent = soundEnabled
-        ? (isNl ? "Geluid" : "Sound")
-        : (isNl ? "Gedempt" : "Muted");
-    }
     if (persist) {
       try {
         localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
@@ -1001,7 +989,6 @@
       toggleTheme();
     });
   }
-  if (topSoundBtn) topSoundBtn.addEventListener("click", toggleSound);
   if (topLangBtn) {
     topLangBtn.addEventListener("click", () => {
       playUiSound("toggle");
@@ -1010,29 +997,6 @@
       showToast(next === "nl" ? "Taal: Nederlands" : "Language: English");
     });
   }
-  if (topEmailBtn) {
-    topEmailBtn.addEventListener("click", () => {
-      copyText("gosseyeluka@gmail.com", "Copied gosseyeluka@gmail.com", "Gekopieerd: gosseyeluka@gmail.com");
-    });
-  }
-
-  function updateClock() {
-    if (!localClockEl) return;
-    try {
-      const timeStr = new Intl.DateTimeFormat("nl-BE", {
-        timeZone: "Europe/Brussels",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).format(new Date());
-      localClockEl.firstElementChild.textContent = timeStr;
-    } catch {
-      localClockEl.firstElementChild.textContent = new Date().toTimeString().slice(0, 8);
-    }
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
 
   /* =========================================================
      4. CONCENTRIC KINETIC SPIRAL CANVAS (30-RING FULL-BLEED CRESCENT)
@@ -2419,48 +2383,11 @@
     });
   }
 
-  // Global keyboard shortcuts (Edoardo Lunardi top bar keys: E, L, T, K, /)
+  // Close the mobile navigation when Escape is pressed.
   document.addEventListener("keydown", (e) => {
-    const tag = document.activeElement?.tagName;
-    const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(tag);
-
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (cmdModal?.hidden) openCmd(); else closeCmd();
-      return;
-    }
-
-    if (e.key === "Escape") {
-      if (cmdModal && !cmdModal.hidden) closeCmd();
-      if (topbarRightWrap?.classList.contains("is-open")) {
-        topbarRightWrap.classList.remove("is-open");
-        menuToggleBtn?.setAttribute("aria-expanded", "false");
-      }
-      return;
-    }
-
-    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-
-    const k = e.key.toLowerCase();
-    if (k === "k") {
-      e.preventDefault();
-      openCmd();
-    } else if (k === "e") {
-      e.preventDefault();
-      copyText("gosseyeluka@gmail.com", "Copied gosseyeluka@gmail.com", "Gekopieerd: gosseyeluka@gmail.com");
-    } else if (k === "l") {
-      e.preventDefault();
-      applyLanguage(htmlEl.lang === "nl" ? "en" : "nl", true);
-    } else if (k === "t") {
-      e.preventDefault();
-      playUiSound("toggle");
-      toggleTheme();
-    } else if (k === "m") {
-      e.preventDefault();
-      toggleSound();
-    } else if (e.key === "/") {
-      e.preventDefault();
-      searchInput?.focus();
+    if (e.key === "Escape" && topbarRightWrap?.classList.contains("is-open")) {
+      topbarRightWrap.classList.remove("is-open");
+      menuToggleBtn?.setAttribute("aria-expanded", "false");
     }
   });
 
@@ -3304,25 +3231,19 @@
 
   let savedTheme = "dark";
   let savedLang = "en";
-  let savedSound = "on";
   try {
     savedTheme = localStorage.getItem(THEME_KEY) || "dark";
     savedLang = localStorage.getItem(LANG_KEY) || "en";
-    savedSound = localStorage.getItem(SOUND_KEY) || "on";
   } catch { /* ignore */ }
 
   setTheme(savedTheme, false);
-  setSound(savedSound !== "off", false);
+  setSound(true, false);
   initOrtheseEcosystem();
   applyLanguage(savedLang, false);
   initEdoardoDitherBg();
   initSpiralStage();
-  initFaqAccordion();
-  initAsciiSeams();
-  initAsciiLedger();
   initScrollReveal();
   loadRepos();
-  initGithubContributions();
 })();
 
 /* =========================================================
