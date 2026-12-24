@@ -3877,6 +3877,21 @@ a.shot-frame:hover img {
   outline-offset: -3px;
 }
 
+.website-preview {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.website-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
 .website-card-content {
   display: flex;
   flex: 1;
