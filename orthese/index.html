@@ -142,20 +142,53 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow" data-en="INDEPENDENT DESKTOP SOFTWARE" data-nl="ZELFSTANDIGE DESKTOPSOFTWARE">INDEPENDENT DESKTOP SOFTWARE</p>
-        <h1 id="hero-title">
-          <span data-en="Focused tools for" data-nl="Gerichte tools voor">Focused tools for</span>
-          <span class="hero-accent" data-en="creative work." data-nl="creatief werk.">creative work.</span>
-        </h1>
-        <p class="hero-copy"
-          data-en="Orthese is a family of focused desktop apps for interface design, design research, and reusable creative resources. Each product has its own purpose and remains independently useful."
-          data-nl="Orthese is een familie van gerichte desktopapps voor interfaceontwerp, ontwerpgericht onderzoek en herbruikbare creatieve bronnen. Elk product heeft een eigen doel en blijft zelfstandig bruikbaar.">
-          Orthese is a family of focused desktop apps for interface design, design research, and reusable creative resources. Each product has its own purpose and remains independently useful.
-        </p>
-        <a class="primary-link" href="#products">
-          <span data-en="Meet the products" data-nl="Ontdek de producten">Meet the products</span>
-          <span aria-hidden="true">↓</span>
-        </a>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow" data-en="INDEPENDENT DESKTOP SOFTWARE" data-nl="ZELFSTANDIGE DESKTOPSOFTWARE">INDEPENDENT DESKTOP SOFTWARE</p>
+            <h1 id="hero-title">
+              <span data-en="Focused tools for" data-nl="Gerichte tools voor">Focused tools for</span>
+              <span class="hero-accent" data-en="creative work." data-nl="creatief werk.">creative work.</span>
+            </h1>
+            <p class="hero-description"
+              data-en="Orthese is a family of focused desktop apps for interface design, design research, and reusable creative resources. Each product has its own purpose and remains independently useful."
+              data-nl="Orthese is een familie van gerichte desktopapps voor interfaceontwerp, ontwerpgericht onderzoek en herbruikbare creatieve bronnen. Elk product heeft een eigen doel en blijft zelfstandig bruikbaar.">
+              Orthese is a family of focused desktop apps for interface design, design research, and reusable creative resources. Each product has its own purpose and remains independently useful.
+            </p>
+            <a class="primary-link" href="#products">
+              <span data-en="Meet the products" data-nl="Ontdek de producten">Meet the products</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <figure class="hero-visual" aria-labelledby="hero-visual-caption">
+            <div class="hero-workspace" aria-hidden="true">
+              <div class="hero-workspace-toolbar">
+                <span class="hero-window-dots"><i></i><i></i><i></i></span>
+                <span class="hero-toolbar-label"></span>
+                <span class="hero-toolbar-state"></span>
+              </div>
+              <div class="hero-workspace-body">
+                <div class="hero-tool-rail"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="hero-page-rail">
+                  <span></span><i class="hero-page-thumb"></i><i class="hero-page-thumb"></i><i class="hero-page-thumb"></i>
+                </div>
+                <div class="hero-canvas">
+                  <div class="hero-canvas-heading"><i></i><i></i></div>
+                  <div class="hero-canvas-feature">
+                    <div class="hero-feature-art"><i></i><i></i><i></i></div>
+                    <div class="hero-feature-copy"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="hero-canvas-cards"><i></i><i></i><i></i></div>
+                  <div class="hero-canvas-footer"><i></i><i></i></div>
+                </div>
+                <div class="hero-inspector"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <figcaption id="hero-visual-caption">
+              <span data-en="CONCEPT STUDY — NOT A PRODUCT SCREENSHOT" data-nl="CONCEPTSTUDIE — GEEN PRODUCTSCREENSHOT">CONCEPT STUDY — NOT A PRODUCT SCREENSHOT</span>
+              <span aria-hidden="true">01 / 04</span>
+            </figcaption>
+          </figure>
+        </div>
         <div class="hero-index" aria-hidden="true"><span>Orthese</span><span>SOFTWARE FAMILY / 01 / 04</span></div>
       </section>
 
@@ -167,6 +200,21 @@
 
         <div class="product-grid">
           <article class="product-card product-card-featured" id="product-design">
+            <figure class="product-preview preview-design">
+              <div class="preview-window" aria-hidden="true">
+                <div class="preview-toolbar"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-window-title">ORTHESE / DESIGN</span><span class="preview-window-state">LOCAL</span></div>
+                <div class="preview-workspace">
+                  <div class="preview-tools"><i></i><i></i><i></i><i></i></div>
+                  <div class="preview-artboard">
+                    <div class="preview-canvas-bar"><i></i><i></i></div>
+                    <div class="preview-canvas-content"><div class="preview-cover"><i></i><i></i></div><div class="preview-copy-block"><i></i><i></i><i></i></div></div>
+                    <div class="preview-canvas-grid"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="preview-inspector"><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <figcaption data-en="ILLUSTRATIVE UI · NOT A PRODUCT SCREENSHOT" data-nl="CONCEPTINTERFACE · GEEN PRODUCTSCREENSHOT">ILLUSTRATIVE UI · NOT A PRODUCT SCREENSHOT</figcaption>
+            </figure>
             <div class="product-meta"><span>01</span><span class="status status-beta" data-en="BETA · FLAGSHIP" data-nl="BÈTA · VLAGGENSCHIP">BETA · FLAGSHIP</span></div>
             <h3>Orthese Design</h3>
             <p data-en="A local-first visual studio for designing multi-page interfaces and building React apps with AI-assisted workflows."
@@ -184,6 +232,16 @@
           </article>
 
           <article class="product-card" id="product-hub">
+            <figure class="product-preview preview-hub">
+              <div class="preview-window" aria-hidden="true">
+                <div class="preview-toolbar"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-window-title">ORTHESE / HUB</span><span class="preview-window-state">OPTIONAL</span></div>
+                <div class="hub-dashboard">
+                  <div class="hub-rail"><i></i><i></i><i></i></div>
+                  <div class="hub-content"><div class="hub-heading"><i></i><i></i></div><div class="hub-app-row"><span class="hub-app-icon"></span><span class="hub-app-lines"><i></i><i></i></span><span class="hub-app-state">READY</span></div><div class="hub-app-row"><span class="hub-app-icon hub-app-icon-alt"></span><span class="hub-app-lines"><i></i><i></i></span><span class="hub-app-state hub-app-state-update">CHECK</span></div></div>
+                </div>
+              </div>
+              <figcaption data-en="CONCEPT STUDY · OPTIONAL APP MANAGER" data-nl="CONCEPTSTUDIE · OPTIONELE APPBEHEERDER">CONCEPT STUDY · OPTIONAL APP MANAGER</figcaption>
+            </figure>
             <div class="product-meta"><span>02</span><span class="status" data-en="IN DEVELOPMENT · WINDOWS x64" data-nl="IN ONTWIKKELING · WINDOWS x64">IN DEVELOPMENT · WINDOWS x64</span></div>
             <h3>Orthese Hub</h3>
             <p data-en="An optional app manager in development, starting with release checks and launch workflows for Orthese Design. It is not required to use the apps."
@@ -193,6 +251,13 @@
           </article>
 
           <article class="product-card" id="product-research">
+            <figure class="product-preview preview-research">
+              <div class="preview-window" aria-hidden="true">
+                <div class="preview-toolbar"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-address">PAGE CAPTURE / NOTES</span><span class="preview-window-state">LOCAL</span></div>
+                <div class="research-layout"><div class="research-page"><div class="research-page-top"><i></i><i></i><i></i></div><div class="research-page-art"><i></i></div><div class="research-page-lines"><i></i><i></i><i></i></div></div><div class="research-note"><span>CAPTURE NOTE</span><i></i><i></i><i></i><div class="research-file">.ORTHESE-HANDOFF.JSON</div></div></div>
+              </div>
+              <figcaption data-en="CONCEPT STUDY · USER-DIRECTED FILE HANDOFF" data-nl="CONCEPTSTUDIE · HANDMATIGE BESTANDSOVERDRACHT">CONCEPT STUDY · USER-DIRECTED FILE HANDOFF</figcaption>
+            </figure>
             <div class="product-meta"><span>03</span><span class="status" data-en="EARLY WINDOWS DESKTOP SKETCH" data-nl="VROEGE WINDOWS-DESKTOPSCHETS">EARLY WINDOWS DESKTOP SKETCH</span></div>
             <h3>Orthese Research</h3>
             <p data-en="A focused page-capture concept for notes and visual research. A selected capture can be exported as a portable file for explicit import into Design."
@@ -202,6 +267,13 @@
           </article>
 
           <article class="product-card" id="product-library">
+            <figure class="product-preview preview-library">
+              <div class="preview-window" aria-hidden="true">
+                <div class="preview-toolbar"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-window-title">RESOURCE CATALOG</span><span class="preview-window-state">LOCAL</span></div>
+                <div class="library-layout"><div class="library-filters"><i></i><i></i><i></i><i></i></div><div class="library-content"><div class="library-heading"><i></i><i></i></div><div class="library-resource-grid"><div class="library-resource"><span></span><i></i><i></i></div><div class="library-resource library-resource-alt"><span></span><i></i><i></i></div><div class="library-resource library-resource-third"><span></span><i></i><i></i></div></div></div></div>
+              </div>
+              <figcaption data-en="CONCEPT STUDY · SOURCED, REUSABLE RESOURCES" data-nl="CONCEPTSTUDIE · HERBRUIKBARE BRONNEN MET BRONVERMELDING">CONCEPT STUDY · SOURCED, REUSABLE RESOURCES</figcaption>
+            </figure>
             <div class="product-meta"><span>04</span><span class="status" data-en="EARLY EXPLORATION" data-nl="VROEGE VERKENNING">EARLY EXPLORATION</span></div>
             <h3>Orthese Library</h3>
             <p data-en="An independent catalog concept for reusable design resources, with source and license references, compatibility notes, and local collections."
@@ -218,9 +290,21 @@
           <h2 id="principles-title" data-en="Connected where useful. Independent by default." data-nl="Verbonden waar nuttig. Standaard zelfstandig.">Connected where useful. Independent by default.</h2>
         </div>
         <div class="principle-list">
-          <p><span>01</span><span data-en="No shared account, runtime, or cloud service is required to use an app." data-nl="Geen gedeeld account, runtime of cloudservice is vereist om een app te gebruiken.">No shared account, runtime, or cloud service is required to use an app.</span></p>
-          <p><span>02</span><span data-en="Research can export a versioned .orthese-handoff.json file for a user-directed import into Design; it is a portable copy, not sync." data-nl="Research kan een versiebeheerd .orthese-handoff.json-bestand exporteren voor handmatige import in Design; het is een draagbare kopie, geen synchronisatie.">Research can export a versioned .orthese-handoff.json file for a user-directed import into Design; it is a portable copy, not sync.</span></p>
-          <p><span>03</span><span data-en="The Hub is an optional manager, not a shell that Orthese apps must run inside." data-nl="De Hub is een optionele beheerder, geen omgeving waarin Orthese-apps verplicht moeten draaien.">The Hub is an optional manager, not a shell that Orthese apps must run inside.</span></p>
+          <article class="principle-item">
+            <span class="principle-number">01</span>
+            <span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="6" width="22" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M5 12h22" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="12" cy="9" r=".8" fill="currentColor"/><path d="M10 18h5m-5 4h12" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></span>
+            <div class="principle-copy"><h3 data-en="Independent apps" data-nl="Zelfstandige apps">Independent apps</h3><p data-en="No shared account, runtime, or cloud service is required to use an app." data-nl="Geen gedeeld account, runtime of cloudservice is vereist om een app te gebruiken.">No shared account, runtime, or cloud service is required to use an app.</p></div>
+          </article>
+          <article class="principle-item">
+            <span class="principle-number">02</span>
+            <span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 5.75h9l6 6V25a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7.75a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5"/><path d="M18 6v6h6m-12 5h8m-8 4h8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+            <div class="principle-copy"><h3 data-en="Portable handoff" data-nl="Draagbare overdracht">Portable handoff</h3><p data-en="Research can export a versioned .orthese-handoff.json file for a user-directed import into Design; it is a portable copy, not sync." data-nl="Research kan een versiebeheerd .orthese-handoff.json-bestand exporteren voor handmatige import in Design; het is een draagbare kopie, geen synchronisatie.">Research can export a versioned .orthese-handoff.json file for a user-directed import into Design; it is a portable copy, not sync.</p></div>
+          </article>
+          <article class="principle-item">
+            <span class="principle-number">03</span>
+            <span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="13" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="15" y="15" width="12" height="10" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M9 22v3m14-18v4m-9 10h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></span>
+            <div class="principle-copy"><h3 data-en="Optional manager" data-nl="Optionele beheerder">Optional manager</h3><p data-en="The Hub is an optional manager, not a shell that Orthese apps must run inside." data-nl="De Hub is een optionele beheerder, geen omgeving waarin Orthese-apps verplicht moeten draaien.">The Hub is an optional manager, not a shell that Orthese apps must run inside.</p></div>
+          </article>
         </div>
       </section>
     </main>
