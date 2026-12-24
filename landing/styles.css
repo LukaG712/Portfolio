@@ -112,6 +112,17 @@ a:focus-visible {
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
+.orthese-link .link-icon {
+  top: 16px;
+}
+
+.link-note {
+  display: block;
+  color: #555;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .links a::after {
   position: absolute;
   right: 0;
