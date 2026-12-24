@@ -3766,6 +3766,7 @@ a.shot-frame:hover img {
 }
 
 .website-showcase {
+  --website-accent: var(--accent-primary);
   margin-top: clamp(48px, 6vw, 78px);
 }
 
@@ -3774,8 +3775,8 @@ a.shot-frame:hover img {
   grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
   align-items: end;
   gap: 24px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -3798,15 +3799,18 @@ a.shot-frame:hover img {
 .website-showcase-heading h3 {
   margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.08;
+  white-space: nowrap;
 }
 
 .website-showcase-heading p {
   max-width: 46ch;
   margin: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--border-strong);
   color: var(--ink-muted);
   font-size: 13.5px;
   line-height: 1.65;
@@ -3815,10 +3819,12 @@ a.shot-frame:hover img {
 .website-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .website-card {
+  --website-accent: var(--accent-primary);
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -3827,12 +3833,43 @@ a.shot-frame:hover img {
   background: var(--surface);
   color: inherit;
   text-decoration: none;
-  transition: transform 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.website-card::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--website-accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.website-card:nth-child(1) {
+  --website-accent: #ff83b7;
+}
+
+.website-card:nth-child(2) {
+  --website-accent: #c6d8ff;
+}
+
+.website-card:nth-child(3) {
+  --website-accent: #d3b88a;
 }
 
 .website-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-5px);
   border-color: var(--border-strong);
+}
+
+.website-card:hover::before,
+.website-card:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .website-card:focus-visible {
@@ -3840,27 +3877,11 @@ a.shot-frame:hover img {
   outline-offset: -3px;
 }
 
-.website-preview {
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-elevated);
-}
-
-.website-screenshot {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-}
-
 .website-card-content {
   display: flex;
-  min-height: 260px;
   flex: 1;
   flex-direction: column;
-  padding: 17px;
+  padding: 18px 19px 16px;
 }
 
 .website-card-meta {
@@ -3876,7 +3897,9 @@ a.shot-frame:hover img {
 }
 
 .website-card-meta span:last-child {
-  color: var(--ink-dim);
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--website-accent) 42%, transparent);
+  color: var(--website-accent);
   text-align: right;
 }
 
@@ -3889,10 +3912,25 @@ a.shot-frame:hover img {
 }
 
 .website-card-content p {
+  max-width: 48ch;
   margin: 0;
   color: var(--ink-muted);
   font-size: 12.5px;
   line-height: 1.6;
+}
+
+.website-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--website-accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .skills-line {
@@ -3935,6 +3973,11 @@ a.shot-frame:hover img {
     gap: 12px;
   }
 
+  .website-showcase-heading p {
+    padding-left: 0;
+    border-left: 0;
+  }
+
   .website-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3944,7 +3987,7 @@ a.shot-frame:hover img {
   }
 
   .website-card-content {
-    min-height: 238px;
+    min-height: 0;
   }
 
   .skills-line {
@@ -3955,7 +3998,8 @@ a.shot-frame:hover img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .website-card {
+  .website-card,
+  .website-card::before {
     transition: none;
   }
 }
@@ -3979,7 +4023,11 @@ a.shot-frame:hover img {
   }
 
   .website-showcase-heading h3 {
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+  }
+
+  .website-showcase-heading {
+    grid-template-columns: 1fr;
   }
 
   .section-shell {
@@ -4007,6 +4055,7 @@ a.shot-frame:hover img {
 
   .website-showcase-heading h3 {
     font-size: 1.75rem;
+    white-space: normal;
   }
 
   .section-shell {
