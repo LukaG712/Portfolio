@@ -55,24 +55,24 @@
                 <a class="nav-feature-card" href="#product-design" aria-label="Explore Orthese Design">
                   <span class="nav-feature-art" aria-hidden="true">
                     <svg viewBox="0 0 300 180" fill="none">
-                      <rect x="22" y="17" width="256" height="146" rx="12" fill="#111713" stroke="#B7FF9F" stroke-opacity=".42" />
-                      <path d="M22 48h256" stroke="#465443" />
-                      <circle cx="40" cy="33" r="3" fill="#B7FF9F" />
-                      <circle cx="52" cy="33" r="3" fill="#777F73" />
-                      <circle cx="64" cy="33" r="3" fill="#777F73" />
-                      <rect x="38" y="63" width="48" height="84" rx="5" fill="#1C261D" />
-                      <rect x="48" y="74" width="27" height="5" rx="2.5" fill="#B7FF9F" />
-                      <rect x="48" y="88" width="28" height="4" rx="2" fill="#606C5C" />
-                      <rect x="48" y="99" width="21" height="4" rx="2" fill="#606C5C" />
-                      <rect x="48" y="110" width="26" height="4" rx="2" fill="#606C5C" />
-                      <rect x="101" y="63" width="158" height="36" rx="5" fill="#202A20" />
-                      <rect x="114" y="75" width="65" height="5" rx="2.5" fill="#EDF2E8" />
-                      <rect x="114" y="85" width="94" height="4" rx="2" fill="#687464" />
-                      <rect x="101" y="109" width="72" height="38" rx="5" fill="#202A20" />
-                      <rect x="183" y="109" width="76" height="38" rx="5" fill="#202A20" />
-                      <path d="M113 137l12-10 10 5 15-15 12 7" stroke="#B7FF9F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-                      <rect x="195" y="120" width="50" height="5" rx="2.5" fill="#B7FF9F" />
-                      <rect x="195" y="131" width="37" height="4" rx="2" fill="#687464" />
+                      <rect x="22" y="17" width="256" height="146" rx="12" fill="#151513" stroke="#20DF00" stroke-opacity=".42" />
+                      <path d="M22 48h256" stroke="#555550" />
+                      <circle cx="40" cy="33" r="3" fill="#20DF00" />
+                      <circle cx="52" cy="33" r="3" fill="#868680" />
+                      <circle cx="64" cy="33" r="3" fill="#868680" />
+                      <rect x="38" y="63" width="48" height="84" rx="5" fill="#262624" />
+                      <rect x="48" y="74" width="27" height="5" rx="2.5" fill="#20DF00" />
+                      <rect x="48" y="88" width="28" height="4" rx="2" fill="#868680" />
+                      <rect x="48" y="99" width="21" height="4" rx="2" fill="#868680" />
+                      <rect x="48" y="110" width="26" height="4" rx="2" fill="#868680" />
+                      <rect x="101" y="63" width="158" height="36" rx="5" fill="#292927" />
+                      <rect x="114" y="75" width="65" height="5" rx="2.5" fill="#F8F7F0" />
+                      <rect x="114" y="85" width="94" height="4" rx="2" fill="#868680" />
+                      <rect x="101" y="109" width="72" height="38" rx="5" fill="#292927" />
+                      <rect x="183" y="109" width="76" height="38" rx="5" fill="#292927" />
+                      <path d="M113 137l12-10 10 5 15-15 12 7" stroke="#20DF00" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                      <rect x="195" y="120" width="50" height="5" rx="2.5" fill="#20DF00" />
+                      <rect x="195" y="131" width="37" height="4" rx="2" fill="#868680" />
                     </svg>
                   </span>
                 </a>
@@ -259,11 +259,11 @@
         } catch {}
         setLanguage(language);
         toggle.addEventListener("click", () => setLanguage(document.documentElement.lang === "en" ? "nl" : "en"));
-        productsMenu.addEventListener("pointerenter", () => {
-          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) productsMenu.open = true;
+        productsMenu.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") productsMenu.open = true;
         });
-        productsMenu.addEventListener("pointerleave", () => {
-          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !productsMenu.contains(document.activeElement)) {
+        productsMenu.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "touch" && !productsMenu.contains(document.activeElement)) {
             productsMenu.open = false;
           }
         });
