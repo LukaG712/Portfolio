@@ -1985,15 +1985,11 @@ body.library-page {
 .home-page .site-header:has(.nav-dropdown.is-open) {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .home-page .site-header:has(.nav-products[open]) {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .home-page .brand {
@@ -2137,6 +2133,11 @@ body.library-page {
   pointer-events: auto;
   transform: translateY(0) scale(1);
   transition-delay: 0s, 0s, 0s;
+}
+
+.home-page .site-header.is-menu-handoff .nav-product-menu,
+.home-page .site-header.is-menu-handoff .nav-dropdown-panel {
+  transition: none;
 }
 
 .home-page .nav-dropdown-kicker {

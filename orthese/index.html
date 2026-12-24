@@ -259,14 +259,6 @@
         } catch {}
         setLanguage(language);
         toggle.addEventListener("click", () => setLanguage(document.documentElement.lang === "en" ? "nl" : "en"));
-        productsMenu.addEventListener("pointerenter", (event) => {
-          if (event.pointerType !== "touch") productsMenu.open = true;
-        });
-        productsMenu.addEventListener("pointerleave", (event) => {
-          if (event.pointerType !== "touch" && !productsMenu.contains(document.activeElement)) {
-            productsMenu.open = false;
-          }
-        });
         productsMenu.querySelector("summary").addEventListener("click", (event) => {
           if (event.detail > 0 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
             event.preventDefault();
@@ -294,6 +286,27 @@
         const header = document.querySelector(".site-header");
         let openReason = null;
         let previewUpdate = 0;
+        let menuCloseTimer = 0;
+        let menuHandoffVersion = 0;
+
+        const cancelMenuClose = () => {
+          window.clearTimeout(menuCloseTimer);
+          menuCloseTimer = 0;
+        };
+
+        const withMenuHandoff = (switching, update) => {
+          if (!switching) {
+            update();
+            return;
+          }
+
+          const version = ++menuHandoffVersion;
+          header.classList.add("is-menu-handoff");
+          update();
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (version === menuHandoffVersion) header.classList.remove("is-menu-handoff");
+          }));
+        };
 
         const updatePreview = (link) => {
           if (!link) return;
@@ -314,17 +327,21 @@
         };
 
         const openDropdown = (reason = "explicit") => {
+          cancelMenuClose();
           const activeLink = links.find((link) => link.matches(":hover, :focus")) || links[0];
           updatePreview(activeLink);
-          productsMenu.open = false;
-          if (!libraryDropdown.classList.contains("is-open")) openReason = reason;
-          libraryDropdown.classList.add("is-open");
-          trigger.setAttribute("aria-expanded", "true");
-          panel.setAttribute("aria-hidden", "false");
-          panel.inert = false;
+          withMenuHandoff(productsMenu.open, () => {
+            productsMenu.open = false;
+            if (!libraryDropdown.classList.contains("is-open")) openReason = reason;
+            libraryDropdown.classList.add("is-open");
+            trigger.setAttribute("aria-expanded", "true");
+            panel.setAttribute("aria-hidden", "false");
+            panel.inert = false;
+          });
         };
 
         const closeDropdown = () => {
+          cancelMenuClose();
           libraryDropdown.classList.remove("is-open");
           openReason = null;
           trigger.setAttribute("aria-expanded", "false");
@@ -333,7 +350,45 @@
         };
 
         productsMenu.addEventListener("toggle", () => {
-          if (productsMenu.open) closeDropdown();
+          if (productsMenu.open) {
+            withMenuHandoff(libraryDropdown.classList.contains("is-open"), closeDropdown);
+          }
+        });
+
+        const scheduleMenuClose = () => {
+          cancelMenuClose();
+          menuCloseTimer = window.setTimeout(() => {
+            menuCloseTimer = 0;
+            if (!productsMenu.contains(document.activeElement) && !productsMenu.matches(":hover")) {
+              productsMenu.open = false;
+            }
+            if (!libraryDropdown.contains(document.activeElement) && !libraryDropdown.matches(":hover")) {
+              closeDropdown();
+            }
+          }, 140);
+        };
+
+        productsMenu.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "touch") return;
+          cancelMenuClose();
+          withMenuHandoff(libraryDropdown.classList.contains("is-open"), () => {
+            productsMenu.open = true;
+            closeDropdown();
+          });
+        });
+        productsMenu.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "touch" && !productsMenu.contains(document.activeElement)) scheduleMenuClose();
+        });
+        libraryDropdown.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") openDropdown("hover");
+        });
+        libraryDropdown.addEventListener("pointerleave", () => {
+          if (!libraryDropdown.contains(document.activeElement)) scheduleMenuClose();
+        });
+        productsMenu.addEventListener("focusin", cancelMenuClose);
+        libraryDropdown.addEventListener("focusin", cancelMenuClose);
+        productsMenu.addEventListener("focusout", (event) => {
+          if (!productsMenu.contains(event.relatedTarget) && !productsMenu.matches(":hover")) scheduleMenuClose();
         });
 
         let previousScrollY = window.scrollY;
@@ -366,14 +421,8 @@
           if (trigger.getAttribute("aria-expanded") === "true") closeDropdown();
           else openDropdown();
         });
-        libraryDropdown.addEventListener("pointerenter", (event) => {
-          if (event.pointerType !== "touch") openDropdown("hover");
-        });
-        libraryDropdown.addEventListener("pointerleave", () => {
-          if (!libraryDropdown.contains(document.activeElement)) closeDropdown();
-        });
         libraryDropdown.addEventListener("focusout", (event) => {
-          if (!libraryDropdown.contains(event.relatedTarget) && !libraryDropdown.matches(":hover")) closeDropdown();
+          if (!libraryDropdown.contains(event.relatedTarget) && !libraryDropdown.matches(":hover")) scheduleMenuClose();
         });
         links.forEach((link) => {
           link.addEventListener("pointerenter", () => updatePreview(link));
