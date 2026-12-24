@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080a0e" />
+    <meta name="theme-color" content="#2b2b2b" />
     <meta
       name="description"
       content="Orthese is a family of focused desktop software for design, research, and creative resources."
@@ -19,26 +19,80 @@
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-nl="Ga naar inhoud">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="../#orthese-ecosystem" aria-label="Orthese, return to portfolio showcase">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="34" height="34" rx="10" stroke="currentColor" stroke-opacity=".35" />
-          <ellipse cx="20" cy="20" rx="13" ry="5" transform="rotate(42 20 20)" stroke="currentColor" stroke-width="1.5" />
-          <ellipse cx="20" cy="20" rx="13" ry="5" transform="rotate(-42 20 20)" stroke="#83adff" stroke-width="1.5" />
-          <circle cx="20" cy="20" r="2.3" fill="#b7d0ff" />
-        </svg>
-        <span>Orthese</span>
-      </a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a href="./libraries/" data-en="Design libraries" data-nl="Designbibliotheken">Design libraries</a>
-        <a href="../#orthese-ecosystem" data-en="Portfolio" data-nl="Portfolio">Portfolio</a>
-        <a href="https://github.com/LukaG712/orthese" target="_blank" rel="noreferrer">
-          <span data-en="Family index" data-nl="Familie-index">Family index</span>
-          <span aria-hidden="true">↗</span>
+    <div class="site-masthead">
+      <div class="announcement-bar" role="note" aria-label="Independent desktop software for creative work">
+        <div class="announcement-track" aria-hidden="true">
+          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
+          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
+          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
+          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
+        </div>
+      </div>
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Orthese home">
+          <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="1" y="3" width="4" height="16" rx="1" fill="currentColor" />
+            <rect x="8" y="3" width="4" height="16" rx="1" fill="currentColor" />
+            <rect x="15" y="3" width="6" height="16" rx="1" fill="currentColor" />
+          </svg>
+          <span>Orthese</span>
         </a>
-        <button id="language-toggle" type="button" aria-label="Switch language to Dutch">NL</button>
-      </nav>
-    </header>
+        <nav class="header-nav" aria-label="Main navigation">
+          <div class="header-primary-links">
+            <details class="nav-products">
+              <summary aria-controls="product-menu"><span data-en="Products" data-nl="Producten">Products</span></summary>
+              <div class="nav-product-menu" id="product-menu">
+                <div class="nav-menu-list">
+                  <a class="nav-menu-featured" href="#product-design">Orthese Design</a>
+                  <a href="#product-hub">Orthese Hub</a>
+                  <a href="#product-research">Orthese Research</a>
+                </div>
+                <a class="nav-feature-card" href="#product-design" aria-label="Explore Orthese Design">
+                  <span class="nav-feature-art" aria-hidden="true">
+                    <svg viewBox="0 0 300 180" fill="none">
+                      <rect x="22" y="17" width="256" height="146" rx="12" fill="#111713" stroke="#B7FF9F" stroke-opacity=".42" />
+                      <path d="M22 48h256" stroke="#465443" />
+                      <circle cx="40" cy="33" r="3" fill="#B7FF9F" />
+                      <circle cx="52" cy="33" r="3" fill="#777F73" />
+                      <circle cx="64" cy="33" r="3" fill="#777F73" />
+                      <rect x="38" y="63" width="48" height="84" rx="5" fill="#1C261D" />
+                      <rect x="48" y="74" width="27" height="5" rx="2.5" fill="#B7FF9F" />
+                      <rect x="48" y="88" width="28" height="4" rx="2" fill="#606C5C" />
+                      <rect x="48" y="99" width="21" height="4" rx="2" fill="#606C5C" />
+                      <rect x="48" y="110" width="26" height="4" rx="2" fill="#606C5C" />
+                      <rect x="101" y="63" width="158" height="36" rx="5" fill="#202A20" />
+                      <rect x="114" y="75" width="65" height="5" rx="2.5" fill="#EDF2E8" />
+                      <rect x="114" y="85" width="94" height="4" rx="2" fill="#687464" />
+                      <rect x="101" y="109" width="72" height="38" rx="5" fill="#202A20" />
+                      <rect x="183" y="109" width="76" height="38" rx="5" fill="#202A20" />
+                      <path d="M113 137l12-10 10 5 15-15 12 7" stroke="#B7FF9F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                      <rect x="195" y="120" width="50" height="5" rx="2.5" fill="#B7FF9F" />
+                      <rect x="195" y="131" width="37" height="4" rx="2" fill="#687464" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </details>
+            <a href="./libraries/" data-en="Libraries" data-nl="Bibliotheken">Libraries</a>
+            <a href="#principles" data-en="Principles" data-nl="Principes">Principles</a>
+          </div>
+          <div class="header-utilities">
+            <a href="../#orthese-ecosystem" data-en="Portfolio" data-nl="Portfolio">Portfolio</a>
+            <a class="header-family-link" href="https://github.com/LukaG712/orthese" target="_blank" rel="noreferrer">
+              <span data-en="Family index" data-nl="Familie-index">Family index</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button id="language-toggle" type="button" aria-label="Switch language to Dutch">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+                <path d="M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9S9.8 5.4 12 3Z" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+              <span class="language-code" hidden>NL</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+    </div>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
@@ -66,7 +120,7 @@
         </div>
 
         <div class="product-grid">
-          <article class="product-card product-card-featured">
+          <article class="product-card product-card-featured" id="product-design">
             <div class="product-meta"><span>01</span><span class="status status-beta" data-en="BETA · FLAGSHIP" data-nl="BÈTA · VLAGGENSCHIP">BETA · FLAGSHIP</span></div>
             <h3>Orthese Design</h3>
             <p data-en="A local-first visual studio for designing multi-page interfaces and building React apps with AI-assisted workflows."
@@ -83,7 +137,7 @@
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" id="product-hub">
             <div class="product-meta"><span>02</span><span class="status" data-en="IN DEVELOPMENT · WINDOWS x64" data-nl="IN ONTWIKKELING · WINDOWS x64">IN DEVELOPMENT · WINDOWS x64</span></div>
             <h3>Orthese Hub</h3>
             <p data-en="An optional app manager in development, starting with release checks and launch workflows for Orthese Design. It is not required to use the apps."
@@ -92,7 +146,7 @@
             </p>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" id="product-research">
             <div class="product-meta"><span>03</span><span class="status" data-en="EARLY WINDOWS DESKTOP SKETCH" data-nl="VROEGE WINDOWS-DESKTOPSCHETS">EARLY WINDOWS DESKTOP SKETCH</span></div>
             <h3>Orthese Research</h3>
             <p data-en="A focused page-capture concept for notes and visual research. A selected capture can be exported as a portable file for explicit import into Design."
@@ -101,7 +155,7 @@
             </p>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" id="product-library">
             <div class="product-meta"><span>04</span><span class="status" data-en="EARLY EXPLORATION" data-nl="VROEGE VERKENNING">EARLY EXPLORATION</span></div>
             <h3>Orthese Library</h3>
             <p data-en="An independent catalog concept for reusable design resources, with source and license references, compatibility notes, and local collections."
@@ -112,7 +166,7 @@
         </div>
       </section>
 
-      <section class="principles" aria-labelledby="principles-title">
+      <section class="principles" id="principles" aria-labelledby="principles-title">
         <div class="principles-heading">
           <p class="eyebrow" data-en="HOW THEY FIT TOGETHER" data-nl="HOE ZE SAMENHANGEN">HOW THEY FIT TOGETHER</p>
           <h2 id="principles-title" data-en="Connected where useful. Independent by default." data-nl="Verbonden waar nuttig. Standaard zelfstandig.">Connected where useful. Independent by default.</h2>
@@ -142,12 +196,13 @@
     <script>
       (() => {
         const toggle = document.getElementById("language-toggle");
+        const productsMenu = document.querySelector(".nav-products");
         const setLanguage = (language) => {
           document.documentElement.lang = language;
           document.querySelectorAll("[data-en][data-nl]").forEach((element) => {
             element.textContent = element.getAttribute(`data-${language}`);
           });
-          toggle.textContent = language === "en" ? "NL" : "EN";
+          toggle.querySelector(".language-code").textContent = language === "en" ? "NL" : "EN";
           toggle.setAttribute("aria-label", language === "en" ? "Switch language to Dutch" : "Schakel over naar Engels");
           try {
             localStorage.setItem("luka-bw-lang", language);
@@ -160,6 +215,31 @@
         } catch {}
         setLanguage(language);
         toggle.addEventListener("click", () => setLanguage(document.documentElement.lang === "en" ? "nl" : "en"));
+        productsMenu.addEventListener("pointerenter", () => {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) productsMenu.open = true;
+        });
+        productsMenu.addEventListener("pointerleave", () => {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !productsMenu.contains(document.activeElement)) {
+            productsMenu.open = false;
+          }
+        });
+        productsMenu.querySelector("summary").addEventListener("click", (event) => {
+          if (event.detail > 0 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            event.preventDefault();
+            productsMenu.open = true;
+          }
+        });
+        productsMenu.querySelectorAll("a[href^='#']").forEach((link) => {
+          link.addEventListener("click", () => {
+            productsMenu.open = false;
+          });
+        });
+        productsMenu.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && productsMenu.open) {
+            productsMenu.open = false;
+            productsMenu.querySelector("summary").focus();
+          }
+        });
       })();
     </script>
   </body>
