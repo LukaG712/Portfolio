@@ -17,18 +17,23 @@
     <title>Orthese: Focused software for creative work</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main" data-en="Skip to content" data-nl="Ga naar inhoud">Skip to content</a>
-    <div class="site-masthead">
-      <div class="announcement-bar" role="note" aria-label="Independent desktop software for creative work">
-        <div class="announcement-track" aria-hidden="true">
-          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
-          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
-          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
-          <span>INDEPENDENT DESKTOP SOFTWARE · FOUR FOCUSED PRODUCTS · </span>
+    <div class="announcement-bar">
+      <div class="announcement-track">
+        <div class="announcement-group">
+          <span data-en="Orthese Design is in beta · Explore the family" data-nl="Orthese Design is in bèta · Ontdek de familie">Orthese Design is in beta · Explore the family</span>
+          <span aria-hidden="true" data-en="Orthese Design is in beta · Explore the family" data-nl="Orthese Design is in bèta · Ontdek de familie">Orthese Design is in beta · Explore the family</span>
+          <span aria-hidden="true" data-en="Orthese Design is in beta · Explore the family" data-nl="Orthese Design is in bèta · Ontdek de familie">Orthese Design is in beta · Explore the family</span>
+        </div>
+        <div class="announcement-group" aria-hidden="true">
+          <span data-en="Orthese Design is in beta · Explore the family" data-nl="Orthese Design is in bèta · Ontdek de familie">Orthese Design is in beta · Explore the family</span>
+          <span data-en="Orthese Design is in beta · Explore the family" data-nl="Orthese Design is in bèta · Ontdek de familie">Orthese Design is in beta · Explore the family</span>
+          <span data-en="Orthese Design is in beta · Explore the family" data-nl="Orthese Design is in bèta · Ontdek de familie">Orthese Design is in beta · Explore the family</span>
         </div>
       </div>
-      <header class="site-header">
+    </div>
+    <header class="site-header">
         <a class="brand" href="./" aria-label="Orthese home">
           <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">
             <rect x="1" y="3" width="4" height="16" rx="1" fill="currentColor" />
@@ -73,7 +78,47 @@
                 </a>
               </div>
             </details>
-            <a href="./libraries/" data-en="Libraries" data-nl="Bibliotheken">Libraries</a>
+            <div class="nav-dropdown" data-library-dropdown>
+              <div class="nav-dropdown-trigger">
+                <a href="./libraries/" data-en="Libraries" data-nl="Bibliotheken">Libraries</a>
+                <button type="button" aria-expanded="false" aria-controls="design-library-menu">
+                  <svg class="nav-dropdown-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="nav-visually-hidden" data-en="Toggle design library links" data-nl="Toon links naar designbibliotheken">Toggle design library links</span>
+                </button>
+              </div>
+              <div class="nav-dropdown-panel" id="design-library-menu" aria-hidden="true" inert>
+                <div class="nav-dropdown-copy">
+                  <p class="nav-dropdown-kicker" data-en="DESIGN LIBRARIES / 05 KITS" data-nl="DESIGNBIBLIOTHEKEN / 05 KITS">DESIGN LIBRARIES / 05 KITS</p>
+                  <ul class="nav-dropdown-links">
+                    <li><a class="nav-dropdown-link" href="./libraries/#studio-kit" data-preview="studio"><span class="nav-dropdown-link-label">Studio Kit</span><span>01</span></a></li>
+                    <li><a class="nav-dropdown-link" href="./libraries/#display-pack" data-preview="type"><span class="nav-dropdown-link-label">Display Type Pack</span><span>02</span></a></li>
+                    <li><a class="nav-dropdown-link" href="./libraries/#obsidian" data-preview="obsidian"><span class="nav-dropdown-link-label">Obsidian SaaS Pro</span><span>03</span></a></li>
+                    <li><a class="nav-dropdown-link" href="./libraries/#glass-commerce" data-preview="commerce"><span class="nav-dropdown-link-label">Glass &amp; Commerce</span><span>04</span></a></li>
+                    <li><a class="nav-dropdown-link" href="./libraries/#minimal-editorial" data-preview="editorial"><span class="nav-dropdown-link-label">Minimal Editorial</span><span>05</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav-dropdown-preview" data-preview="studio" aria-hidden="true">
+                  <div class="nav-preview-window">
+                    <div class="nav-preview-toolbar"><span></span><span></span><span></span><b>ORTHESE DESIGN</b></div>
+                    <div class="nav-preview-layout">
+                      <div class="nav-preview-sidebar"><i></i><i></i><i></i><i></i></div>
+                      <div class="nav-preview-canvas">
+                        <i class="nav-preview-heading"></i>
+                        <div class="nav-preview-cards"><i></i><i></i><i></i></div>
+                        <div class="nav-preview-lines"><i></i><i></i><i></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nav-preview-caption">
+                    <span data-en="SELECTED LIBRARY" data-nl="GESELECTEERDE BIBLIOTHEEK">SELECTED LIBRARY</span>
+                    <strong data-preview-title>Studio Kit</strong>
+                    <span>01 — 05</span>
+                  </div>
+                </div>
+              </div>
+            </div>
             <a href="#principles" data-en="Principles" data-nl="Principes">Principles</a>
           </div>
           <div class="header-utilities">
@@ -91,8 +136,7 @@
             </button>
           </div>
         </nav>
-      </header>
-    </div>
+    </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
@@ -238,6 +282,112 @@
           if (event.key === "Escape" && productsMenu.open) {
             productsMenu.open = false;
             productsMenu.querySelector("summary").focus();
+          }
+        });
+
+        const libraryDropdown = document.querySelector("[data-library-dropdown]");
+        const trigger = libraryDropdown.querySelector(".nav-dropdown-trigger button");
+        const panel = libraryDropdown.querySelector(".nav-dropdown-panel");
+        const links = [...panel.querySelectorAll(".nav-dropdown-link")];
+        const preview = panel.querySelector(".nav-dropdown-preview");
+        const previewTitle = panel.querySelector("[data-preview-title]");
+        const header = document.querySelector(".site-header");
+        let openReason = null;
+        let previewUpdate = 0;
+
+        const updatePreview = (link) => {
+          if (!link) return;
+          const title = link.querySelector(".nav-dropdown-link-label").textContent.trim();
+          if (preview.dataset.preview === link.dataset.preview && previewTitle.textContent === title) return;
+          const update = ++previewUpdate;
+          preview.classList.add("is-switching");
+          const applyUpdate = () => {
+            if (update !== previewUpdate) return;
+            preview.dataset.preview = link.dataset.preview;
+            previewTitle.textContent = title;
+            requestAnimationFrame(() => {
+              if (update === previewUpdate) preview.classList.remove("is-switching");
+            });
+          };
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) applyUpdate();
+          else window.setTimeout(applyUpdate, 90);
+        };
+
+        const openDropdown = (reason = "explicit") => {
+          const activeLink = links.find((link) => link.matches(":hover, :focus")) || links[0];
+          updatePreview(activeLink);
+          productsMenu.open = false;
+          if (!libraryDropdown.classList.contains("is-open")) openReason = reason;
+          libraryDropdown.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          panel.setAttribute("aria-hidden", "false");
+          panel.inert = false;
+        };
+
+        const closeDropdown = () => {
+          libraryDropdown.classList.remove("is-open");
+          openReason = null;
+          trigger.setAttribute("aria-expanded", "false");
+          panel.setAttribute("aria-hidden", "true");
+          panel.inert = true;
+        };
+
+        productsMenu.addEventListener("toggle", () => {
+          if (productsMenu.open) closeDropdown();
+        });
+
+        let previousScrollY = window.scrollY;
+        let scrollFrame = 0;
+        const setHeaderHidden = (hidden) => {
+          if (hidden && header.contains(document.activeElement)) return;
+          header.classList.toggle("is-hidden", hidden);
+          header.inert = hidden;
+          if (hidden) {
+            closeDropdown();
+            productsMenu.open = false;
+          }
+        };
+
+        window.addEventListener("scroll", () => {
+          if (scrollFrame) return;
+          scrollFrame = window.requestAnimationFrame(() => {
+            const currentScrollY = window.scrollY;
+            const scrollDelta = currentScrollY - previousScrollY;
+            if (currentScrollY <= 8) setHeaderHidden(false);
+            else if (scrollDelta > 6) setHeaderHidden(true);
+            else if (scrollDelta < -6) setHeaderHidden(false);
+            if (currentScrollY <= 8 || Math.abs(scrollDelta) > 6) previousScrollY = currentScrollY;
+            scrollFrame = 0;
+          });
+        }, { passive: true });
+
+        trigger.addEventListener("click", (event) => {
+          if (openReason === "hover" && event.detail !== 0) return;
+          if (trigger.getAttribute("aria-expanded") === "true") closeDropdown();
+          else openDropdown();
+        });
+        libraryDropdown.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") openDropdown("hover");
+        });
+        libraryDropdown.addEventListener("pointerleave", () => {
+          if (!libraryDropdown.contains(document.activeElement)) closeDropdown();
+        });
+        libraryDropdown.addEventListener("focusout", (event) => {
+          if (!libraryDropdown.contains(event.relatedTarget) && !libraryDropdown.matches(":hover")) closeDropdown();
+        });
+        links.forEach((link) => {
+          link.addEventListener("pointerenter", () => updatePreview(link));
+          link.addEventListener("focus", () => updatePreview(link));
+          link.addEventListener("click", closeDropdown);
+        });
+        document.addEventListener("pointerdown", (event) => {
+          if (!libraryDropdown.contains(event.target)) closeDropdown();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && libraryDropdown.classList.contains("is-open")) {
+            const restoreFocus = libraryDropdown.contains(document.activeElement);
+            closeDropdown();
+            if (restoreFocus) trigger.focus();
           }
         });
       })();
