@@ -1962,7 +1962,7 @@ body.library-page {
   width: min(calc(100vw - 48px), 837px);
   min-height: 60px;
   margin: 0 auto;
-  padding: 12px clamp(24px, 2.75vw, 52px);
+  padding: 12px clamp(24px, 2.75vw, 36px);
   font-family: "Geist Mono", var(--font-mono);
   position: sticky;
   left: auto;
@@ -2012,38 +2012,38 @@ body.library-page {
 .home-page .brand {
   gap: 8px;
   color: #fff;
-  font-size: clamp(22px, 1.5vw, 29px);
+  font-size: 22px;
   letter-spacing: -0.045em;
 }
 
 .home-page .brand-mark {
-  width: clamp(20px, 1.35vw, 24px);
-  height: clamp(20px, 1.35vw, 24px);
+  width: 20px;
+  height: 20px;
 }
 
 .home-page .header-nav {
   flex: 1;
   justify-content: space-between;
-  margin-left: clamp(24px, 2.8vw, 52px);
-  gap: clamp(16px, 1.8vw, 30px);
+  margin-left: clamp(24px, 2.8vw, 37px);
+  gap: clamp(16px, 1.8vw, 24px);
   color: #fff;
   font-family: "Geist Mono", var(--font-mono);
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: 14px;
   letter-spacing: 0.015em;
 }
 
 @media (min-width: 681px) {
   .home-page .header-nav {
-    margin-left: clamp(24px, 2.8vw, 52px);
-    gap: clamp(16px, 1.8vw, 30px);
+    margin-left: clamp(24px, 2.8vw, 37px);
+    gap: clamp(16px, 1.8vw, 24px);
   }
 
   .home-page .header-primary-links {
-    gap: clamp(18px, 2.2vw, 40px);
+    gap: clamp(18px, 2.2vw, 29px);
   }
 
   .home-page .header-utilities {
-    gap: clamp(12px, 1.8vw, 28px);
+    gap: clamp(12px, 1.8vw, 24px);
   }
 
   .home-page .header-family-link {
@@ -2051,7 +2051,7 @@ body.library-page {
   }
 
   .home-page #language-toggle {
-    margin-left: clamp(0px, 0.6vw, 10px);
+    margin-left: clamp(0px, 0.6vw, 8px);
   }
 }
 
