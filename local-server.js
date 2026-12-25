@@ -314,20 +314,17 @@ const server = http.createServer(async (req, res) => {
     pathname = pathname.replace("/gosseye/", "/orthese/");
   }
 
-  if (pathname === "/orthese/link-preview-demo") {
-    pathname = "/orthese/link-preview-demo/";
+  if (pathname === "/orthese" || pathname.startsWith("/orthese/")) {
+    const target = new URL(`${pathname}${reqUrl.search}`, "https://gosseye.dev");
+    res.writeHead(302, { Location: target.href });
+    res.end();
+    return;
   }
 
   if (pathname === "/" || pathname === "") {
     pathname = "/index.html";
   } else if (pathname.endsWith("/")) {
     pathname += "index.html";
-  }
-
-  if (pathname.startsWith("/orthese/link-preview-demo/")) {
-    pathname = pathname.replace("/orthese/link-preview-demo/", "/.orthese-build/link-preview-demo/");
-  } else if (pathname.startsWith("/orthese/assets/")) {
-    pathname = pathname.replace("/orthese/assets/", "/.orthese-build/assets/");
   }
 
   const resolvedPath = path.resolve(ROOT, pathname.replace(/^\/+/, ""));

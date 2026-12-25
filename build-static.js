@@ -10,7 +10,6 @@ const sharp = require("sharp");
 const ROOT = __dirname;
 const OUT = path.join(ROOT, "site");
 const PORTFOLIO_OUT = path.join(OUT, "portfolio");
-const ORTHESE_BUILD = path.join(ROOT, ".orthese-build");
 const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const gitEnvironment = {
   ...process.env,
@@ -157,8 +156,6 @@ async function captureWebsiteScreenshots() {
 }
 
 async function buildSite() {
-  if (!fs.existsSync(ORTHESE_BUILD)) throw new Error("Missing Gosseye site build. Run npm run build:gosseye first.");
-
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(PORTFOLIO_OUT, { recursive: true });
@@ -171,36 +168,13 @@ async function buildSite() {
     fs.copyFileSync(path.join(ROOT, file), path.join(PORTFOLIO_OUT, file));
   }
 
-  for (const dir of ["fonts", "images", "orthese"]) {
+  for (const dir of ["fonts", "images"]) {
     const srcDir = path.join(ROOT, dir);
-    const destDir = dir === "orthese"
-      ? path.join(OUT, "gosseye")
-      : path.join(PORTFOLIO_OUT, dir);
+    const destDir = path.join(PORTFOLIO_OUT, dir);
     if (fs.existsSync(srcDir)) {
-      fs.cpSync(srcDir, destDir, {
-        recursive: true,
-        filter: (source) => {
-          if (dir !== "orthese") return true;
-          const relative = path.relative(srcDir, source);
-          const excluded = [
-            "src",
-            "link-preview-demo",
-            "vite.config.mjs",
-            "tsconfig.json",
-            "package.json",
-            "package-lock.json",
-            "build-standalone.mjs",
-            "dist",
-            "node_modules",
-            ".standalone-build"
-          ];
-          return !excluded.some((item) => relative === item || relative.startsWith(`${item}${path.sep}`));
-        }
-      });
+      fs.cpSync(srcDir, destDir, { recursive: true });
     }
   }
-
-  fs.cpSync(ORTHESE_BUILD, path.join(OUT, "gosseye"), { recursive: true });
 
   const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
 
