@@ -14,7 +14,7 @@ const copy = {
     titleLead: "Focused tools for",
     titleAccent: "creative work.",
     description:
-      "Orthese is a family of focused desktop apps for interface design, design research, and reusable creative resources. Each product has its own purpose and remains independently useful.",
+      "Gosseye (pronounced Goss-eye) is a family of focused desktop apps for interface design, design research, and reusable creative resources. Each product has its own purpose and remains independently useful.",
     action: "Meet the products",
     repositoryAction: "GitHub",
     caption: "CONCEPT STUDY — NOT A PRODUCT SCREENSHOT",
@@ -24,14 +24,14 @@ const copy = {
     titleLead: "Gerichte tools voor",
     titleAccent: "creatief werk.",
     description:
-      "Orthese is een familie van gerichte desktopapps voor interfaceontwerp, ontwerpgericht onderzoek en herbruikbare creatieve bronnen. Elk product heeft een eigen doel en blijft zelfstandig bruikbaar.",
+      "Gosseye (zeg: Goss-eye) is een familie van gerichte desktopapps voor interfaceontwerp, ontwerpgericht onderzoek en herbruikbare creatieve bronnen. Elk product heeft een eigen doel en blijft zelfstandig bruikbaar.",
     action: "Ontdek de producten",
     repositoryAction: "GitHub",
     caption: "CONCEPTSTUDIE — GEEN PRODUCTSCREENSHOT",
   },
 } satisfies Record<Language, Record<string, string>>;
 
-function OrtheseHomepageHero() {
+function GosseyeHomepageHero() {
   const [language, setLanguage] = useState<Language>(
     document.documentElement.lang === "nl" ? "nl" : "en",
   );
@@ -111,5 +111,5 @@ function OrtheseHomepageHero() {
 }
 
 document.querySelectorAll<HTMLElement>("[data-scroll-over-hero]").forEach((mount) => {
-  createRoot(mount).render(<OrtheseHomepageHero />);
+  createRoot(mount).render(<GosseyeHomepageHero />);
 });

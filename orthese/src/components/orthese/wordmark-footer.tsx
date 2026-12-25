@@ -24,7 +24,7 @@ function makeShine(x: number, y: number): string {
   return `radial-gradient(ellipse 100% 100% at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,255,255,.88) 0%, rgba(255,255,255,.62) 24%, rgba(255,255,255,.34) 50%, rgba(255,255,255,.16) 100%)`;
 }
 
-export function WordmarkFooter({ brandName = "Orthese" }: WordmarkFooterProps) {
+export function WordmarkFooter({ brandName = "Gosseye" }: WordmarkFooterProps) {
   const [inView, setInView] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);

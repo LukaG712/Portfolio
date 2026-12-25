@@ -7,7 +7,7 @@ import { WordmarkFooter } from "@/components/orthese/wordmark-footer";
 document.querySelectorAll<HTMLElement>("[data-wordmark-footer]").forEach((mount) => {
   createRoot(mount).render(
     <MotionConfig reducedMotion="user">
-      <WordmarkFooter brandName="Orthese" />
+      <WordmarkFooter brandName="Gosseye" />
     </MotionConfig>,
   );
 });
