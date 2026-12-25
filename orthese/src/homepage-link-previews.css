@@ -1,6 +1,16 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text);
+  --color-border: var(--line);
+  --color-card: var(--surface);
+  --color-muted: var(--surface-raised);
+  --color-muted-foreground: var(--muted);
+  --color-ring: var(--blue);
+}
+
 .link-preview-mount {
   display: contents;
 }

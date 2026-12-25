@@ -21,7 +21,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         "link-preview-demo": resolve(root, "link-preview-demo/index.html"),
-        "homepage-link-previews": resolve(root, "src/homepage-link-previews.tsx")
+        "homepage-link-previews": resolve(root, "src/homepage-link-previews.tsx"),
+        "homepage-hero": resolve(root, "src/homepage-hero.tsx"),
+        "site-footer": resolve(root, "src/site-footer.tsx")
       },
       output: {
         entryFileNames: "assets/[name].js",
