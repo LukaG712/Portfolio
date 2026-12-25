@@ -4,11 +4,13 @@
   "type": "commonjs",
   "description": "Architectural bilingual portfolio & CV dossier for Luka Gosseye",
   "scripts": {
-    "prestart": "npm run build:orthese",
+    "prestart": "npm run build:gosseye",
     "start": "node local-server.js",
-    "build": "npm run typecheck && npm run build:orthese && node build-static.js",
-    "build:orthese": "vite build --config orthese/vite.config.mjs",
-    "dev:orthese": "vite --config orthese/vite.config.mjs --host 127.0.0.1",
+    "build": "npm run typecheck && npm run build:gosseye && node build-static.js",
+    "build:gosseye": "vite build --config orthese/vite.config.mjs",
+    "build:orthese": "npm run build:gosseye",
+    "dev:gosseye": "vite --config orthese/vite.config.mjs --host 127.0.0.1",
+    "dev:orthese": "npm run dev:gosseye",
     "typecheck": "tsc -p orthese/tsconfig.json"
   },
   "dependencies": {

@@ -19,7 +19,7 @@
   const ORTHESE_ECOSYSTEM = {
     design: {
       key: "design",
-      title: "Orthese Design",
+      title: "Gosseye Design",
       statusEn: "BETA · IN DEVELOPMENT",
       statusNl: "BETA · IN ONTWIKKELING",
       platformEn: "WINDOWS · macOS · LINUX",
@@ -45,7 +45,7 @@
         {
           labelEn: "Open Product Preview",
           labelNl: "Bekijk productpreview",
-          href: "https://frontwork-page.vercel.app/",
+          href: "https://gosseye.dev/gosseye/",
           variant: "primary"
         }
       ],
@@ -53,7 +53,7 @@
     },
     hub: {
       key: "hub",
-      title: "Orthese Hub",
+      title: "Gosseye Hub",
       statusEn: "IN DEVELOPMENT · WIN x64",
       statusNl: "IN ONTWIKKELING · WIN x64",
       platformEn: "OPTIONAL FAMILY MANAGER",
@@ -61,16 +61,16 @@
       traceEn: "BOUNDARY // Optional doorway for releases & launch; never required to run apps",
       traceNl: "GRENS // Optionele launcher voor updates, maar nooit verplicht om apps te draaien",
       descEn:
-        "An optional family app manager for discovering, installing, checking releases, updating, and launching Orthese apps. The first implementation targets Windows x64, starting with Orthese Design release checks and launch workflows.",
+        "An optional family app manager for discovering, installing, checking releases, updating, and launching Gosseye apps. The first implementation targets Windows x64, starting with Gosseye Design release checks and launch workflows.",
       descNl:
-        "Een optionele beheerapp voor de Orthese-familie om apps te ontdekken, installeren, updaten en starten. De eerste versie richt zich op Windows x64, beginnend bij releases en updates van Orthese Design.",
+        "Een optionele beheerapp voor de Gosseye-familie om apps te ontdekken, installeren, updaten en starten. De eerste versie richt zich op Windows x64, beginnend bij releases en updates van Gosseye Design.",
       pointsEn: [
-        "Optional doorway: every Orthese app stays independently useful and updatable",
+        "Optional doorway: every Gosseye app stays independently useful and updatable",
         "Initial Windows x64 slice focused on release checks, install/update & launch",
         "No mandatory shared account, centralized data service, or runtime lock-in"
       ],
       pointsNl: [
-        "Optionele ingang: elke Orthese-app blijft volledig zelfstandig bruikbaar",
+        "Optionele ingang: elke Gosseye-app blijft volledig zelfstandig bruikbaar",
         "Eerste Windows x64-versie om releases te controleren, apps te installeren, bij te werken en te starten",
         "Geen verplicht gedeeld account, centrale cloudservice of runtime-lock-in"
       ],
@@ -82,13 +82,13 @@
     },
     research: {
       key: "research",
-      title: "Orthese Research",
+      title: "Gosseye Research",
       statusEn: "IN DEVELOPMENT · WIN DESKTOP",
       statusNl: "IN ONTWIKKELING · WIN DESKTOP",
       platformEn: "SINGLE-PAGE CAPTURE",
       platformNl: "ÉÉN PAGINA VASTLEGGEN",
       traceEn: "HANDOFF // Exports versioned .orthese-handoff.json for explicit manual import into Design",
-      traceNl: "HANDOFF // Exporteert .orthese-handoff.json voor handmatige import in Orthese Design",
+      traceNl: "HANDOFF // Exporteert .orthese-handoff.json voor handmatige import in Gosseye Design",
       descEn:
         "A Windows desktop app in development for design research: capture one user-provided public page at a time with a viewport snapshot, selected semantic sections, local notes, and tags. No site crawling or persisted website cookies.",
       descNl:
@@ -111,7 +111,7 @@
     },
     library: {
       key: "library",
-      title: "Orthese Library",
+      title: "Gosseye Library",
       statusEn: "IN DEVELOPMENT · WIN DESKTOP",
       statusNl: "IN ONTWIKKELING · WIN DESKTOP",
       platformEn: "CURATED RESOURCE CATALOG",
@@ -548,15 +548,15 @@
 
   const CATALOG_PROJECTS = [
     {
-      name: "OrtheseDesign",
-      displayName: "Orthese Design",
+      name: "GosseyeDesign",
+      displayName: "Gosseye Design",
       categories: ["ai", "tools"],
       ortheseApp: "design",
       language: "TypeScript",
       repoUrl: null,
       repoPrivate: true,
       hideSource: true,
-      liveUrl: "https://frontwork-page.vercel.app/",
+      liveUrl: "https://gosseye.dev/gosseye/",
       descEn:
         "Beta-stage local-first visual design and AI-assisted app-building studio for multi-page interfaces and real React projects.",
       descNl:
@@ -2130,30 +2130,30 @@
     if (cmd === "help" || cmd === "ls") {
       appendTermLine(
         isNl
-          ? "Beschikbare commando's: orthese · projects · cv · stack · contact · clear"
-          : "Available commands: orthese · projects · cv · stack · contact · clear"
+          ? "Beschikbare commando's: gosseye · projects · cv · stack · contact · clear (legacy alias: orthese)"
+          : "Available commands: gosseye · projects · cv · stack · contact · clear (legacy alias: orthese)"
       );
       return;
     }
 
-    if (cmd === "orthese") {
+    if (cmd === "gosseye" || cmd === "orthese") {
       appendTermLine(
         isNl
           ? [
-              "ORTHESE ECOSYSTEEM // Local-first softwarefamilie (geen verplicht account):",
-              "01. Orthese Design   [BÈTA]          Visuele studio, React & AI",
-              "02. Orthese Hub      [IN ONTW.]     Optionele Windows x64 appbeheerder/updater",
-              "03. Orthese Research [IN ONTW.]     Enkele-pagina capture -> .orthese-handoff.json",
-              "04. Orthese Library  [IN ONTW.]     Gecureerde catalogus met licentiecontrole",
-              "Showcase: https://frontwork-page.vercel.app/"
+              "GOSSEYE // Local-first softwarefamilie (geen verplicht account):",
+              "01. Gosseye Design   [BÈTA]          Visuele studio, React & AI",
+              "02. Gosseye Hub      [IN ONTW.]     Optionele Windows x64 appbeheerder/updater",
+              "03. Gosseye Research [IN ONTW.]     Enkele-pagina capture -> .orthese-handoff.json",
+              "04. Gosseye Library  [IN ONTW.]     Gecureerde catalogus met licentiecontrole",
+              "Website: https://gosseye.dev/gosseye/"
             ].join("\n")
           : [
-              "ORTHESE ECOSYSTEM // Local-first software family (no mandatory account):",
-              "01. Orthese Design   [BETA]          Visual studio, React & AI",
-              "02. Orthese Hub      [IN DEV]        Optional Windows x64 app manager/updater",
-              "03. Orthese Research [IN DEV]        Single-page capture -> .orthese-handoff.json",
-              "04. Orthese Library  [IN DEV]        Curated catalog with license checks",
-              "Showcase: https://frontwork-page.vercel.app/"
+              "GOSSEYE // Local-first software family (no mandatory account):",
+              "01. Gosseye Design   [BETA]          Visual studio, React & AI",
+              "02. Gosseye Hub      [IN DEV]        Optional Windows x64 app manager/updater",
+              "03. Gosseye Research [IN DEV]        Single-page capture -> .orthese-handoff.json",
+              "04. Gosseye Library  [IN DEV]        Curated catalog with license checks",
+              "Website: https://gosseye.dev/gosseye/"
             ].join("\n")
       );
       return;
@@ -2283,13 +2283,13 @@
   function getCommands() {
     const isNl = htmlEl.lang === "nl";
     return [
-      { label: isNl ? "Ga naar Orthese Ecosysteem" : "Jump to Orthese Ecosystem", cat: "ECO", run: () => document.getElementById("orthese-ecosystem")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: isNl ? "Ga naar Gosseye-ecosysteem" : "Jump to Gosseye Ecosystem", cat: "ECO", run: () => document.getElementById("orthese-ecosystem")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Websites" : "Jump to Websites", cat: "NAV", run: () => document.getElementById("works")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Architectuur & Terminal" : "Jump to Architecture & Terminal", cat: "NAV", run: () => document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar CV Dossier" : "Jump to CV Dossier", cat: "NAV", run: () => document.getElementById("dossier")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar FAQ" : "Jump to FAQ", cat: "NAV", run: () => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }) },
       { label: isNl ? "Ga naar Contact" : "Jump to Contact", cat: "NAV", run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
-      { label: isNl ? "Open Orthese Design Showcase" : "Open Orthese Design Showcase", cat: "EXT", run: () => window.open("https://frontwork-page.vercel.app/", "_blank", "noopener,noreferrer") },
+      { label: isNl ? "Open Gosseye Design Showcase" : "Open Gosseye Design Showcase", cat: "EXT", run: () => window.open("https://gosseye.dev/gosseye/", "_blank", "noopener,noreferrer") },
       { label: isNl ? "Open Pink Asphalt-demo" : "Open Pink Asphalt demo", cat: "EXT", run: () => window.open("https://gosseye.dev/pink-asphalt/", "_blank", "noopener,noreferrer") },
       { label: isNl ? "Open Everything-demo" : "Open Everything demo", cat: "EXT", run: () => window.open("https://gosseye.dev/everything/", "_blank", "noopener,noreferrer") },
       { label: isNl ? "Open Kraftwerk Labs-demo" : "Open Kraftwerk Labs demo", cat: "EXT", run: () => window.open("https://gosseye.dev/kraftwerk/", "_blank", "noopener,noreferrer") },
@@ -2432,7 +2432,7 @@
     const seams = [...document.querySelectorAll("[data-ascii-seam]")];
     if (!seams.length) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const BANNER = "ORTHESE · LUKA GOSSEYE · TYPESCRIPT · PYTHON · ELECTRON · NEXT.JS · FASTAPI · CLOUD RUN · FIREBASE · MCP · OLLAMA · CDP · DOCKER · ";
+    const BANNER = "GOSSEYE · LUKA GOSSEYE · TYPESCRIPT · PYTHON · ELECTRON · NEXT.JS · FASTAPI · CLOUD RUN · FIREBASE · MCP · OLLAMA · CDP · DOCKER · ";
     const OCTAVES = [[0.045, 0.08], [0.12, 0.045], [0.33, 0.025]];
 
     function cellHash(x, y, z) {

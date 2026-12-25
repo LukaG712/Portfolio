@@ -308,6 +308,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === "/gosseye") {
+    pathname = "/orthese/";
+  } else if (pathname.startsWith("/gosseye/")) {
+    pathname = pathname.replace("/gosseye/", "/orthese/");
+  }
+
   if (pathname === "/orthese/link-preview-demo") {
     pathname = "/orthese/link-preview-demo/";
   }

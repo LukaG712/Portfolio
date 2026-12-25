@@ -157,7 +157,7 @@ async function captureWebsiteScreenshots() {
 }
 
 async function buildSite() {
-  if (!fs.existsSync(ORTHESE_BUILD)) throw new Error("Missing Orthese demo build. Run npm run build:orthese first.");
+  if (!fs.existsSync(ORTHESE_BUILD)) throw new Error("Missing Gosseye site build. Run npm run build:gosseye first.");
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
@@ -173,7 +173,9 @@ async function buildSite() {
 
   for (const dir of ["fonts", "images", "orthese"]) {
     const srcDir = path.join(ROOT, dir);
-    const destDir = path.join(PORTFOLIO_OUT, dir);
+    const destDir = dir === "orthese"
+      ? path.join(OUT, "gosseye")
+      : path.join(PORTFOLIO_OUT, dir);
     if (fs.existsSync(srcDir)) {
       fs.cpSync(srcDir, destDir, {
         recursive: true,
@@ -187,7 +189,7 @@ async function buildSite() {
     }
   }
 
-  fs.cpSync(ORTHESE_BUILD, path.join(PORTFOLIO_OUT, "orthese"), { recursive: true });
+  fs.cpSync(ORTHESE_BUILD, path.join(OUT, "gosseye"), { recursive: true });
 
   const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
 

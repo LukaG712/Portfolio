@@ -10,8 +10,11 @@
   },
   "redirects": [
     { "source": "/portfolio", "destination": "/portfolio/", "permanent": true },
-    { "source": "/orthese", "destination": "/portfolio/orthese/", "permanent": true },
-    { "source": "/orthese/:path*", "destination": "/portfolio/orthese/:path*", "permanent": true }
+    { "source": "/gosseye", "destination": "/gosseye/", "permanent": true },
+    { "source": "/orthese", "destination": "/gosseye/", "permanent": true },
+    { "source": "/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true },
+    { "source": "/portfolio/orthese", "destination": "/gosseye/", "permanent": true },
+    { "source": "/portfolio/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true }
   ],
   "rewrites": [
     { "source": "/portfolio/api/:path*", "destination": "/api/:path*" },

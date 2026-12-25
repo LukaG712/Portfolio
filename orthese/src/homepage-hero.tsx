@@ -69,7 +69,7 @@ function GosseyeHomepageHero() {
             <GlowLinkButton label={text.action} href="#products" sound={false} />
             <GlowLinkButton
               label={text.repositoryAction}
-              href="https://github.com/LukaG712/orthese"
+              href="https://github.com/LukaG712/Gosseye"
               sound={false}
             />
           </>
