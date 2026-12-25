@@ -263,6 +263,8 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".mp3": "audio/mpeg",
+  ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
   ".ttf": "font/ttf",
@@ -277,6 +279,10 @@ const MIME_TYPES = {
 const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url, `http://localhost:${PORT}`);
   let pathname = decodeURIComponent(reqUrl.pathname);
+
+  if (pathname.startsWith("/portfolio/api/")) {
+    pathname = pathname.replace(/^\/portfolio/, "");
+  }
 
   if (pathname === "/api/pinned-repos") {
     try {
@@ -308,12 +314,33 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (["/gosseye", "/orthese"].includes(pathname) || pathname.startsWith("/gosseye/") || pathname.startsWith("/orthese/")) {
+  if (pathname === "/orthese" || pathname.startsWith("/orthese/")) {
     const canonicalPath = pathname.replace(/^\/orthese(?=\/|$)/, "/gosseye");
-    const target = new URL(`${canonicalPath}${reqUrl.search}`, "https://gosseye.dev");
-    res.writeHead(302, { Location: target.href });
+    res.writeHead(302, { Location: `${canonicalPath}${reqUrl.search}` });
     res.end();
     return;
+  }
+
+  if (["/portfolio", "/gosseye", "/theorie"].includes(pathname)) {
+    res.writeHead(302, { Location: `${pathname}/${reqUrl.search}` });
+    res.end();
+    return;
+  }
+
+  let staticRoot = path.join(ROOT, "site");
+  if (!fs.existsSync(path.join(staticRoot, "index.html"))) {
+    if (["/", "/index.html"].includes(pathname) || pathname === "/styles.css" || pathname.startsWith("/CV_Luka_Gosseye")) {
+      staticRoot = path.join(ROOT, "landing");
+      if (pathname === "/") pathname = "/index.html";
+    } else if (pathname === "/portfolio" || pathname.startsWith("/portfolio/")) {
+      pathname = pathname.replace(/^\/portfolio(?=\/|$)/, "") || "/index.html";
+      staticRoot = ROOT;
+    } else if (pathname === "/gosseye/" || pathname.startsWith("/gosseye/")) {
+      pathname = pathname.replace(/^\/gosseye(?=\/|$)/, "") || "/index.html";
+      staticRoot = path.resolve(ROOT, "..", "gosseye");
+    } else {
+      staticRoot = ROOT;
+    }
   }
 
   if (pathname === "/" || pathname === "") {
@@ -322,8 +349,8 @@ const server = http.createServer(async (req, res) => {
     pathname += "index.html";
   }
 
-  const resolvedPath = path.resolve(ROOT, pathname.replace(/^\/+/, ""));
-  if (resolvedPath !== ROOT && !resolvedPath.startsWith(ROOT + path.sep)) {
+  const resolvedPath = path.resolve(staticRoot, pathname.replace(/^\/+/, ""));
+  if (resolvedPath !== staticRoot && !resolvedPath.startsWith(staticRoot + path.sep)) {
     res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Forbidden");
     return;

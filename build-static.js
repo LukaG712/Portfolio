@@ -23,9 +23,13 @@ if (githubToken) {
 }
 
 const WEBSITE_REPOS = [
-  { slug: "pink-asphalt", sourceDir: "pink-asphalt", repo: "https://github.com/LukaG712/Pink-Asphalt.git", screenshot: "pink-asphalt.webp" },
-  { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git", screenshot: "everything.webp" },
-  { slug: "kraftwerk", sourceDir: "kraftwerk-labs", repo: "https://github.com/LukaG712/KraftwerkLabs.git", screenshot: "kraftwerk-labs.webp" }
+  { slug: "pink-asphalt", sourceDir: "pink-asphalt", repo: "https://github.com/LukaG712/Pink-Asphalt.git", screenshot: "pink-asphalt.webp", requiresToken: true },
+  { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git", screenshot: "everything.webp", requiresToken: true },
+  { slug: "kraftwerk", sourceDir: "kraftwerk-labs", repo: "https://github.com/LukaG712/KraftwerkLabs.git", screenshot: "kraftwerk-labs.webp", requiresToken: true }
+];
+const EMBEDDED_SITE_REPOS = [
+  { slug: "gosseye", sourceDir: "gosseye", repo: "https://github.com/LukaG712/GosseyeSite.git", requiresToken: true },
+  { slug: "theorie", sourceDir: "theorie", repo: "https://github.com/LukaG712/theorie.git", requiresToken: false }
 ];
 
 const CONTENT_TYPES = {
@@ -155,6 +159,47 @@ async function captureWebsiteScreenshots() {
   }
 }
 
+function resolveRepositorySource({ slug, sourceDir, repo, requiresToken = false }, temporaryRoot) {
+  const localSource = path.resolve(ROOT, "..", sourceDir);
+  if (fs.existsSync(localSource)) return localSource;
+
+  const source = path.join(temporaryRoot, `${slug}-source`);
+  try {
+    execFileSync("git", ["clone", "--depth", "1", repo, source], { stdio: "inherit", env: gitEnvironment });
+  } catch (error) {
+    const accessHint = requiresToken
+      ? githubToken
+        ? "Check that GITHUB_TOKEN has read access to the repository."
+        : "Set GITHUB_TOKEN in the Vercel project environment with read access to this repository."
+      : "Check that the repository URL is correct and this build can reach GitHub.";
+    throw new Error(`Unable to clone ${repo}. ${accessHint}`, { cause: error });
+  }
+  return source;
+}
+
+async function buildEmbeddedSites(temporaryRoot) {
+  for (const app of EMBEDDED_SITE_REPOS) {
+    const source = resolveRepositorySource(app, temporaryRoot);
+    const buildRoot = path.join(temporaryRoot, `${app.slug}-build`);
+    fs.cpSync(source, buildRoot, {
+      recursive: true,
+      filter: (file) => !path.relative(source, file).split(path.sep).some((part) =>
+        [".git", "node_modules", ".vercel", "dist", ".standalone-build", ".standalone-output"].includes(part)
+        || part.startsWith(".env")
+      )
+    });
+
+    execFileSync("npm", ["ci", "--include=dev"], { cwd: buildRoot, stdio: "inherit" });
+    execFileSync("npm", ["run", "build"], { cwd: buildRoot, stdio: "inherit" });
+
+    const appOutput = path.join(buildRoot, "dist");
+    if (!fs.existsSync(path.join(appOutput, "index.html"))) {
+      throw new Error(`The ${app.slug} build did not produce dist/index.html.`);
+    }
+    fs.cpSync(appOutput, path.join(OUT, app.slug), { recursive: true });
+  }
+}
+
 async function buildSite() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
@@ -179,21 +224,10 @@ async function buildSite() {
   const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
 
   try {
-    for (const { slug, sourceDir, repo } of WEBSITE_REPOS) {
-      const localSource = path.resolve(ROOT, "..", sourceDir);
-      let source = localSource;
+    await buildEmbeddedSites(temporaryRoot);
 
-      if (!fs.existsSync(source)) {
-        source = path.join(temporaryRoot, slug);
-        try {
-          execFileSync("git", ["clone", "--depth", "1", repo, source], { stdio: "inherit", env: gitEnvironment });
-        } catch (error) {
-          const accessHint = githubToken
-            ? "Check that GITHUB_TOKEN has read access to the repository."
-            : "Set GITHUB_TOKEN in the Vercel project environment with read access to this repository.";
-          throw new Error(`Unable to clone ${repo}. ${accessHint}`, { cause: error });
-        }
-      }
+    for (const { slug, sourceDir, repo } of WEBSITE_REPOS) {
+      const source = resolveRepositorySource({ slug, sourceDir, repo }, temporaryRoot);
 
       fs.cpSync(source, path.join(OUT, slug), {
         recursive: true,

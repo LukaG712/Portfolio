@@ -18,13 +18,6 @@
     { "source": "/portfolio/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/", "destination": "https://landing-page-gosseye.vercel.app/" },
-    { "source": "/styles.css", "destination": "https://landing-page-gosseye.vercel.app/styles.css" },
-    { "source": "/CV_Luka_Gosseye.pdf", "destination": "https://landing-page-gosseye.vercel.app/CV_Luka_Gosseye.pdf" },
-    { "source": "/gosseye/:path*", "destination": "https://gosseye-gosseye.vercel.app/:path*" },
-    { "source": "/theorie/:path*", "destination": "https://theorie-rijbewijs.vercel.app/:path*" },
-    { "source": "/assets/:path*", "destination": "https://theorie-rijbewijs.vercel.app/assets/:path*" },
-    { "source": "/manifest.webmanifest", "destination": "https://theorie-rijbewijs.vercel.app/manifest.webmanifest" },
     { "source": "/portfolio/api/:path*", "destination": "/api/:path*" },
     { "source": "/pink-asphalt", "destination": "/pink-asphalt/index.html" },
     { "source": "/pink-asphalt/:path*", "destination": "/pink-asphalt/index.html" },
