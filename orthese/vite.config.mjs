@@ -13,8 +13,14 @@ export default defineConfig(({ mode }) => {
     root,
     base: "./",
     define: {
+      "import.meta.env.NEXT_PUBLIC_STORAGE_SUPABASE_URL": JSON.stringify(
+        env.NEXT_PUBLIC_STORAGE_SUPABASE_URL ?? ""
+      ),
       "import.meta.env.NEXT_PUBLIC_SUPABASE_URL": JSON.stringify(env.NEXT_PUBLIC_SUPABASE_URL ?? ""),
       "import.meta.env.SUPABASE_URL": JSON.stringify(env.SUPABASE_URL ?? ""),
+      "import.meta.env.NEXT_PUBLIC_STORAGE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
+        env.NEXT_PUBLIC_STORAGE_SUPABASE_PUBLISHABLE_KEY ?? ""
+      ),
       "import.meta.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
         env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? ""
       )
