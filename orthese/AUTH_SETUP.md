@@ -5,7 +5,7 @@ The website's account page uses Supabase Auth email one-time links. It creates a
 ## Configure Supabase
 
 1. Create a Supabase project and enable email authentication.
-2. With the Vercel Supabase Marketplace integration, provide `SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; the Vite config explicitly exposes only these two public values to the browser build. Existing deployments may continue using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. For local builds, use either pair in an ignored `.env` file under `orthese/`.
+2. With the Vercel Supabase Marketplace integration, provide `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; the Vite config explicitly exposes these public values to the browser build. `SUPABASE_URL` is also supported for the project URL, and `VITE_SUPABASE_ANON_KEY` remains supported for the publishable key. For local builds, use either URL name and either key name in an ignored `.env` file under `orthese/`.
 3. In Supabase Auth URL configuration, allow the production callback `https://gosseye.dev/portfolio/orthese/auth/callback/` and both local Vite callbacks: `http://127.0.0.1:5173/auth/callback/` and `http://localhost:5173/auth/callback/`.
 4. Set the Supabase Site URL to the deployed website origin. Test email delivery, email confirmation, and the callback on the deployed site before announcing account availability.
 
