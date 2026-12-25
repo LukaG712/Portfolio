@@ -10,18 +10,18 @@
   },
   "redirects": [
     { "source": "/portfolio", "destination": "/portfolio/", "permanent": true },
-    { "source": "/orthese", "destination": "/orthese/", "permanent": true },
+    { "source": "/gosseye", "destination": "/gosseye/", "permanent": true },
+    { "source": "/orthese", "destination": "/gosseye/", "permanent": true },
+    { "source": "/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true },
     { "source": "/theorie", "destination": "/theorie/", "permanent": true },
-    { "source": "/gosseye", "destination": "/orthese/", "permanent": true },
-    { "source": "/gosseye/:path*", "destination": "/orthese/:path*", "permanent": true },
-    { "source": "/portfolio/orthese", "destination": "/orthese/", "permanent": true },
-    { "source": "/portfolio/orthese/:path*", "destination": "/orthese/:path*", "permanent": true }
+    { "source": "/portfolio/orthese", "destination": "/gosseye/", "permanent": true },
+    { "source": "/portfolio/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "https://landing-page-gosseye.vercel.app/" },
     { "source": "/styles.css", "destination": "https://landing-page-gosseye.vercel.app/styles.css" },
     { "source": "/CV_Luka_Gosseye.pdf", "destination": "https://landing-page-gosseye.vercel.app/CV_Luka_Gosseye.pdf" },
-    { "source": "/orthese/:path*", "destination": "https://gosseye-gosseye.vercel.app/:path*" },
+    { "source": "/gosseye/:path*", "destination": "https://gosseye-gosseye.vercel.app/:path*" },
     { "source": "/theorie/:path*", "destination": "https://theorie-rijbewijs.vercel.app/:path*" },
     { "source": "/assets/:path*", "destination": "https://theorie-rijbewijs.vercel.app/assets/:path*" },
     { "source": "/manifest.webmanifest", "destination": "https://theorie-rijbewijs.vercel.app/manifest.webmanifest" },

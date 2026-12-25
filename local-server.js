@@ -308,14 +308,9 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (pathname === "/gosseye") {
-    pathname = "/orthese/";
-  } else if (pathname.startsWith("/gosseye/")) {
-    pathname = pathname.replace("/gosseye/", "/orthese/");
-  }
-
-  if (pathname === "/orthese" || pathname.startsWith("/orthese/")) {
-    const target = new URL(`${pathname}${reqUrl.search}`, "https://gosseye.dev");
+  if (["/gosseye", "/orthese"].includes(pathname) || pathname.startsWith("/gosseye/") || pathname.startsWith("/orthese/")) {
+    const canonicalPath = pathname.replace(/^\/orthese(?=\/|$)/, "/gosseye");
+    const target = new URL(`${canonicalPath}${reqUrl.search}`, "https://gosseye.dev");
     res.writeHead(302, { Location: target.href });
     res.end();
     return;
