@@ -182,7 +182,18 @@ async function buildSite() {
         filter: (source) => {
           if (dir !== "orthese") return true;
           const relative = path.relative(srcDir, source);
-          const excluded = ["src", "link-preview-demo", "vite.config.mjs", "tsconfig.json"];
+          const excluded = [
+            "src",
+            "link-preview-demo",
+            "vite.config.mjs",
+            "tsconfig.json",
+            "package.json",
+            "package-lock.json",
+            "build-standalone.mjs",
+            "dist",
+            "node_modules",
+            ".standalone-build"
+          ];
           return !excluded.some((item) => relative === item || relative.startsWith(`${item}${path.sep}`));
         }
       });

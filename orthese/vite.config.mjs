@@ -32,7 +32,9 @@ export default defineConfig(({ mode }) => {
       }
     },
     build: {
-      outDir: resolve(root, "../.orthese-build"),
+      outDir: process.env.GOSSEYE_STANDALONE === "1"
+        ? resolve(root, ".standalone-build")
+        : resolve(root, "../.orthese-build"),
       emptyOutDir: true,
       rollupOptions: {
         input: {
