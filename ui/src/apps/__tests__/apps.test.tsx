@@ -1,29 +1,38 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { EventsApp } from "../events/EventsApp";
-import { PulseApp } from "../pulse/PulseApp";
+import { RunwayApp } from "../runway/RunwayApp";
+import { TraceApp } from "../trace/TraceApp";
 
 describe("@gosseye/ui showcase apps", () => {
-  it("PulseApp renders pipeline board, switches to DataTable, and opens candidate inspector", async () => {
+  it("RunwayApp switches scenario presets, opens Add Hire dialog, and renders 24-month ledger", async () => {
     const user = userEvent.setup();
-    render(<PulseApp />);
+    render(<RunwayApp />);
 
-    expect(screen.getByText("Luka Gosseye")).toBeInTheDocument();
-    await user.click(screen.getByRole("radio", { name: "Data Table" }));
+    expect(screen.getByRole("img", { name: /24-month cash balance/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Default Alive" }));
+    expect(screen.getByText("Default Alive ∞")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "+ Add Hire" }));
+    expect(screen.getByRole("dialog", { name: "Add Planned Hire" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    await user.click(screen.getByRole("tab", { name: /24-Month Ledger/i }));
     expect(screen.getByRole("table")).toBeInTheDocument();
-
-    const inspectButtons = screen.getAllByRole("button", { name: "Inspect" });
-    await user.click(inspectButtons[0]);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
-  it("EventsApp filters events and opens Ticket Bag drawer", async () => {
+  it("TraceApp filters spans, inspects payloads, and compares runs", async () => {
     const user = userEvent.setup();
-    render(<EventsApp />);
+    render(<TraceApp />);
 
-    expect(screen.getByText("Antwerp Frontend Systems Meetup")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Open Ticket Bag/i }));
-    expect(screen.getByRole("dialog", { name: "Ticket Bag" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /pii\.redact_input/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "LLM" }));
+    expect(screen.queryByRole("button", { name: /pii\.redact_input/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /llm\.draft_reply/i }));
+    expect(screen.getByText(/claude-3-7-sonnet/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Compare Runs" }));
+    expect(screen.getByText(/Latency Delta/i)).toBeInTheDocument();
   });
 });

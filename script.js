@@ -2165,14 +2165,14 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
       appendTermLine(
         isNl
           ? [
-              "01. gosseye/ui   [LIVE] https://gosseye.dev/ui/     38 React + TS componenten",
-              "02. Pulse        [LIVE] https://gosseye.dev/pulse/  Recruitment pipeline op @gosseye/ui",
-              "03. EventsGrid   [LIVE] https://gosseye.dev/events/ Evenementen & tickets op @gosseye/ui"
+              "01. gosseye/ui   [LIVE] https://gosseye.dev/ui/      36 React + TS componenten",
+              "02. Runway       [LIVE] https://gosseye.dev/runway/  Burn-rate & scenariosimulator",
+              "03. Trace        [LIVE] https://gosseye.dev/trace/   AI agent waterfall inspector"
             ].join("\n")
           : [
-              "01. gosseye/ui   [LIVE] https://gosseye.dev/ui/     38 React + TS components",
-              "02. Pulse        [LIVE] https://gosseye.dev/pulse/  Hiring pipeline on @gosseye/ui",
-              "03. EventsGrid   [LIVE] https://gosseye.dev/events/ Event discovery on @gosseye/ui"
+              "01. gosseye/ui   [LIVE] https://gosseye.dev/ui/      36 React + TS components",
+              "02. Runway       [LIVE] https://gosseye.dev/runway/  Startup burn-rate simulator",
+              "03. Trace        [LIVE] https://gosseye.dev/trace/   AI agent waterfall inspector"
             ].join("\n")
       );
       return;

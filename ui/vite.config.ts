@@ -10,8 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         ui: path.resolve(__dirname, "index.html"),
-        pulse: path.resolve(__dirname, "pulse/index.html"),
-        events: path.resolve(__dirname, "events/index.html")
+        runway: path.resolve(__dirname, "runway/index.html"),
+        trace: path.resolve(__dirname, "trace/index.html")
       }
     }
   },

@@ -1,9 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { EventsApp } from "./EventsApp";
+import { TraceApp } from "./TraceApp";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <EventsApp />
+    <TraceApp />
   </StrictMode>
 );

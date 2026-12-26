@@ -90,7 +90,7 @@ async function buildLocalUiSite(temporaryRoot) {
   }
   fs.cpSync(appOutput, path.join(OUT, "ui"), { recursive: true });
 
-  for (const appSlug of ["pulse", "events"]) {
+  for (const appSlug of ["runway", "trace"]) {
     const appHtml = path.join(appOutput, appSlug, "index.html");
     if (!fs.existsSync(appHtml)) {
       throw new Error(`The ${appSlug} build did not produce dist/${appSlug}/index.html.`);
