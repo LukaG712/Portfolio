@@ -2130,8 +2130,8 @@
     if (cmd === "help" || cmd === "ls") {
       appendTermLine(
         isNl
-          ? "Beschikbare commando's: gosseye · projects · cv · stack · contact · clear (legacy alias: orthese)"
-          : "Available commands: gosseye · projects · cv · stack · contact · clear (legacy alias: orthese)"
+          ? "Beschikbare commando's: projects · cv · stack · contact · clear"
+          : "Available commands: projects · cv · stack · contact · clear"
       );
       return;
     }

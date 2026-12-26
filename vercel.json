@@ -10,20 +10,22 @@
   },
   "redirects": [
     { "source": "/portfolio", "destination": "/portfolio/", "permanent": true },
-    { "source": "/gosseye", "destination": "/gosseye/", "permanent": true },
-    { "source": "/orthese", "destination": "/gosseye/", "permanent": true },
-    { "source": "/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true },
     { "source": "/theorie", "destination": "/theorie/", "permanent": true },
-    { "source": "/portfolio/orthese", "destination": "/gosseye/", "permanent": true },
-    { "source": "/portfolio/orthese/:path*", "destination": "/gosseye/:path*", "permanent": true }
+    { "source": "/ui", "destination": "/ui/", "permanent": true },
+    { "source": "/gosseye", "destination": "/portfolio/", "permanent": false },
+    { "source": "/gosseye/:path*", "destination": "/portfolio/", "permanent": false },
+    { "source": "/orthese", "destination": "/portfolio/", "permanent": false },
+    { "source": "/orthese/:path*", "destination": "/portfolio/", "permanent": false },
+    { "source": "/portfolio/orthese", "destination": "/portfolio/", "permanent": false },
+    { "source": "/portfolio/orthese/:path*", "destination": "/portfolio/", "permanent": false },
+    { "source": "/kraftwerk", "destination": "/portfolio/", "permanent": false },
+    { "source": "/kraftwerk/:path*", "destination": "/portfolio/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/portfolio/api/:path*", "destination": "/api/:path*" },
     { "source": "/pink-asphalt", "destination": "/pink-asphalt/index.html" },
     { "source": "/pink-asphalt/:path*", "destination": "/pink-asphalt/index.html" },
     { "source": "/everything", "destination": "/everything/index.html" },
-    { "source": "/everything/:path*", "destination": "/everything/index.html" },
-    { "source": "/kraftwerk", "destination": "/kraftwerk/index.html" },
-    { "source": "/kraftwerk/:path*", "destination": "/kraftwerk/index.html" }
+    { "source": "/everything/:path*", "destination": "/everything/index.html" }
   ]
 }

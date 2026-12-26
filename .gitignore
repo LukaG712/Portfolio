@@ -1,5 +1,7 @@
 node_modules/
 site/
+ui/node_modules/
+ui/dist/
 .orthese-build/
 orthese/node_modules/
 orthese/dist/

@@ -5,10 +5,10 @@
   "description": "Architectural bilingual portfolio & CV dossier for Luka Gosseye",
   "scripts": {
     "start": "node local-server.js",
-    "build": "node build-static.js"
+    "build": "node build-static.js",
+    "screenshots": "node scripts/capture-screenshots.js"
   },
-  "dependencies": {
-    "@sparticuz/chromium": "158.0.1",
+  "devDependencies": {
     "playwright-core": "1.66.1",
     "sharp": "0.35.6"
   },

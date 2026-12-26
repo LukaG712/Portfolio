@@ -1,11 +1,6 @@
-const crypto = require("crypto");
 const fs = require("fs");
-const http = require("http");
 const path = require("path");
 const { execFileSync } = require("child_process");
-const lambdaChromium = require("@sparticuz/chromium").default;
-const { chromium: playwrightChromium } = require("playwright-core");
-const sharp = require("sharp");
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, "site");
@@ -23,141 +18,13 @@ if (githubToken) {
 }
 
 const WEBSITE_REPOS = [
-  { slug: "pink-asphalt", sourceDir: "pink-asphalt", repo: "https://github.com/LukaG712/Pink-Asphalt.git", screenshot: "pink-asphalt.webp", requiresToken: true },
-  { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git", screenshot: "everything.webp", requiresToken: true },
-  { slug: "kraftwerk", sourceDir: "kraftwerk-labs", repo: "https://github.com/LukaG712/KraftwerkLabs.git", screenshot: "kraftwerk-labs.webp", requiresToken: true }
+  { slug: "pink-asphalt", sourceDir: "pink-asphalt", repo: "https://github.com/LukaG712/PinkAsphalt.git", requiresToken: true },
+  { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git", requiresToken: true }
 ];
+
 const EMBEDDED_SITE_REPOS = [
-  { slug: "gosseye", sourceDir: "gosseye", repo: "https://github.com/LukaG712/GosseyeSite.git", requiresToken: true },
   { slug: "theorie", sourceDir: "theorie", repo: "https://github.com/LukaG712/theorie.git", requiresToken: false }
 ];
-
-const CONTENT_TYPES = {
-  ".avif": "image/avif",
-  ".css": "text/css; charset=utf-8",
-  ".gif": "image/gif",
-  ".html": "text/html; charset=utf-8",
-  ".ico": "image/x-icon",
-  ".jpeg": "image/jpeg",
-  ".jpg": "image/jpeg",
-  ".js": "application/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".mjs": "application/javascript; charset=utf-8",
-  ".mp4": "video/mp4",
-  ".otf": "font/otf",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".ttf": "font/ttf",
-  ".webmanifest": "application/manifest+json",
-  ".webm": "video/webm",
-  ".webp": "image/webp",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2"
-};
-
-async function captureWebsiteScreenshots() {
-  const screenshotVersions = new Map();
-  const server = http.createServer(async (request, response) => {
-    let filePath;
-    try {
-      const pathname = decodeURIComponent(new URL(request.url, "http://127.0.0.1").pathname);
-      filePath = path.resolve(OUT, `.${pathname}`);
-      if (filePath !== OUT && !filePath.startsWith(`${OUT}${path.sep}`)) {
-        response.writeHead(403);
-        response.end("Forbidden");
-        return;
-      }
-
-      let stats = await fs.promises.stat(filePath);
-      if (stats.isDirectory()) {
-        filePath = path.join(filePath, "index.html");
-        stats = await fs.promises.stat(filePath);
-      }
-      if (!stats.isFile()) throw new Error("Not a file");
-    } catch {
-      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      response.end("Not Found");
-      return;
-    }
-
-    response.writeHead(200, {
-      "Content-Type": CONTENT_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-store"
-    });
-    fs.createReadStream(filePath).pipe(response);
-  });
-
-  let browser;
-  try {
-    await new Promise((resolve, reject) => {
-      server.once("error", reject);
-      server.listen(0, "127.0.0.1", resolve);
-    });
-
-    lambdaChromium.setGraphicsMode = false;
-    browser = await playwrightChromium.launch({
-      args: lambdaChromium.args,
-      executablePath: await lambdaChromium.executablePath(),
-      headless: true
-    });
-
-    const port = server.address().port;
-    const screenshotDir = path.join(PORTFOLIO_OUT, "images", "websites");
-    await fs.promises.mkdir(screenshotDir, { recursive: true });
-    for (const { slug, screenshot } of WEBSITE_REPOS) {
-      const page = await browser.newPage({
-        viewport: { width: 1440, height: 900 },
-        deviceScaleFactor: 1,
-        reducedMotion: "reduce"
-      });
-      try {
-        await page.goto(`http://127.0.0.1:${port}/${slug}/`, {
-          waitUntil: "domcontentloaded",
-          timeout: 45000
-        });
-        await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {});
-        await page.evaluate(async () => {
-          const visibleImages = Array.from(document.images).filter((image) => {
-            const bounds = image.getBoundingClientRect();
-            return bounds.bottom > 0 && bounds.top < window.innerHeight;
-          });
-          const ready = Promise.all([
-            document.fonts.ready,
-            ...visibleImages.map((image) => image.decode().catch(() => {}))
-          ]);
-          await Promise.race([ready, new Promise((resolve) => window.setTimeout(resolve, 3000))]);
-        });
-        await page.waitForTimeout(250);
-        const screenshotBuffer = await page.screenshot({ type: "png", animations: "disabled" });
-        const imageBuffer = await sharp(screenshotBuffer)
-          .webp({ quality: 82 })
-          .toBuffer();
-        await fs.promises.writeFile(path.join(screenshotDir, screenshot), imageBuffer);
-        screenshotVersions.set(screenshot, crypto.createHash("sha256").update(imageBuffer).digest("hex").slice(0, 12));
-        console.log(`Generated ${screenshot} from the latest ${slug} build`);
-      } finally {
-        await page.close();
-      }
-    }
-
-    const indexPath = path.join(PORTFOLIO_OUT, "index.html");
-    let indexHtml = await fs.promises.readFile(indexPath, "utf8");
-    for (const { screenshot } of WEBSITE_REPOS) {
-      const source = `src="./images/websites/${screenshot}"`;
-      if (!indexHtml.includes(source)) throw new Error(`Missing preview image reference for ${screenshot}`);
-      const versionedSource = `src="./images/websites/${screenshot}?v=${screenshotVersions.get(screenshot)}"`;
-      indexHtml = indexHtml.replace(source, versionedSource);
-    }
-    await fs.promises.writeFile(indexPath, indexHtml);
-  } finally {
-    if (browser) await browser.close();
-    if (server.listening) {
-      await new Promise((resolve, reject) => {
-        server.close((error) => error ? reject(error) : resolve());
-      });
-    }
-  }
-}
 
 function resolveRepositorySource({ slug, sourceDir, repo, requiresToken = false }, temporaryRoot) {
   const localSource = path.resolve(ROOT, "..", sourceDir);
@@ -189,8 +56,10 @@ async function buildEmbeddedSites(temporaryRoot) {
       )
     });
 
-    execFileSync("npm", ["ci", "--include=dev"], { cwd: buildRoot, stdio: "inherit" });
-    execFileSync("npm", ["run", "build"], { cwd: buildRoot, stdio: "inherit" });
+    const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
+    const npmOptions = { cwd: buildRoot, stdio: "inherit", shell: process.platform === "win32" };
+    execFileSync(npmCommand, ["ci", "--include=dev"], npmOptions);
+    execFileSync(npmCommand, ["run", "build"], npmOptions);
 
     const appOutput = path.join(buildRoot, "dist");
     if (!fs.existsSync(path.join(appOutput, "index.html"))) {
@@ -198,6 +67,33 @@ async function buildEmbeddedSites(temporaryRoot) {
     }
     fs.cpSync(appOutput, path.join(OUT, app.slug), { recursive: true });
   }
+}
+
+async function buildLocalUiSite(temporaryRoot) {
+  const uiSource = path.join(ROOT, "ui");
+  if (!fs.existsSync(path.join(uiSource, "package.json"))) {
+    throw new Error("Missing local ./ui package.");
+  }
+  const buildRoot = path.join(temporaryRoot, "ui-build");
+  fs.cpSync(uiSource, buildRoot, {
+    recursive: true,
+    filter: (file) =>
+      !path
+        .relative(uiSource, file)
+        .split(path.sep)
+        .some((part) => ["node_modules", "dist"].includes(part) || part.startsWith(".env"))
+  });
+
+  const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
+  const npmOptions = { cwd: buildRoot, stdio: "inherit", shell: process.platform === "win32" };
+  execFileSync(npmCommand, ["ci", "--include=dev"], npmOptions);
+  execFileSync(npmCommand, ["run", "build"], npmOptions);
+
+  const appOutput = path.join(buildRoot, "dist");
+  if (!fs.existsSync(path.join(appOutput, "index.html"))) {
+    throw new Error("The ui build did not produce dist/index.html.");
+  }
+  fs.cpSync(appOutput, path.join(OUT, "ui"), { recursive: true });
 }
 
 async function buildSite() {
@@ -224,18 +120,17 @@ async function buildSite() {
   const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
 
   try {
+    await buildLocalUiSite(temporaryRoot);
     await buildEmbeddedSites(temporaryRoot);
 
-    for (const { slug, sourceDir, repo } of WEBSITE_REPOS) {
-      const source = resolveRepositorySource({ slug, sourceDir, repo }, temporaryRoot);
+    for (const { slug, sourceDir, repo, requiresToken } of WEBSITE_REPOS) {
+      const source = resolveRepositorySource({ slug, sourceDir, repo, requiresToken }, temporaryRoot);
 
       fs.cpSync(source, path.join(OUT, slug), {
         recursive: true,
         filter: (file) => !path.relative(source, file).split(path.sep).some((part) => [".git", "node_modules", ".vercel"].includes(part))
       });
     }
-
-    await captureWebsiteScreenshots();
   } finally {
     fs.rmSync(temporaryRoot, { recursive: true, force: true });
   }
