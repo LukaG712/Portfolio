@@ -1,0 +1,92 @@
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function parseBody(body) {
+  if (!body) return {};
+  if (typeof body === "string") {
+    try {
+      return JSON.parse(body);
+    } catch {
+      return {};
+    }
+  }
+  return typeof body === "object" ? body : {};
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const payload = parseBody(req.body);
+
+  // Silent honeypot for bots
+  if (typeof payload.website === "string" && payload.website.trim().length > 0) {
+    return res.status(200).json({ ok: true });
+  }
+
+  const name = typeof payload.name === "string" ? payload.name.trim() : "";
+  const email = typeof payload.email === "string" ? payload.email.trim() : "";
+  const subject = typeof payload.subject === "string" ? payload.subject.trim() : "";
+  const message = typeof payload.message === "string" ? payload.message.trim() : "";
+
+  if (!name || name.length > 120) {
+    return res.status(400).json({ error: "Please enter a valid name (1-120 characters)." });
+  }
+  if (!email || email.length > 200 || !EMAIL_RE.test(email)) {
+    return res.status(400).json({ error: "Please enter a valid email address." });
+  }
+  if (subject.length > 120) {
+    return res.status(400).json({ error: "Subject must be 120 characters or fewer." });
+  }
+  if (!message || message.length > 2000) {
+    return res.status(400).json({ error: "Please enter a message (1-2000 characters)." });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({ error: "Email service not configured yet." });
+  }
+
+  const fromAddress =
+    process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+  const toAddress = process.env.CONTACT_TO_EMAIL || "gosseyeluka@gmail.com";
+  const finalSubject = `[gosseye.dev] ${subject || "Portfolio message"}`;
+  const textBody = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    subject ? `Subject: ${subject}` : null,
+    "",
+    message
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
+
+  try {
+    const resendRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: fromAddress,
+        to: [toAddress],
+        reply_to: email,
+        subject: finalSubject,
+        text: textBody
+      })
+    });
+
+    const data = await resendRes.json().catch(() => ({}));
+    if (!resendRes.ok) {
+      return res.status(502).json({
+        error: data?.message || "Unable to send email via Resend."
+      });
+    }
+
+    return res.status(200).json({ ok: true, id: data?.id || null });
+  } catch {
+    return res.status(502).json({ error: "Network error contacting email provider." });
+  }
+};

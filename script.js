@@ -2257,25 +2257,59 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
   }
 
   if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const isNl = htmlEl.lang === "nl";
       playUiSound("toggle");
-      const formData = new FormData(contactForm);
-      const name = formData.get("name");
-      const email = formData.get("email");
-      const subject = formData.get("subject") || (isNl ? "Bericht via portfolio" : "Portfolio message");
-      const message = formData.get("message");
-      const body = `${isNl ? "Naam" : "Name"}: ${name}\n${isNl ? "E-mail" : "Email"}: ${email}\n\n${message}`;
-      window.location.href = `mailto:gosseyeluka@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      if (formFeedback) {
-        formFeedback.hidden = false;
-        formFeedback.textContent = isNl
-          ? "Je e-mailapp opent met een vooraf ingevuld bericht. Werkt dat niet? Mail rechtstreeks naar gosseyeluka@gmail.com."
-          : "Your email app should open with a prefilled message. If it doesn’t, email gosseyeluka@gmail.com directly.";
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const btnLabel = submitBtn?.querySelector(".btn-label");
+      const originalLabel = btnLabel ? btnLabel.textContent : "";
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = isNl ? "VERSTUREN..." : "SENDING...";
+
+      const formData = new FormData(contactForm);
+      const payload = {
+        name: String(formData.get("name") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        subject: String(formData.get("subject") || "").trim(),
+        message: String(formData.get("message") || "").trim(),
+        website: String(formData.get("website") || "").trim()
+      };
+
+      try {
+        const res = await fetch("/portfolio/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+
+        contactForm.reset();
+        if (charCounter) charCounter.textContent = "0 / 2000";
+        if (formFeedback) {
+          formFeedback.hidden = false;
+          formFeedback.textContent = isNl
+            ? "Bericht verzonden! Ik reageer meestal binnen 24 uur."
+            : "Message sent! I typically reply within 24 hours.";
+        }
+        showToast(isNl ? "Bericht verzonden" : "Message sent");
+      } catch (err) {
+        if (formFeedback) {
+          formFeedback.hidden = false;
+          formFeedback.textContent = isNl
+            ? `Verzenden mislukt (${err.message}). Mail rechtstreeks naar gosseyeluka@gmail.com.`
+            : `Could not send (${err.message}). Please email gosseyeluka@gmail.com directly.`;
+        }
+        showToast(isNl ? "Verzenden mislukt" : "Send failed");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel && originalLabel) btnLabel.textContent = originalLabel;
       }
-      showToast(isNl ? "E-mailconcept voorbereid" : "Email draft prepared");
     });
   }
 
