@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
   }
 
   const fromAddress =
-    process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+    process.env.CONTACT_FROM_EMAIL || "Luka Gosseye <contact@gosseye.dev>";
   const toAddress = process.env.CONTACT_TO_EMAIL || "gosseyeluka@gmail.com";
   const finalSubject = `[gosseye.dev] ${subject || "Portfolio message"}`;
   const textBody = [
