@@ -4,6 +4,12 @@
   "homepage": "https://gosseye.dev/ui/?lib=base",
   "items": [
     {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "gosseye/ui Theme Tokens",
+      "description": "Dark/light monochrome --ui-* CSS variables and Tailwind v4 @theme inline mapping."
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "cn utility",
@@ -17,6 +23,15 @@
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
+      ]
+    },
+    {
+      "name": "base-alert-dialog",
+      "type": "registry:ui",
+      "title": "BaseAlertDialog",
+      "description": "BaseAlertDialog component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
       ]
     },
     {
@@ -50,6 +65,45 @@
       ]
     },
     {
+      "name": "base-combobox",
+      "type": "registry:ui",
+      "title": "BaseCombobox",
+      "description": "BaseCombobox component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "base-command-palette",
+      "type": "registry:ui",
+      "title": "BaseCommandPalette",
+      "description": "BaseCommandPalette component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "base-context-menu",
+      "type": "registry:ui",
+      "title": "BaseContextMenu",
+      "description": "BaseContextMenu component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-data-table",
+      "type": "registry:ui",
+      "title": "BaseDataTable",
+      "description": "BaseDataTable component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ]
+    },
+    {
       "name": "base-dialog",
       "type": "registry:ui",
       "title": "BaseDialog",
@@ -57,6 +111,25 @@
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
+      ]
+    },
+    {
+      "name": "base-drawer",
+      "type": "registry:ui",
+      "title": "BaseDrawer",
+      "description": "BaseDrawer component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "base-field",
+      "type": "registry:ui",
+      "title": "BaseField",
+      "description": "BaseField component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
       ]
     },
     {
@@ -89,10 +162,55 @@
       ]
     },
     {
+      "name": "base-otp-field",
+      "type": "registry:ui",
+      "title": "BaseOtpField",
+      "description": "BaseOtpField component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
       "name": "base-popover",
       "type": "registry:ui",
       "title": "BasePopover",
       "description": "BasePopover component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-preview-card",
+      "type": "registry:ui",
+      "title": "BasePreviewCard",
+      "description": "BasePreviewCard component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-progress",
+      "type": "registry:ui",
+      "title": "BaseProgress",
+      "description": "BaseProgress component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-radio-group",
+      "type": "registry:ui",
+      "title": "BaseRadioGroup",
+      "description": "BaseRadioGroup component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-scroll-area",
+      "type": "registry:ui",
+      "title": "BaseScrollArea",
+      "description": "BaseScrollArea component powered by Base UI and Tailwind CSS.",
       "dependencies": [
         "@base-ui/react"
       ]
@@ -105,6 +223,15 @@
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
+      ]
+    },
+    {
+      "name": "base-slider",
+      "type": "registry:ui",
+      "title": "BaseSlider",
+      "description": "BaseSlider component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
       ]
     },
     {
@@ -121,6 +248,25 @@
       "type": "registry:ui",
       "title": "BaseTabs",
       "description": "BaseTabs component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-toast",
+      "type": "registry:ui",
+      "title": "BaseToast",
+      "description": "BaseToast component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "base-toggle-group",
+      "type": "registry:ui",
+      "title": "BaseToggleGroup",
+      "description": "BaseToggleGroup component powered by Base UI and Tailwind CSS.",
       "dependencies": [
         "@base-ui/react"
       ]

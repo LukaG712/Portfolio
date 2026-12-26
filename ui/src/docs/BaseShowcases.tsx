@@ -12,9 +12,11 @@ import {
   BaseSelect,
   BaseSwitch,
   BaseTabs,
+  BaseToastProvider,
   BaseTooltip,
   BaseTooltipProvider
 } from "../base-lib";
+import { BaseShowcasesExtra } from "./BaseShowcasesExtra";
 import { ComponentDoc } from "./ComponentDoc";
 
 function RegistryCliHint({ item }: { item: string }) {
@@ -48,8 +50,9 @@ export function BaseShowcases() {
   const [cpuLoad, setCpuLoad] = useState(64);
 
   return (
-    <BaseTooltipProvider>
-      <div className="bui-scope">
+    <BaseToastProvider>
+      <BaseTooltipProvider>
+        <div className="bui-scope">
         {/* OVERLAYS & MENUS */}
         <ComponentDoc
           id="base-dialog"
@@ -563,7 +566,10 @@ export function BaseShowcases() {
           </div>
           <RegistryCliHint item="base-meter" />
         </ComponentDoc>
+
+        <BaseShowcasesExtra />
       </div>
     </BaseTooltipProvider>
+  </BaseToastProvider>
   );
 }

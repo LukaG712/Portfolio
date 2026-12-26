@@ -4,19 +4,35 @@ import { describe, expect, it, vi } from "vitest";
 import App from "../../App";
 import {
   BaseAccordion,
+  BaseAlertDialog,
   BaseButton,
   BaseCheckbox,
   BaseCollapsible,
+  BaseCombobox,
+  BaseCommandPalette,
+  BaseContextMenu,
+  BaseDataTable,
   BaseDialog,
+  BaseDrawer,
+  BaseField,
   BaseMenu,
   BaseMeter,
   BaseNumberField,
+  BaseOtpField,
   BasePopover,
+  BasePreviewCard,
+  BaseProgress,
+  BaseRadioGroup,
+  BaseScrollArea,
   BaseSelect,
+  BaseSlider,
   BaseSwitch,
   BaseTabs,
+  BaseToastProvider,
+  BaseToggleGroup,
   BaseTooltip,
-  BaseTooltipProvider
+  BaseTooltipProvider,
+  useBaseToast
 } from "../index";
 
 describe("@gosseye/ui-base components", () => {
@@ -215,10 +231,169 @@ describe("@gosseye/ui-base components", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Base UI (13)" }));
+    await user.click(screen.getByRole("button", { name: "Base UI (28)" }));
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Core (36)" }));
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
+  });
+
+  it("BaseAlertDialog and BaseDrawer open and dismiss", async () => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn();
+
+    render(
+      <>
+        <BaseAlertDialog
+          trigger="Revoke"
+          title="Revoke Key?"
+          description="Irreversible action."
+          confirmLabel="Confirm Revoke"
+          onConfirm={onConfirm}
+        />
+        <BaseDrawer trigger="Open Sheet" title="Inspector">
+          <p>Drawer body</p>
+        </BaseDrawer>
+      </>
+    );
+
+    await user.click(screen.getByRole("button", { name: "Revoke" }));
+    expect(screen.getByRole("alertdialog", { name: "Revoke Key?" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Confirm Revoke" }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole("button", { name: "Open Sheet" }));
+    expect(screen.getByText("Drawer body")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close drawer" }));
+  });
+
+  it("BaseContextMenu and BasePreviewCard render targets", () => {
+    render(
+      <>
+        <BaseContextMenu items={[{ id: "copy", label: "Copy" }]}>
+          <div>Context target</div>
+        </BaseContextMenu>
+        <BasePreviewCard trigger="Preview Link">
+          <span>Preview body</span>
+        </BasePreviewCard>
+      </>
+    );
+    expect(screen.getByText("Context target")).toBeInTheDocument();
+    expect(screen.getByText("Preview Link")).toBeInTheDocument();
+  });
+
+  it("BaseCombobox, BaseField, BaseOtpField, BaseRadioGroup, BaseSlider, and BaseToggleGroup work", async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
+    const onRadio = vi.fn();
+
+    render(
+      <>
+        <BaseCombobox
+          label="Framework"
+          options={[
+            { value: "next", label: "Next.js" },
+            { value: "vite", label: "Vite" }
+          ]}
+        />
+        <BaseField label="Email" error="Invalid email" />
+        <BaseOtpField label="OTP" length={4} />
+        <BaseRadioGroup
+          label="Tier"
+          onValueChange={onRadio}
+          options={[
+            { value: "a", label: "Option A" },
+            { value: "b", label: "Option B" }
+          ]}
+        />
+        <BaseSlider label="Opacity" defaultValue={60} valueSuffix="%" />
+        <BaseToggleGroup
+          ariaLabel="Density"
+          onValueChange={onToggle}
+          options={[
+            { value: "compact", label: "Compact" },
+            { value: "spacious", label: "Spacious" }
+          ]}
+        />
+      </>
+    );
+
+    expect(screen.getByText("Invalid email")).toBeInTheDocument();
+    expect(screen.getAllByRole("textbox")).toHaveLength(5);
+    expect(screen.getByRole("slider")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "Option B" }));
+    expect(onRadio).toHaveBeenCalledWith("b");
+
+    await user.click(screen.getByRole("button", { name: "Spacious" }));
+    expect(onToggle).toHaveBeenCalledWith(["spacious"]);
+  });
+
+  it("BaseProgress, BaseScrollArea, and BaseToast render and trigger notifications", async () => {
+    const user = userEvent.setup();
+
+    function ToastDemo() {
+      const { toast } = useBaseToast();
+      return (
+        <BaseButton onClick={() => toast({ title: "Saved", tone: "success" })}>
+          Notify
+        </BaseButton>
+      );
+    }
+
+    render(
+      <BaseToastProvider>
+        <BaseProgress label="Upload" value={70} />
+        <BaseScrollArea>
+          <div>Scrollable item</div>
+        </BaseScrollArea>
+        <ToastDemo />
+      </BaseToastProvider>
+    );
+
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "70");
+    expect(screen.getByText("Scrollable item")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Notify" }));
+    expect(await screen.findByText("Saved")).toBeInTheDocument();
+  });
+
+  it("BaseDataTable filters/paginates and BaseCommandPalette executes commands", async () => {
+    const user = userEvent.setup();
+    const onCmd = vi.fn();
+    const onOpenChange = vi.fn();
+
+    render(
+      <>
+        <BaseDataTable
+          columns={[
+            { accessorKey: "name", header: "Name" },
+            { accessorKey: "role", header: "Role" }
+          ]}
+          data={[
+            { name: "Alpha", role: "UI" },
+            { name: "Beta", role: "Engine" },
+            { name: "Gamma", role: "Tokens" }
+          ]}
+          pageSize={2}
+        />
+        <BaseCommandPalette
+          open
+          onOpenChange={onOpenChange}
+          items={[
+            { id: "run", label: "Run Build", group: "CLI", onSelect: onCmd }
+          ]}
+        />
+      </>
+    );
+
+    expect(screen.getByText("Page 1 of 2")).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText("Filter rows..."), "Gamma");
+    expect(screen.getByText("Gamma")).toBeInTheDocument();
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument();
+
+    await user.click(screen.getByText("Run Build"));
+    expect(onCmd).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });

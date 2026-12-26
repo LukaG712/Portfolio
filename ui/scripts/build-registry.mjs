@@ -20,6 +20,8 @@ function toKebabCase(name) {
 function detectDependencies(source) {
   const deps = [];
   if (source.includes("@base-ui/react")) deps.push("@base-ui/react");
+  if (source.includes("@tanstack/react-table")) deps.push("@tanstack/react-table");
+  if (source.includes('"cmdk"') || source.includes("'cmdk'")) deps.push("cmdk");
   if (source.includes("lucide-react")) deps.push("lucide-react");
   if (source.includes("class-variance-authority")) {
     deps.push("class-variance-authority");
@@ -52,6 +54,36 @@ fs.writeFileSync(
   "utf8"
 );
 
+// 1b. Emit theme.json from src/lib/tokens.css + src/base-lib/base-theme.css
+const tokensSource = fs.readFileSync(
+  path.join(rootDir, "src", "lib", "tokens.css"),
+  "utf8"
+);
+const baseThemeSource = fs.readFileSync(
+  path.join(baseLibDir, "base-theme.css"),
+  "utf8"
+);
+const themeItem = {
+  $schema: "https://ui.shadcn.com/schema/registry-item.json",
+  name: "theme",
+  type: "registry:style",
+  title: "gosseye/ui Theme Tokens",
+  description:
+    "Dark/light monochrome --ui-* CSS variables and Tailwind v4 @theme inline mapping.",
+  files: [
+    {
+      path: "styles/gosseye-tokens.css",
+      type: "registry:style",
+      content: `${tokensSource}\n${baseThemeSource}`
+    }
+  ]
+};
+fs.writeFileSync(
+  path.join(outDir, "theme.json"),
+  JSON.stringify(themeItem, null, 2) + "\n",
+  "utf8"
+);
+
 // 2. Emit one JSON file per component in src/base-lib/components/
 const componentFiles = fs
   .readdirSync(componentsDir)
@@ -59,6 +91,12 @@ const componentFiles = fs
   .sort();
 
 const registryItems = [
+  {
+    name: "theme",
+    type: "registry:style",
+    title: themeItem.title,
+    description: themeItem.description
+  },
   {
     name: "utils",
     type: "registry:lib",
@@ -124,5 +162,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Generated shadcn registry in public/r/: ${registryItems.length} items (1 utils + ${componentFiles.length} components).`
+  `Generated shadcn registry in public/r/: ${registryItems.length} items (theme + utils + ${componentFiles.length} components).`
 );

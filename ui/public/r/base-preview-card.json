@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-preview-card",
+  "type": "registry:ui",
+  "title": "BasePreviewCard",
+  "description": "BasePreviewCard component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BasePreviewCard.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { PreviewCard } from \"@base-ui/react/preview-card\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BasePreviewCardProps {\n  trigger: ReactNode;\n  children: ReactNode;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  align?: \"start\" | \"center\" | \"end\";\n  className?: string;\n}\n\n/** Hover/focus preview card built on @base-ui/react/preview-card. */\nexport function BasePreviewCard({\n  trigger,\n  children,\n  side = \"bottom\",\n  align = \"start\",\n  className\n}: BasePreviewCardProps) {\n  return (\n    <PreviewCard.Root>\n      <PreviewCard.Trigger className=\"inline-flex items-center font-mono text-[13px] text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring cursor-pointer\">\n        {trigger}\n      </PreviewCard.Trigger>\n      <PreviewCard.Portal>\n        <PreviewCard.Positioner side={side} align={align} sideOffset={8} className=\"z-50\">\n          <PreviewCard.Popup\n            className={cn(\n              \"w-72 rounded-md border border-border-strong bg-surface-elevated p-3.5 text-sm text-foreground shadow-lg transition-all duration-150 origin-[var(--transform-origin)] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\",\n              className\n            )}\n          >\n            {children}\n          </PreviewCard.Popup>\n        </PreviewCard.Positioner>\n      </PreviewCard.Portal>\n    </PreviewCard.Root>\n  );\n}\n"
+    }
+  ]
+}

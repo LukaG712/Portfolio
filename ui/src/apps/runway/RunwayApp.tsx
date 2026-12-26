@@ -369,9 +369,10 @@ function RunwayInner() {
     <>
       <Navbar
         sticky
-        brand="Runway"
-        brandHref="/runway/"
-        statusText="Built on @gosseye/ui"
+        brand="Luka Gosseye"
+        brandHref="/"
+        brandAvatarSrc="/portfolio/images/luka-profile.webp"
+        brandAvatarAlt="Luka Gosseye"
         activeId="runway"
         items={[
           { id: "portfolio", label: "Portfolio", href: "/portfolio/" },
@@ -380,14 +381,28 @@ function RunwayInner() {
           { id: "trace", label: "Trace", href: "/trace/" }
         ]}
         actions={
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Button size="sm" variant="secondary" onClick={() => setCmdOpen(true)}>
+          <>
+            <button
+              type="button"
+              className="gui-navbar-tele-btn"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Open command palette"
+            >
               <Kbd>⌘K</Kbd>
-            </Button>
-            <Button size="sm" variant="secondary" onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}>
-              {theme === "dark" ? "DARK" : "LIGHT"}
-            </Button>
-          </div>
+            </button>
+            <button
+              type="button"
+              className="gui-navbar-tele-btn"
+              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+              aria-label="Toggle color theme"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5" />
+                <path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5Z" fill="currentColor" />
+              </svg>
+              <span>{theme === "dark" ? "DARK" : "LIGHT"}</span>
+            </button>
+          </>
         }
       />
 

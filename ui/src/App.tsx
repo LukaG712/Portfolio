@@ -89,10 +89,15 @@ const BASE_NAV_GROUPS = [
     heading: "Overlays & Menus",
     items: [
       { id: "base-dialog", label: "BaseDialog" },
+      { id: "base-alertdialog", label: "BaseAlertDialog" },
+      { id: "base-drawer", label: "BaseDrawer" },
       { id: "base-popover", label: "BasePopover" },
+      { id: "base-previewcard", label: "BasePreviewCard" },
       { id: "base-tooltip", label: "BaseTooltip" },
       { id: "base-select", label: "BaseSelect" },
-      { id: "base-menu", label: "BaseMenu" }
+      { id: "base-combobox", label: "BaseCombobox" },
+      { id: "base-menu", label: "BaseMenu" },
+      { id: "base-contextmenu", label: "BaseContextMenu" }
     ]
   },
   {
@@ -100,21 +105,38 @@ const BASE_NAV_GROUPS = [
     items: [
       { id: "base-tabs", label: "BaseTabs" },
       { id: "base-accordion", label: "BaseAccordion" },
-      { id: "base-collapsible", label: "BaseCollapsible (New)" }
+      { id: "base-collapsible", label: "BaseCollapsible" },
+      { id: "base-scrollarea", label: "BaseScrollArea" }
     ]
   },
   {
     heading: "Inputs & Controls",
     items: [
       { id: "base-button", label: "BaseButton" },
-      { id: "base-numberfield", label: "BaseNumberField (New)" },
+      { id: "base-field", label: "BaseField" },
+      { id: "base-otpfield", label: "BaseOtpField" },
+      { id: "base-numberfield", label: "BaseNumberField" },
       { id: "base-switch", label: "BaseSwitch" },
-      { id: "base-checkbox", label: "BaseCheckbox" }
+      { id: "base-checkbox", label: "BaseCheckbox" },
+      { id: "base-radiogroup", label: "BaseRadioGroup" },
+      { id: "base-slider", label: "BaseSlider" },
+      { id: "base-togglegroup", label: "BaseToggleGroup" }
     ]
   },
   {
     heading: "Feedback & Data",
-    items: [{ id: "base-meter", label: "BaseMeter (New)" }]
+    items: [
+      { id: "base-progress", label: "BaseProgress" },
+      { id: "base-meter", label: "BaseMeter" },
+      { id: "base-toast", label: "BaseToast" }
+    ]
+  },
+  {
+    heading: "Pro Engines",
+    items: [
+      { id: "base-datatable", label: "BaseDataTable" },
+      { id: "base-commandpalette", label: "BaseCommandPalette" }
+    ]
   }
 ];
 
@@ -213,7 +235,7 @@ export function App() {
               aria-pressed={activeLib === "base"}
               onClick={() => handleSwitchLib("base")}
             >
-              Base UI (13)
+              Base UI (28)
             </button>
           </div>
           <Button
@@ -253,7 +275,7 @@ export function App() {
               onChange={(e) => setNavFilter(e.target.value)}
               placeholder={
                 activeLib === "base"
-                  ? "Filter 13 Base UI components..."
+                  ? "Filter 28 Base UI components..."
                   : "Filter 36 components..."
               }
               aria-label="Filter components"
@@ -339,8 +361,8 @@ export function App() {
 
                 <div className="docs-stat-grid">
                   <div className="docs-stat">
-                    <strong>13</strong>
-                    <span>Base UI Components</span>
+                    <strong>28</strong>
+                    <span>Base UI &amp; Pro Components</span>
                   </div>
                   <div className="docs-stat">
                     <strong>MIT</strong>
@@ -351,8 +373,8 @@ export function App() {
                     <span>Token-Mapped Theme</span>
                   </div>
                   <div className="docs-stat">
-                    <strong>/ui/r/</strong>
-                    <span>shadcn Registry JSON</span>
+                    <strong>30</strong>
+                    <span>shadcn Registry Items</span>
                   </div>
                 </div>
 
@@ -361,7 +383,7 @@ export function App() {
                   <Badge tone="success" dot>
                     Registry Ready
                   </Badge>
-                  <Badge tone="neutral">3 New Primitives</Badge>
+                  <Badge tone="neutral">TanStack Table · cmdk</Badge>
                 </div>
 
                 <div className="docs-code-wrap" style={{ marginTop: 22 }}>
@@ -369,8 +391,9 @@ export function App() {
                     <span>Distribute via shadcn CLI</span>
                   </div>
                   <pre className="docs-code">
-                    <code>{`npx shadcn@latest add https://gosseye.dev/ui/r/base-dialog.json
-npx shadcn@latest add https://gosseye.dev/ui/r/base-number-field.json`}</code>
+                    <code>{`npx shadcn@latest add https://gosseye.dev/ui/r/theme.json
+npx shadcn@latest add https://gosseye.dev/ui/r/base-dialog.json
+npx shadcn@latest add https://gosseye.dev/ui/r/base-data-table.json`}</code>
                   </pre>
                 </div>
               </section>

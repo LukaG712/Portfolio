@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-otp-field",
+  "type": "registry:ui",
+  "title": "BaseOtpField",
+  "description": "BaseOtpField component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseOtpField.tsx",
+      "type": "registry:ui",
+      "content": "import { useId } from \"react\";\nimport { OTPField } from \"@base-ui/react/otp-field\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseOtpFieldProps {\n  label?: string;\n  length?: number;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  disabled?: boolean;\n  className?: string;\n}\n\n/** One-time verification code input built on @base-ui/react/otp-field. */\nexport function BaseOtpField({\n  label,\n  length = 6,\n  value,\n  defaultValue,\n  onValueChange,\n  disabled = false,\n  className\n}: BaseOtpFieldProps) {\n  const id = useId();\n\n  return (\n    <div className={cn(\"flex flex-col gap-1.5\", className)}>\n      {label && (\n        <label\n          htmlFor={id}\n          className=\"font-mono text-xs font-medium text-muted-foreground\"\n        >\n          {label}\n        </label>\n      )}\n      <OTPField.Root\n        id={id}\n        length={length}\n        value={value}\n        defaultValue={defaultValue}\n        disabled={disabled}\n        onValueChange={(nextValue) => onValueChange?.(nextValue)}\n        className=\"flex items-center gap-2\"\n      >\n        {Array.from({ length }, (_, index) => (\n          <OTPField.Input\n            key={index}\n            aria-label={`Digit ${index + 1}`}\n            className=\"size-10 rounded-sm border border-border-strong bg-surface text-center font-mono text-sm font-semibold tabular-nums text-foreground transition-colors focus-visible:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-45\"\n          />\n        ))}\n      </OTPField.Root>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

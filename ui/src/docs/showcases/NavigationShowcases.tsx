@@ -53,8 +53,8 @@ export function NavigationShowcases() {
         a11yNotes="Uses semantic <header> and <nav aria-label='Primary navigation'>, sets aria-current='page' on the active link, and manages aria-expanded + aria-controls on the mobile toggle."
         code={`<Navbar
   brand="Luka Gosseye"
+  brandAvatarSrc="/portfolio/images/luka-profile.webp"
   activeId="${activeNav}"
-  statusText="Available"
   items={[
     { id: "works", label: "Works", href: "#works" },
     { id: "ui", label: "UI Library", href: "#ui" },
@@ -63,6 +63,7 @@ export function NavigationShowcases() {
 />`}
         propsTable={[
           { name: "brand", type: "ReactNode", description: "Left-aligned brand mark or text." },
+          { name: "brandAvatarSrc", type: "string", description: "Optional monochrome circular avatar next to brand." },
           { name: "items", type: "NavItem[]", description: "Navigation items with optional click handlers." },
           { name: "activeId", type: "string", description: "Marks active link with aria-current='page'." },
           { name: "statusText", type: "string", description: "Optional live pulsing status indicator." }
@@ -71,8 +72,9 @@ export function NavigationShowcases() {
         <Navbar
           brand="Luka Gosseye"
           brandHref="#navbar"
+          brandAvatarSrc="/portfolio/images/luka-profile.webp"
+          brandAvatarAlt="Luka Gosseye"
           activeId={activeNav}
-          statusText="Antwerp"
           items={navItems}
         />
       </ComponentDoc>

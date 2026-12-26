@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-scroll-area",
+  "type": "registry:ui",
+  "title": "BaseScrollArea",
+  "description": "BaseScrollArea component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseScrollArea.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { ScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseScrollAreaProps {\n  children: ReactNode;\n  maxHeight?: number | string;\n  className?: string;\n}\n\n/** Custom-scrollbar viewport built on @base-ui/react/scroll-area. */\nexport function BaseScrollArea({\n  children,\n  maxHeight = 220,\n  className\n}: BaseScrollAreaProps) {\n  return (\n    <ScrollArea.Root\n      className={cn(\n        \"relative overflow-hidden rounded-md border border-border bg-surface\",\n        className\n      )}\n    >\n      <ScrollArea.Viewport\n        style={{ maxHeight }}\n        className=\"w-full overscroll-contain p-3.5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring\"\n      >\n        <ScrollArea.Content>{children}</ScrollArea.Content>\n      </ScrollArea.Viewport>\n      <ScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none select-none p-0.5 transition-opacity\"\n      >\n        <ScrollArea.Thumb className=\"relative flex-1 rounded-full bg-border-strong hover:bg-muted-foreground\" />\n      </ScrollArea.Scrollbar>\n    </ScrollArea.Root>\n  );\n}\n"
+    }
+  ]
+}

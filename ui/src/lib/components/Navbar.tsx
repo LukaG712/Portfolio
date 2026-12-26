@@ -12,6 +12,8 @@ export interface NavItem {
 export interface NavbarProps {
   brand: ReactNode;
   brandHref?: string;
+  brandAvatarSrc?: string;
+  brandAvatarAlt?: string;
   items: NavItem[];
   activeId?: string;
   actions?: ReactNode;
@@ -23,6 +25,8 @@ export interface NavbarProps {
 export function Navbar({
   brand,
   brandHref = "/",
+  brandAvatarSrc,
+  brandAvatarAlt = "",
   items,
   activeId,
   actions,
@@ -39,7 +43,17 @@ export function Navbar({
     >
       <div className="gui-navbar-inner">
         <a className="gui-navbar-brand" href={brandHref}>
-          {brand}
+          {brandAvatarSrc && (
+            <img
+              src={brandAvatarSrc}
+              alt={brandAvatarAlt}
+              width={18}
+              height={18}
+              decoding="async"
+              className="gui-navbar-avatar"
+            />
+          )}
+          <span>{brand}</span>
         </a>
 
         <nav className="gui-navbar-nav" aria-label="Primary navigation">

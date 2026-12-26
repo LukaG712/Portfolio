@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-slider",
+  "type": "registry:ui",
+  "title": "BaseSlider",
+  "description": "BaseSlider component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseSlider.tsx",
+      "type": "registry:ui",
+      "content": "import { Slider } from \"@base-ui/react/slider\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseSliderProps {\n  label?: string;\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  disabled?: boolean;\n  valueSuffix?: string;\n  className?: string;\n}\n\n/** Accessible range slider built on @base-ui/react/slider. */\nexport function BaseSlider({\n  label,\n  value,\n  defaultValue = 50,\n  onValueChange,\n  min = 0,\n  max = 100,\n  step = 1,\n  disabled = false,\n  valueSuffix = \"\",\n  className\n}: BaseSliderProps) {\n  return (\n    <Slider.Root\n      value={value}\n      defaultValue={value === undefined ? defaultValue : undefined}\n      min={min}\n      max={max}\n      step={step}\n      disabled={disabled}\n      onValueChange={(nextValue) => {\n        if (typeof nextValue === \"number\") {\n          onValueChange?.(nextValue);\n        }\n      }}\n      className={cn(\"flex w-full max-w-sm flex-col gap-2\", className)}\n    >\n      <div className=\"flex items-center justify-between gap-2 font-mono text-xs\">\n        {label ? (\n          <Slider.Label className=\"font-medium text-foreground\">\n            {label}\n          </Slider.Label>\n        ) : (\n          <span />\n        )}\n        <Slider.Value className=\"tabular-nums text-muted-foreground\">\n          {(formatted) => `${formatted}${valueSuffix}`}\n        </Slider.Value>\n      </div>\n      <Slider.Control className=\"flex h-5 w-full touch-none items-center select-none data-[disabled]:opacity-45\">\n        <Slider.Track className=\"relative h-1.5 w-full rounded-full border border-border bg-surface\">\n          <Slider.Indicator className=\"h-full rounded-full bg-accent\" />\n          <Slider.Thumb className=\"block size-4 rounded-full border border-border-strong bg-accent shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[dragging]:scale-110 cursor-pointer\" />\n        </Slider.Track>\n      </Slider.Control>\n    </Slider.Root>\n  );\n}\n"
+    }
+  ]
+}
