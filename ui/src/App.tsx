@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Badge, Button, ToastProvider } from "./lib";
+import { useEffect, useMemo, useState } from "react";
+import { Badge, Button, Input, ToastProvider } from "./lib";
 import { ComponentShowcases } from "./docs/ComponentShowcases";
 import { TokenShowcase } from "./docs/TokenShowcase";
 import "./docs/docs.css";
@@ -13,34 +13,57 @@ const NAV_GROUPS = [
     ]
   },
   {
-    heading: "Layout & Motion",
+    heading: "Navigation",
     items: [
-      { id: "navbar", label: "Navbar" },
-      { id: "herospiral", label: "HeroSpiral" },
-      { id: "odometer", label: "OdometerText" }
-    ]
-  },
-  {
-    heading: "Core Primitives",
-    items: [
-      { id: "button", label: "Button" },
-      { id: "field", label: "Field & Input" },
-      { id: "switch", label: "Switch" },
-      { id: "badge", label: "Badge" },
-      { id: "card", label: "Card" },
+      { id: "navbar", label: "Navbar (3 Styles)" },
+      { id: "breadcrumbs", label: "Breadcrumbs" },
+      { id: "pagination", label: "Pagination" },
       { id: "tabs", label: "Tabs" }
     ]
   },
   {
-    heading: "Overlays & Data",
+    heading: "Hero & Motion",
     items: [
-      { id: "dialog", label: "Dialog" },
-      { id: "select", label: "Select" },
+      { id: "herospiral", label: "HeroSpiral" },
+      { id: "herogrid", label: "HeroGrid" },
+      { id: "heroterminal", label: "HeroTerminal" },
+      { id: "odometer", label: "OdometerText" },
+      { id: "marquee", label: "Marquee" }
+    ]
+  },
+  {
+    heading: "Inputs & Controls",
+    items: [
+      { id: "button", label: "Button" },
+      { id: "segmented", label: "SegmentedControl" },
+      { id: "field", label: "Field & Input" },
+      { id: "textarea", label: "Textarea" },
+      { id: "checkbox", label: "Checkbox" },
+      { id: "switch", label: "Switch" },
+      { id: "slider", label: "Slider" },
+      { id: "select", label: "Select" }
+    ]
+  },
+  {
+    heading: "Display & Feedback",
+    items: [
+      { id: "card", label: "Card (3 Archetypes)" },
+      { id: "statcard", label: "StatCard" },
+      { id: "badge", label: "Badge & Avatar" },
+      { id: "alert", label: "Alert (4 Tones)" },
+      { id: "progress", label: "Progress & Skeleton" },
       { id: "toast", label: "Toast" },
+      { id: "datatable", label: "DataTable" }
+    ]
+  },
+  {
+    heading: "Overlays & Disclosure",
+    items: [
+      { id: "dialog", label: "Dialog (2 Types)" },
+      { id: "drawer", label: "Drawer (Left/Right)" },
       { id: "commandpalette", label: "CommandPalette" },
       { id: "accordion", label: "Accordion" },
-      { id: "tooltip", label: "Tooltip" },
-      { id: "datatable", label: "DataTable" }
+      { id: "tooltip", label: "Tooltip" }
     ]
   }
 ];
@@ -54,6 +77,7 @@ export function App() {
     }
   });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [navFilter, setNavFilter] = useState("");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -65,6 +89,15 @@ export function App() {
       // ignore storage errors
     }
   }, [theme]);
+
+  const filteredGroups = useMemo(() => {
+    const q = navFilter.trim().toLowerCase();
+    if (!q) return NAV_GROUPS;
+    return NAV_GROUPS.map((g) => ({
+      ...g,
+      items: g.items.filter((i) => i.label.toLowerCase().includes(q))
+    })).filter((g) => g.items.length > 0);
+  }, [navFilter]);
 
   return (
     <ToastProvider>
@@ -112,7 +145,17 @@ export function App() {
 
       <div className="docs-shell">
         <aside className={`docs-sidebar ${mobileNavOpen ? "is-open" : ""}`} aria-label="Component navigation">
-          {NAV_GROUPS.map((group) => (
+          <div style={{ marginBottom: 18 }}>
+            <Input
+              type="search"
+              value={navFilter}
+              onChange={(e) => setNavFilter(e.target.value)}
+              placeholder="Filter 26 sections..."
+              aria-label="Filter components"
+            />
+          </div>
+
+          {filteredGroups.map((group) => (
             <div key={group.heading} className="docs-nav-group">
               <h2 className="docs-nav-heading">{group.heading}</h2>
               <ul className="docs-nav-list">
@@ -138,13 +181,13 @@ export function App() {
             <h1 className="docs-h1">gosseye/ui</h1>
             <p className="docs-lead">
               A zero-dependency React &amp; TypeScript component library built by Luka Gosseye.
-              Designed for keyboard-first accessibility, predictable CSS design tokens, and visual
-              consistency across the <code>gosseye.dev</code> ecosystem.
+              Designed for keyboard-first accessibility, multiple layout variants per category, and
+              visual consistency across the <code>gosseye.dev</code> ecosystem.
             </p>
 
             <div className="docs-stat-grid">
               <div className="docs-stat">
-                <strong>16</strong>
+                <strong>26</strong>
                 <span>Accessible Components</span>
               </div>
               <div className="docs-stat">
@@ -156,13 +199,13 @@ export function App() {
                 <span>TypeScript Mode</span>
               </div>
               <div className="docs-stat">
-                <strong>Vitest</strong>
-                <span>Testing Library Suite</span>
+                <strong>21 / 21</strong>
+                <span>Vitest Assertions</span>
               </div>
             </div>
 
             <div className="docs-preview-row">
-              <Badge tone="accent">v1.0.0</Badge>
+              <Badge tone="accent">v2.0.0</Badge>
               <Badge tone="success" dot>
                 All Tests Passing
               </Badge>

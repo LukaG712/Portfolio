@@ -9,6 +9,8 @@ export interface NavItem {
   onClick?: (event: MouseEvent<HTMLAnchorElement>, item: NavItem) => void;
 }
 
+export type NavbarVariant = "bar" | "minimal" | "floating";
+
 export interface NavbarProps {
   brand: ReactNode;
   brandHref?: string;
@@ -17,6 +19,7 @@ export interface NavbarProps {
   actions?: ReactNode;
   statusText?: string;
   sticky?: boolean;
+  variant?: NavbarVariant;
   className?: string;
 }
 
@@ -28,6 +31,7 @@ export function Navbar({
   actions,
   statusText,
   sticky = false,
+  variant = "bar",
   className = ""
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,7 +39,7 @@ export function Navbar({
 
   return (
     <header
-      className={`gui-navbar ${sticky ? "gui-navbar--sticky" : ""} ${className}`.trim()}
+      className={`gui-navbar gui-navbar--${variant} ${sticky ? "gui-navbar--sticky" : ""} ${className}`.trim()}
     >
       <div className="gui-navbar-inner">
         <a className="gui-navbar-brand" href={brandHref}>

@@ -4,21 +4,35 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
   Accordion,
+  Alert,
+  Avatar,
+  AvatarGroup,
+  Breadcrumbs,
   Button,
+  Checkbox,
   CommandPalette,
   DataTable,
   Dialog,
+  Drawer,
   Field,
+  HeroGrid,
   HeroSpiral,
+  HeroTerminal,
   Input,
   Navbar,
   OdometerText,
+  Pagination,
+  Progress,
+  SegmentedControl,
   Select,
+  Slider,
+  StatCard,
   Switch,
   Tab,
   TabList,
   TabPanel,
   Tabs,
+  Textarea,
   ToastProvider,
   Tooltip,
   useToast
@@ -334,5 +348,142 @@ describe("@gosseye/ui components", () => {
 
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("Breadcrumbs marks final item with aria-current=page", () => {
+    render(
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "UI", href: "/ui/" },
+          { label: "Navbar" }
+        ]}
+      />
+    );
+    expect(screen.getByText("Navbar")).toHaveAttribute("aria-current", "page");
+  });
+
+  it("Pagination disables bounds and updates current page", async () => {
+    const user = userEvent.setup();
+    function Demo() {
+      const [page, setPage] = useState(1);
+      return <Pagination page={page} totalPages={5} onPageChange={setPage} />;
+    }
+    render(<Demo />);
+
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Page 3" }));
+    expect(screen.getByRole("button", { name: "Page 3" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("HeroGrid and HeroTerminal render and run commands", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <HeroGrid title="Design System" subtitle="Monochrome primitives" />
+        <HeroTerminal
+          commands={[{ name: "stack", output: "React 19 + TypeScript" }]}
+        />
+      </>
+    );
+
+    expect(screen.getByRole("heading", { name: "Design System" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "stack" }));
+    expect(screen.getByText("React 19 + TypeScript")).toBeInTheDocument();
+  });
+
+  it("SegmentedControl navigates with ArrowRight", async () => {
+    const user = userEvent.setup();
+    function Demo() {
+      const [val, setVal] = useState("grid");
+      return (
+        <SegmentedControl
+          label="View"
+          value={val}
+          onValueChange={setVal}
+          options={[
+            { value: "grid", label: "Grid" },
+            { value: "list", label: "List" }
+          ]}
+        />
+      );
+    }
+    render(<Demo />);
+    const gridBtn = screen.getByRole("radio", { name: "Grid" });
+    gridBtn.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("radio", { name: "List" })).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("Textarea, Checkbox, and Slider update state and render counts", async () => {
+    const user = userEvent.setup();
+    function Demo() {
+      const [text, setText] = useState("Hi");
+      const [checked, setChecked] = useState(false);
+      const [val, setVal] = useState(40);
+      return (
+        <>
+          <Textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={100} showCount />
+          <Checkbox checked={checked} onCheckedChange={setChecked} label="Agree" />
+          <Slider label="Opacity" value={val} onValueChange={setVal} />
+        </>
+      );
+    }
+    render(<Demo />);
+
+    expect(screen.getByText("2 / 100")).toBeInTheDocument();
+    const cb = screen.getByRole("checkbox", { name: "Agree" });
+    await user.click(cb);
+    expect(cb).toBeChecked();
+    expect(screen.getByRole("slider", { name: "Opacity" })).toHaveValue("40");
+  });
+
+  it("AvatarGroup, StatCard, Alert, and Progress render expected semantics", async () => {
+    const user = userEvent.setup();
+    const onDismiss = vi.fn();
+    render(
+      <>
+        <Avatar src="" alt="Luka Gosseye" initials="LG" />
+        <AvatarGroup
+          max={1}
+          items={[
+            { alt: "Luka", initials: "LG" },
+            { alt: "Ada", initials: "AL" }
+          ]}
+        />
+        <StatCard label="Tests" value="26" delta="+16" deltaTone="positive" points={[10, 14, 26]} />
+        <Alert tone="warning" title="Heads up" description="Check tokens" onDismiss={onDismiss} />
+        <Progress value={75} label="Coverage" />
+      </>
+    );
+
+    expect(screen.getByLabelText("1 more")).toHaveTextContent("+1");
+    expect(screen.getByText("26")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Heads up");
+    await user.click(screen.getByRole("button", { name: "Dismiss Heads up" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("progressbar", { name: "Coverage" })).toHaveAttribute("aria-valuenow", "75");
+  });
+
+  it("Drawer opens, closes on Escape, and restores focus", async () => {
+    const user = userEvent.setup();
+    function Demo() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Open Drawer</Button>
+          <Drawer open={open} onOpenChange={setOpen} title="Inspector">
+            <Button onClick={() => setOpen(false)}>Close</Button>
+          </Drawer>
+        </>
+      );
+    }
+    render(<Demo />);
+    const trigger = screen.getByRole("button", { name: "Open Drawer" });
+    await user.click(trigger);
+    expect(screen.getByRole("dialog", { name: "Inspector" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 });

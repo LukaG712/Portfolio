@@ -3,8 +3,23 @@ import "./components.css";
 
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./components/Button";
 export { Field, Input, type FieldProps, type InputProps } from "./components/Field";
+export { Textarea, type TextareaProps } from "./components/Textarea";
+export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { Switch, type SwitchProps } from "./components/Switch";
+export { Slider, type SliderProps } from "./components/Slider";
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption
+} from "./components/SegmentedControl";
 export { Badge, type BadgeProps, type BadgeSize, type BadgeTone } from "./components/Badge";
+export {
+  Avatar,
+  AvatarGroup,
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize
+} from "./components/Avatar";
 export {
   Card,
   CardHeader,
@@ -15,6 +30,18 @@ export {
   type CardProps
 } from "./components/Card";
 export {
+  StatCard,
+  type StatCardProps,
+  type StatDeltaTone
+} from "./components/StatCard";
+export { Alert, type AlertProps, type AlertTone } from "./components/Alert";
+export {
+  Progress,
+  Skeleton,
+  type ProgressProps,
+  type SkeletonProps
+} from "./components/Progress";
+export {
   Tabs,
   TabList,
   Tab,
@@ -24,7 +51,14 @@ export {
   type TabProps,
   type TabPanelProps
 } from "./components/Tabs";
+export {
+  Breadcrumbs,
+  type BreadcrumbItem,
+  type BreadcrumbsProps
+} from "./components/Breadcrumbs";
+export { Pagination, type PaginationProps } from "./components/Pagination";
 export { Dialog, type DialogProps } from "./components/Dialog";
+export { Drawer, type DrawerProps } from "./components/Drawer";
 export { Select, type SelectOption, type SelectProps } from "./components/Select";
 export { ToastProvider, useToast, type ToastInput, type ToastTone } from "./components/Toast";
 export {
@@ -33,8 +67,20 @@ export {
   type DataTableProps
 } from "./components/DataTable";
 export { OdometerText, type OdometerTextProps } from "./components/OdometerText";
-export { Navbar, type NavbarProps, type NavItem } from "./components/Navbar";
+export {
+  Navbar,
+  type NavbarProps,
+  type NavbarVariant,
+  type NavItem
+} from "./components/Navbar";
 export { HeroSpiral, type HeroSpiralProps } from "./components/HeroSpiral";
+export { HeroGrid, type HeroGridProps } from "./components/HeroGrid";
+export {
+  HeroTerminal,
+  type HeroTerminalProps,
+  type TerminalCommand
+} from "./components/HeroTerminal";
+export { Marquee, type MarqueeProps } from "./components/Marquee";
 export {
   CommandPalette,
   type CommandItem,
