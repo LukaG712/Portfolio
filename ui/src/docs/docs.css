@@ -3,6 +3,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
   font-family: var(--ui-font-sans);
@@ -12,6 +13,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   margin: 0;
   background: var(--ui-bg);
   color: var(--ui-ink);
@@ -230,6 +232,7 @@ body {
 
 .docs-code-wrap {
   position: relative;
+  min-width: 0;
   margin-bottom: 18px;
   background: var(--ui-surface);
   border: 1px solid var(--ui-border);

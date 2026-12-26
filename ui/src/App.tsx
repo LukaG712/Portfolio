@@ -92,11 +92,11 @@ export function App() {
           </Button>
           <a
             className="docs-crumb"
-            href="https://github.com/LukaG712"
+            href="https://github.com/LukaG712/Portfolio/tree/main/ui"
             target="_blank"
             rel="noreferrer"
           >
-            GitHub ↗
+            Source ↗
           </a>
           <Button
             variant="ghost"
