@@ -2962,10 +2962,17 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
   setSound(true, false);
   initOrtheseEcosystem();
   applyLanguage(savedLang, false);
-  initEdoardoDitherBg();
-  initSpiralStage();
   initScrollReveal();
-  loadRepos();
+  requestAnimationFrame(() => initSpiralStage());
+  const startDither = () => initEdoardoDitherBg();
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(startDither, { timeout: 200 });
+  } else {
+    setTimeout(startDither, 60);
+  }
+  if (document.getElementById("repo-grid")) {
+    loadRepos();
+  }
 })();
 
 /* =========================================================

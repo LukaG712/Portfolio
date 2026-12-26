@@ -54,7 +54,7 @@ const FRAGMENT_SHADER = `
     float value = 0.0;
     float amp = 1.0;
     float freq = 2.6;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
       value += amp * abs(cnoise(p));
       p *= freq;
       amp *= 0.42;
@@ -72,7 +72,7 @@ const FRAGMENT_SHADER = `
   }
 
   void main() {
-    float pixelSize = 2.0;
+    float pixelSize = 1.0;
     vec2 cell = floor(gl_FragCoord.xy / pixelSize);
     vec2 uv = (cell + 0.5) * pixelSize / uResolution;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
@@ -156,7 +156,7 @@ export function initBayerDitherBg(canvas, options = {}) {
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: "high-performance"
+      powerPreference: "low-power"
     }) || canvas.getContext("experimental-webgl", {
       alpha: false,
       antialias: false,
@@ -167,6 +167,7 @@ export function initBayerDitherBg(canvas, options = {}) {
 
   let renderFrame = null;
   let renderer = "webgl";
+  let scale = 1;
   let program = null;
   let buffer = null;
 
@@ -212,12 +213,13 @@ export function initBayerDitherBg(canvas, options = {}) {
         light: gl.getUniformLocation(program, "uIsLight")
       };
 
+      scale = 0.5;
       renderFrame = () => {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
         gl.uniform1f(uniforms.time, simTime);
         gl.uniform1f(uniforms.scroll, smoothScrollY);
-        gl.uniform2f(uniforms.mouse, smoothMouseX, smoothMouseY);
+        gl.uniform2f(uniforms.mouse, smoothMouseX * scale, smoothMouseY * scale);
         gl.uniform1f(uniforms.mouseActive, mouseActive);
         gl.uniform1f(uniforms.light, isLightTheme() ? 1 : 0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -277,11 +279,13 @@ export function initBayerDitherBg(canvas, options = {}) {
     bounds = canvas.getBoundingClientRect();
     const nextWidth = Math.max(1, Math.round(bounds.width || view.innerWidth));
     const nextHeight = Math.max(1, Math.round(bounds.height || view.innerHeight));
-    if (nextWidth !== width || nextHeight !== height) {
+    const targetCanvasW = Math.max(1, Math.round(nextWidth * scale));
+    const targetCanvasH = Math.max(1, Math.round(nextHeight * scale));
+    if (nextWidth !== width || nextHeight !== height || canvas.width !== targetCanvasW || canvas.height !== targetCanvasH) {
       width = nextWidth;
       height = nextHeight;
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = targetCanvasW;
+      canvas.height = targetCanvasH;
     }
     renderFrame();
     canvas.dataset.pkBayerTheme = isLightTheme() ? "light" : "dark";
@@ -343,8 +347,8 @@ export function initBayerDitherBg(canvas, options = {}) {
   themeObserver.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme"] });
   canvas.dataset.pkEffectRenderer = renderer;
   canvas.dataset.pkEffectReady = "true";
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
   redraw();
   startLoop();
 

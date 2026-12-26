@@ -36,6 +36,13 @@ body {
   z-index: 0;
   pointer-events: none;
   display: block;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.edoardo-dither-bg[data-pk-effect-ready="true"] {
+  opacity: 1;
 }
 
 main {
@@ -3001,19 +3008,19 @@ a.shot-frame:hover img {
 }
 
 .edoardo-topbar {
-  animation: loadDrop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: loadDrop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-subcopy {
-  animation: loadRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  animation: loadRise 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 
 .hero-cta-group {
-  animation: loadRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  animation: loadRise 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
 .hero-scroll-cue {
-  animation: loadRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+  animation: loadRise 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
 .tool-chip:hover {
