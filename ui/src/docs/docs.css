@@ -113,16 +113,19 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 6px 10px;
+  border-left: 2px solid transparent;
   border-radius: var(--ui-radius-sm);
   font-family: var(--ui-font-mono);
   font-size: 12.5px;
   color: var(--ui-ink-muted);
   text-decoration: none;
-  transition: background-color var(--ui-transition), color var(--ui-transition);
+  transition: background-color var(--ui-transition), color var(--ui-transition),
+    border-color var(--ui-transition);
 }
 
 .docs-nav-link:hover {
   background: var(--ui-surface);
+  border-left-color: var(--ui-accent-signal);
   color: var(--ui-ink);
 }
 
@@ -217,9 +220,12 @@ body {
 
 .docs-preview-box {
   padding: 28px 22px;
-  background: var(--ui-bg);
+  background-color: var(--ui-bg);
+  background-image: radial-gradient(var(--ui-border) 1px, transparent 1px);
+  background-size: 16px 16px;
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-sm);
+  box-shadow: var(--ui-highlight-top);
   margin-bottom: 14px;
 }
 

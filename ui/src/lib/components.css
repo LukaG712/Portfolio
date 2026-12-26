@@ -2438,3 +2438,221 @@ button:focus-visible .gui-odo-stack,
   background: var(--ui-warning-soft);
   border-color: var(--ui-warning);
 }
+
+/* =========================================================
+   @gosseye/ui — v2.1 Visual Polish & Micro-Interactions
+   ========================================================= */
+
+/* Thin monochrome scrollbars */
+.gui-table-scroll,
+.gui-dialog,
+.gui-drawer-body,
+.gui-select-listbox,
+.gui-cmd-list,
+.gui-codeblock-pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-strong) transparent;
+}
+
+/* Entrance animations */
+@keyframes gui-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gui-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gui-slide-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gui-slide-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gui-toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gui-dialog-backdrop,
+.gui-cmd-backdrop,
+.gui-drawer-backdrop {
+  animation: gui-fade-in 140ms var(--ui-ease-out);
+}
+
+.gui-dialog,
+.gui-cmd-dialog,
+.gui-popover,
+.gui-menu,
+.gui-select-listbox,
+.gui-tooltip {
+  animation: gui-pop-in 150ms var(--ui-ease-out);
+}
+
+.gui-drawer-backdrop--right .gui-drawer {
+  animation: gui-slide-right 180ms var(--ui-ease-out);
+}
+
+.gui-drawer-backdrop--left .gui-drawer {
+  animation: gui-slide-left 180ms var(--ui-ease-out);
+}
+
+.gui-toast {
+  animation: gui-toast-in 160ms var(--ui-ease-out);
+}
+
+/* Tactile button & control depth */
+.gui-btn {
+  box-shadow: var(--ui-highlight-top), var(--ui-shadow-xs);
+  transition: background-color var(--ui-transition), color var(--ui-transition),
+    border-color var(--ui-transition), opacity var(--ui-transition),
+    transform 100ms var(--ui-ease-out), box-shadow var(--ui-transition);
+}
+
+.gui-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.gui-btn--ghost {
+  box-shadow: none;
+}
+
+/* Focus halos & hover border brightening */
+.gui-input-wrap:hover:not(:focus-within),
+.gui-textarea:hover:not(:focus),
+.gui-tag-input:hover:not(:focus-within) {
+  border-color: var(--ui-ink-dim);
+}
+
+.gui-input-wrap:focus-within,
+.gui-textarea:focus,
+.gui-tag-input:focus-within {
+  box-shadow: 0 0 0 1px var(--ui-focus-ring), var(--ui-focus-halo);
+}
+
+.gui-select-chevron {
+  display: inline-block;
+  transition: transform var(--ui-transition);
+}
+
+.gui-select-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Custom monochrome Slider */
+.gui-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-elevated);
+  border: 1px solid var(--ui-border-strong);
+  outline: none;
+}
+
+.gui-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  border: 2px solid var(--ui-accent-signal);
+  box-shadow: var(--ui-shadow-xs);
+  cursor: pointer;
+  transition: transform var(--ui-transition);
+}
+
+.gui-slider-input::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.gui-slider-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  border: 2px solid var(--ui-accent-signal);
+  box-shadow: var(--ui-shadow-xs);
+  cursor: pointer;
+}
+
+.gui-slider-input:focus-visible {
+  box-shadow: var(--ui-focus-halo);
+}
+
+/* Card & StatCard surface depth */
+.gui-card,
+.gui-stat-card {
+  box-shadow: var(--ui-highlight-top);
+}
+
+.gui-card--elevated {
+  box-shadow: var(--ui-highlight-top), var(--ui-shadow-sm);
+}
+
+.gui-card--interactive:hover {
+  border-color: var(--ui-ink-dim);
+  box-shadow: var(--ui-highlight-top), var(--ui-shadow-sm);
+  transform: translateY(-1.5px);
+}
+
+/* Tabs & Segmented active elevation */
+.gui-tab[aria-selected="true"],
+.gui-segmented-item[aria-checked="true"] {
+  box-shadow: var(--ui-highlight-top), var(--ui-shadow-xs);
+}
+
+/* Sticky DataTable header & active sort highlight */
+.gui-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.gui-table th[aria-sort="ascending"] .gui-table-sort-btn,
+.gui-table th[aria-sort="descending"] .gui-table-sort-btn {
+  color: var(--ui-ink);
+}
+
+/* FileDropzone drag hatch */
+.gui-dropzone--drag {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    var(--ui-border-subtle) 8px,
+    var(--ui-border-subtle) 9px
+  );
+}
+
+/* Kbd tactile keycap */
+.gui-kbd {
+  box-shadow: var(--ui-highlight-top), var(--ui-shadow-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gui-dialog-backdrop,
+  .gui-cmd-backdrop,
+  .gui-drawer-backdrop,
+  .gui-dialog,
+  .gui-cmd-dialog,
+  .gui-popover,
+  .gui-menu,
+  .gui-select-listbox,
+  .gui-tooltip,
+  .gui-drawer,
+  .gui-toast {
+    animation: none;
+  }
+  .gui-btn:active:not(:disabled),
+  .gui-card--interactive:hover {
+    transform: none;
+  }
+}

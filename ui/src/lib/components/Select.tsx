@@ -152,7 +152,12 @@ export function Select({
         <span className={selectedOption ? undefined : "gui-select-placeholder"}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+        <span
+          className={`gui-select-chevron ${open ? "gui-select-chevron--open" : ""}`.trim()}
+          aria-hidden="true"
+        >
+          ▾
+        </span>
       </button>
 
       {open && (
