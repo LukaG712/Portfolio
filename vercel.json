@@ -10,7 +10,8 @@
   },
   "redirects": [
     { "source": "/portfolio", "destination": "/portfolio/", "permanent": true },
-    { "source": "/theorie", "destination": "/theorie/", "permanent": true },
+    { "source": "/theorie", "destination": "/portfolio/", "permanent": false },
+    { "source": "/theorie/:path*", "destination": "/portfolio/", "permanent": false },
     { "source": "/ui", "destination": "/ui/", "permanent": true },
     { "source": "/gosseye", "destination": "/portfolio/", "permanent": false },
     { "source": "/gosseye/:path*", "destination": "/portfolio/", "permanent": false },

@@ -22,9 +22,7 @@ const WEBSITE_REPOS = [
   { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git", requiresToken: true }
 ];
 
-const EMBEDDED_SITE_REPOS = [
-  { slug: "theorie", sourceDir: "theorie", repo: "https://github.com/LukaG712/theorie.git", requiresToken: false }
-];
+const EMBEDDED_SITE_REPOS = [];
 
 function resolveRepositorySource({ slug, sourceDir, repo, requiresToken = false }, temporaryRoot) {
   const localSource = path.resolve(ROOT, "..", sourceDir);
