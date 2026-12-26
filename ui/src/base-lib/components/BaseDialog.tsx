@@ -45,6 +45,7 @@ export function BaseDialog({
     >
       {trigger && (
         <Dialog.Trigger
+          nativeButton={typeof trigger === "string"}
           render={
             typeof trigger === "string" ? (
               <button

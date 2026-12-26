@@ -42,6 +42,7 @@ export function BaseDrawer({
     >
       {trigger && (
         <Drawer.Trigger
+          nativeButton={typeof trigger === "string"}
           render={
             typeof trigger === "string" ? (
               <button

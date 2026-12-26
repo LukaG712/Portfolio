@@ -6,8 +6,11 @@ import {
   BaseCommandPalette,
   BaseContextMenu,
   BaseDataTable,
+  BaseDatePicker,
   BaseDrawer,
   BaseField,
+  BaseFieldset,
+  BaseForm,
   BaseOtpField,
   BasePreviewCard,
   BaseProgress,
@@ -76,6 +79,8 @@ export function BaseShowcasesExtra() {
   const [density, setDensity] = useState<string[]>(["compact"]);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdResult, setCmdResult] = useState("None");
+  const [releaseDate, setReleaseDate] = useState<Date | undefined>(undefined);
+  const [formStatus, setFormStatus] = useState("Idle");
 
   return (
     <>
@@ -525,6 +530,83 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
       </ComponentDoc>
 
       {/* PRO ENGINES */}
+      <ComponentDoc
+        id="base-datepicker"
+        name="BaseDatePicker"
+        status="BASE UI · DAY PICKER"
+        description="Calendar date picker combining @base-ui/react/popover and react-day-picker v10 (MIT) styled with --ui-* tokens."
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-date-picker.json
+<BaseDatePicker label="Release Date" value={date} onValueChange={setDate} />`}
+        a11yNotes="Opens an accessible calendar grid inside a collision-aware popover with keyboard month/day navigation."
+        propsTable={[
+          { name: "value / defaultValue", type: "Date | undefined", description: "Selected Date object." },
+          { name: "onValueChange", type: "(date: Date | undefined) => void", description: "Fires when a day is picked." },
+          { name: "placeholder", type: "string", defaultValue: '"Pick a date..."', description: "Placeholder when empty." }
+        ]}
+      >
+        <div className="flex flex-wrap items-end gap-4">
+          <BaseDatePicker
+            label="Release Date"
+            value={releaseDate}
+            onValueChange={setReleaseDate}
+          />
+          <span className="font-mono text-xs text-muted-foreground">
+            Selected:{" "}
+            <code className="text-foreground">
+              {releaseDate ? releaseDate.toISOString().slice(0, 10) : "none"}
+            </code>
+          </span>
+        </div>
+        <CliHint item="base-date-picker" />
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="base-form"
+        name="BaseForm"
+        status="BASE UI · TAILWIND"
+        description="Form and Fieldset wrapper built on @base-ui/react/form & fieldset for server/client error mapping and semantic grouping."
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-form.json
+<BaseForm onSubmit={handleSubmit}>
+  <BaseFieldset legend="Package Metadata">
+    <BaseField label="Package Name" required />
+  </BaseFieldset>
+  <BaseButton type="submit">Publish</BaseButton>
+</BaseForm>`}
+        a11yNotes="Groups related controls under <fieldset> + <legend> and coordinates validation errors across BaseField children."
+        propsTable={[
+          { name: "errors", type: "Record<string, string | string[]>", description: "Field-keyed validation errors." },
+          { name: "onSubmit", type: "(event) => void", description: "Form submit handler." },
+          { name: "legend", type: "string", description: "BaseFieldset legend heading." }
+        ]}
+      >
+        <BaseForm
+          onSubmit={(e) => {
+            e.preventDefault();
+            setFormStatus("Submitted");
+          }}
+        >
+          <BaseFieldset
+            legend="Registry Package"
+            description="Metadata included in public/r/*.json."
+          >
+            <BaseField
+              label="Author Handle"
+              defaultValue="@LukaG712"
+              required
+            />
+          </BaseFieldset>
+          <div className="flex items-center gap-3">
+            <BaseButton type="submit" size="sm">
+              Validate &amp; Submit
+            </BaseButton>
+            <span className="font-mono text-xs text-muted-foreground">
+              Status: <code className="text-foreground">{formStatus}</code>
+            </span>
+          </div>
+        </BaseForm>
+        <CliHint item="base-form" />
+      </ComponentDoc>
+
       <ComponentDoc
         id="base-datatable"
         name="BaseDataTable"

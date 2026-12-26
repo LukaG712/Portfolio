@@ -104,6 +104,17 @@
       ]
     },
     {
+      "name": "base-date-picker",
+      "type": "registry:ui",
+      "title": "BaseDatePicker",
+      "description": "BaseDatePicker component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "react-day-picker",
+        "lucide-react"
+      ]
+    },
+    {
       "name": "base-dialog",
       "type": "registry:ui",
       "title": "BaseDialog",
@@ -128,6 +139,15 @@
       "type": "registry:ui",
       "title": "BaseField",
       "description": "BaseField component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-form",
+      "type": "registry:ui",
+      "title": "BaseForm",
+      "description": "BaseForm component powered by Base UI and Tailwind CSS.",
       "dependencies": [
         "@base-ui/react"
       ]

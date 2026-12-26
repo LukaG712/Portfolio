@@ -22,6 +22,7 @@ function detectDependencies(source) {
   if (source.includes("@base-ui/react")) deps.push("@base-ui/react");
   if (source.includes("@tanstack/react-table")) deps.push("@tanstack/react-table");
   if (source.includes('"cmdk"') || source.includes("'cmdk'")) deps.push("cmdk");
+  if (source.includes("react-day-picker")) deps.push("react-day-picker");
   if (source.includes("lucide-react")) deps.push("lucide-react");
   if (source.includes("class-variance-authority")) {
     deps.push("class-variance-authority");

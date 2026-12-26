@@ -1,9 +1,18 @@
-import { useEffect, useMemo, useState } from "react";
-import { Badge, Button, Input, ToastProvider } from "./lib";
-import { BaseShowcases } from "./docs/BaseShowcases";
-import { ComponentShowcases } from "./docs/ComponentShowcases";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Badge, Input, Navbar, ToastProvider } from "./lib";
 import { TokenShowcase } from "./docs/TokenShowcase";
 import "./docs/docs.css";
+
+const ComponentShowcases = lazy(() =>
+  import("./docs/ComponentShowcases").then((m) => ({
+    default: m.ComponentShowcases
+  }))
+);
+const BaseShowcases = lazy(() =>
+  import("./docs/BaseShowcases").then((m) => ({
+    default: m.BaseShowcases
+  }))
+);
 
 type ActiveLibrary = "core" | "base";
 
@@ -113,9 +122,11 @@ const BASE_NAV_GROUPS = [
     heading: "Inputs & Controls",
     items: [
       { id: "base-button", label: "BaseButton" },
+      { id: "base-form", label: "BaseForm & Fieldset" },
       { id: "base-field", label: "BaseField" },
       { id: "base-otpfield", label: "BaseOtpField" },
       { id: "base-numberfield", label: "BaseNumberField" },
+      { id: "base-datepicker", label: "BaseDatePicker" },
       { id: "base-switch", label: "BaseSwitch" },
       { id: "base-checkbox", label: "BaseCheckbox" },
       { id: "base-radiogroup", label: "BaseRadioGroup" },
@@ -206,21 +217,56 @@ export function App() {
 
   return (
     <ToastProvider>
-      <header className="docs-topbar">
-        <div className="docs-topbar-left">
-          <a className="docs-brand" href="/ui/">
-            gosseye/ui
-          </a>
-          <a className="docs-crumb" href="/">
-            ← gosseye.dev
-          </a>
-          <a className="docs-crumb" href="/portfolio/">
-            /portfolio
-          </a>
-        </div>
+      <Navbar
+        sticky
+        brand="Luka Gosseye"
+        brandHref="/"
+        brandAvatarSrc="/portfolio/images/luka-profile.webp"
+        brandAvatarAlt="Luka Gosseye"
+        activeId="ui"
+        items={[
+          { id: "portfolio", label: "Portfolio", href: "/portfolio/" },
+          { id: "ui", label: "UI Library", href: "/ui/" },
+          { id: "runway", label: "Runway", href: "/runway/" },
+          { id: "trace", label: "Trace", href: "/trace/" }
+        ]}
+        actions={
+          <>
+            <a
+              className="gui-navbar-tele-btn"
+              href="https://github.com/LukaG712/Portfolio/tree/main/ui"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>Source ↗</span>
+            </a>
+            <button
+              type="button"
+              className="gui-navbar-tele-btn"
+              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+              aria-label="Toggle color theme"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5" />
+                <path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5Z" fill="currentColor" />
+              </svg>
+              <span>{theme === "dark" ? "DARK" : "LIGHT"}</span>
+            </button>
+            <button
+              type="button"
+              className="gui-navbar-tele-btn docs-mobile-nav-btn"
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+            >
+              <span>Components</span>
+            </button>
+          </>
+        }
+      />
 
-        <div className="docs-topbar-right">
-          <div className="docs-lib-switch" role="group" aria-label="Component library">
+      <div className="docs-shell">
+        <aside className={`docs-sidebar ${mobileNavOpen ? "is-open" : ""}`} aria-label="Component navigation">
+          <div className="docs-lib-switch" role="group" aria-label="Component library" style={{ width: "100%", marginBottom: 12 }}>
             <button
               type="button"
               className={`docs-lib-switch-btn ${activeLib === "core" ? "is-active" : ""}`}
@@ -235,39 +281,9 @@ export function App() {
               aria-pressed={activeLib === "base"}
               onClick={() => handleSwitchLib("base")}
             >
-              Base UI (28)
+              Base UI (30)
             </button>
           </div>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-            aria-label="Toggle color theme"
-          >
-            {theme === "dark" ? "DARK" : "LIGHT"}
-          </Button>
-          <a
-            className="docs-crumb"
-            href="https://github.com/LukaG712/Portfolio/tree/main/ui"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Source ↗
-          </a>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="docs-mobile-nav-btn"
-            aria-expanded={mobileNavOpen}
-            onClick={() => setMobileNavOpen((prev) => !prev)}
-          >
-            Menu
-          </Button>
-        </div>
-      </header>
-
-      <div className="docs-shell">
-        <aside className={`docs-sidebar ${mobileNavOpen ? "is-open" : ""}`} aria-label="Component navigation">
           <div style={{ marginBottom: 18 }}>
             <Input
               type="search"
@@ -275,7 +291,7 @@ export function App() {
               onChange={(e) => setNavFilter(e.target.value)}
               placeholder={
                 activeLib === "base"
-                  ? "Filter 28 Base UI components..."
+                  ? "Filter 30 Base UI components..."
                   : "Filter 36 components..."
               }
               aria-label="Filter components"
@@ -343,7 +359,9 @@ export function App() {
               </section>
 
               <TokenShowcase />
-              <ComponentShowcases />
+              <Suspense fallback={<p className="docs-lead">Loading components…</p>}>
+                <ComponentShowcases />
+              </Suspense>
             </>
           ) : (
             <>
@@ -361,7 +379,7 @@ export function App() {
 
                 <div className="docs-stat-grid">
                   <div className="docs-stat">
-                    <strong>28</strong>
+                    <strong>30</strong>
                     <span>Base UI &amp; Pro Components</span>
                   </div>
                   <div className="docs-stat">
@@ -373,7 +391,7 @@ export function App() {
                     <span>Token-Mapped Theme</span>
                   </div>
                   <div className="docs-stat">
-                    <strong>30</strong>
+                    <strong>32</strong>
                     <span>shadcn Registry Items</span>
                   </div>
                 </div>
@@ -383,7 +401,7 @@ export function App() {
                   <Badge tone="success" dot>
                     Registry Ready
                   </Badge>
-                  <Badge tone="neutral">TanStack Table · cmdk</Badge>
+                  <Badge tone="neutral">TanStack Table · cmdk · DayPicker</Badge>
                 </div>
 
                 <div className="docs-code-wrap" style={{ marginTop: 22 }}>
@@ -398,7 +416,9 @@ npx shadcn@latest add https://gosseye.dev/ui/r/base-data-table.json`}</code>
                 </div>
               </section>
 
-              <BaseShowcases />
+              <Suspense fallback={<p className="docs-lead">Loading Base UI components…</p>}>
+                <BaseShowcases />
+              </Suspense>
             </>
           )}
         </main>

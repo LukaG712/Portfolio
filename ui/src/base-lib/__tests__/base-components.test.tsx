@@ -12,9 +12,12 @@ import {
   BaseCommandPalette,
   BaseContextMenu,
   BaseDataTable,
+  BaseDatePicker,
   BaseDialog,
   BaseDrawer,
   BaseField,
+  BaseFieldset,
+  BaseForm,
   BaseMenu,
   BaseMeter,
   BaseNumberField,
@@ -231,11 +234,41 @@ describe("@gosseye/ui-base components", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Base UI (28)" }));
-    expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Base UI (30)" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Core (36)" }));
-    expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
+  });
+
+  it("BaseDatePicker opens calendar and selects a date, and BaseForm submits", async () => {
+    const user = userEvent.setup();
+    const onDateChange = vi.fn();
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+
+    render(
+      <>
+        <BaseDatePicker
+          label="Release Date"
+          defaultValue={new Date(2026, 11, 10)}
+          onValueChange={onDateChange}
+        />
+        <BaseForm onSubmit={onSubmit}>
+          <BaseFieldset legend="Package">
+            <BaseField label="Author" defaultValue="@LukaG712" />
+          </BaseFieldset>
+          <BaseButton type="submit">Submit Form</BaseButton>
+        </BaseForm>
+      </>
+    );
+
+    await user.click(screen.getByRole("button", { name: /Dec 10, 2026/i }));
+    await user.click(screen.getByRole("button", { name: /15/ }));
+    expect(onDateChange).toHaveBeenCalledTimes(1);
+
+    expect(screen.getByText("Package")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Submit Form" }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
   it("BaseAlertDialog and BaseDrawer open and dismiss", async () => {

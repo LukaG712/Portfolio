@@ -38,6 +38,7 @@ export function BaseAlertDialog({
     >
       {trigger && (
         <AlertDialog.Trigger
+          nativeButton={typeof trigger === "string"}
           render={
             typeof trigger === "string" ? (
               <button
