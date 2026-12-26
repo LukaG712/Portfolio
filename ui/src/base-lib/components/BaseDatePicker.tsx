@@ -70,12 +70,13 @@ export function BaseDatePicker({
                 selected={selected}
                 onSelect={handleSelect}
                 classNames={{
-                  root: "font-mono text-xs",
+                  root: "relative font-mono text-xs",
                   months: "flex flex-col",
                   month: "space-y-2.5",
-                  month_caption: "flex items-center justify-between px-1",
+                  month_caption: "flex h-7 items-center px-1 pr-16",
                   caption_label: "text-[13px] font-semibold text-foreground",
-                  nav: "flex items-center gap-1",
+                  nav: "absolute right-0 top-0 flex items-center gap-1",
+                  chevron: "size-3.5 fill-current",
                   button_previous:
                     "inline-flex size-7 items-center justify-center rounded-sm border border-border bg-surface text-foreground hover:bg-surface-hover cursor-pointer",
                   button_next:
@@ -90,7 +91,7 @@ export function BaseDatePicker({
                   day_button:
                     "flex size-8 items-center justify-center rounded-sm transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-ring cursor-pointer",
                   selected:
-                    "bg-accent text-accent-foreground hover:bg-accent font-semibold",
+                    "[&>button]:bg-accent [&>button]:text-accent-foreground [&>button]:hover:bg-accent [&>button]:font-semibold",
                   today: "border border-signal text-signal",
                   outside: "text-dim-foreground opacity-45",
                   disabled: "text-dim-foreground opacity-30 cursor-not-allowed"
