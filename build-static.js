@@ -17,10 +17,7 @@ if (githubToken) {
   gitEnvironment.GIT_CONFIG_VALUE_0 = `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${githubToken}`).toString("base64")}`;
 }
 
-const WEBSITE_REPOS = [
-  { slug: "pink-asphalt", sourceDir: "pink-asphalt", repo: "https://github.com/LukaG712/PinkAsphalt.git", requiresToken: true },
-  { slug: "everything", sourceDir: "everything", repo: "https://github.com/LukaG712/Everything.git", requiresToken: true }
-];
+const WEBSITE_REPOS = [];
 
 const EMBEDDED_SITE_REPOS = [];
 
@@ -92,6 +89,15 @@ async function buildLocalUiSite(temporaryRoot) {
     throw new Error("The ui build did not produce dist/index.html.");
   }
   fs.cpSync(appOutput, path.join(OUT, "ui"), { recursive: true });
+
+  for (const appSlug of ["pulse", "events"]) {
+    const appHtml = path.join(appOutput, appSlug, "index.html");
+    if (!fs.existsSync(appHtml)) {
+      throw new Error(`The ${appSlug} build did not produce dist/${appSlug}/index.html.`);
+    }
+    fs.mkdirSync(path.join(OUT, appSlug), { recursive: true });
+    fs.copyFileSync(appHtml, path.join(OUT, appSlug, "index.html"));
+  }
 }
 
 async function buildSite() {

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#020202" />
+    <meta
+      name="description"
+      content="Pulse — Candidate & Hiring Pipeline App built with @gosseye/ui by Luka Gosseye."
+    />
+    <title>Pulse — Hiring Pipeline · gosseye/ui</title>
+    <link rel="preload" href="/ui/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/ui/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("luka-bw-theme");
+          if (t !== "light" && t !== "dark") t = "dark";
+          document.documentElement.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#FAFAFA" : "#020202");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/apps/pulse/main.tsx"></script>
+  </body>
+</html>

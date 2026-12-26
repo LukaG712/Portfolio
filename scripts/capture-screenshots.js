@@ -10,8 +10,8 @@ const SCREENSHOT_DIR = path.join(ROOT, "images", "websites");
 
 const TARGETS = [
   { slug: "ui", screenshot: "ui.webp" },
-  { slug: "pink-asphalt", screenshot: "pink-asphalt.webp" },
-  { slug: "everything", screenshot: "everything.webp" }
+  { slug: "pulse", screenshot: "pulse.webp" },
+  { slug: "events", screenshot: "events.webp" }
 ];
 
 const CONTENT_TYPES = {

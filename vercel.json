@@ -10,9 +10,11 @@
   },
   "redirects": [
     { "source": "/portfolio", "destination": "/portfolio/", "permanent": true },
+    { "source": "/ui", "destination": "/ui/", "permanent": true },
+    { "source": "/pulse", "destination": "/pulse/", "permanent": true },
+    { "source": "/events", "destination": "/events/", "permanent": true },
     { "source": "/theorie", "destination": "/portfolio/", "permanent": false },
     { "source": "/theorie/:path*", "destination": "/portfolio/", "permanent": false },
-    { "source": "/ui", "destination": "/ui/", "permanent": true },
     { "source": "/gosseye", "destination": "/portfolio/", "permanent": false },
     { "source": "/gosseye/:path*", "destination": "/portfolio/", "permanent": false },
     { "source": "/orthese", "destination": "/portfolio/", "permanent": false },
@@ -20,13 +22,13 @@
     { "source": "/portfolio/orthese", "destination": "/portfolio/", "permanent": false },
     { "source": "/portfolio/orthese/:path*", "destination": "/portfolio/", "permanent": false },
     { "source": "/kraftwerk", "destination": "/portfolio/", "permanent": false },
-    { "source": "/kraftwerk/:path*", "destination": "/portfolio/", "permanent": false }
+    { "source": "/kraftwerk/:path*", "destination": "/portfolio/", "permanent": false },
+    { "source": "/pink-asphalt", "destination": "/portfolio/", "permanent": false },
+    { "source": "/pink-asphalt/:path*", "destination": "/portfolio/", "permanent": false },
+    { "source": "/everything", "destination": "/portfolio/", "permanent": false },
+    { "source": "/everything/:path*", "destination": "/portfolio/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/portfolio/api/:path*", "destination": "/api/:path*" },
-    { "source": "/pink-asphalt", "destination": "/pink-asphalt/index.html" },
-    { "source": "/pink-asphalt/:path*", "destination": "/pink-asphalt/index.html" },
-    { "source": "/everything", "destination": "/everything/index.html" },
-    { "source": "/everything/:path*", "destination": "/everything/index.html" }
+    { "source": "/portfolio/api/:path*", "destination": "/api/:path*" }
   ]
 }

@@ -2162,15 +2162,18 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
     }
 
     if (cmd === "projects") {
-      const list = catalogProjects.length ? catalogProjects : CATALOG_PROJECTS;
       appendTermLine(
-        list
-          .map((p, i) => {
-            const name = (p.displayName || p.name).padEnd(14, " ");
-            const status = p.liveUrl ? "[LIVE] " : p.repoPrivate ? "[PRIV] " : "       ";
-            return `${String(i + 1).padStart(2, "0")}. ${name} ${status}${isNl ? p.descNl : p.descEn}`;
-          })
-          .join("\n")
+        isNl
+          ? [
+              "01. gosseye/ui   [LIVE] https://gosseye.dev/ui/     38 React + TS componenten",
+              "02. Pulse        [LIVE] https://gosseye.dev/pulse/  Recruitment pipeline op @gosseye/ui",
+              "03. EventsGrid   [LIVE] https://gosseye.dev/events/ Evenementen & tickets op @gosseye/ui"
+            ].join("\n")
+          : [
+              "01. gosseye/ui   [LIVE] https://gosseye.dev/ui/     38 React + TS components",
+              "02. Pulse        [LIVE] https://gosseye.dev/pulse/  Hiring pipeline on @gosseye/ui",
+              "03. EventsGrid   [LIVE] https://gosseye.dev/events/ Event discovery on @gosseye/ui"
+            ].join("\n")
       );
       return;
     }
@@ -2204,9 +2207,9 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
 
     if (cmd === "stack") {
       appendTermLine(
-        "TypeScript · JavaScript · Python · React · Next.js · Tailwind CSS · Vite · Electron · FastAPI · Node.js · Phaser 4\n" +
-        "Data/Cloud: Firestore · Firebase Auth · Google Cloud Run · MCP · SQLite · Docker · Ollama · CDP · OpenCore\n" +
-        "AI: Claude Code · Cursor · Codex · Antigravity · Goose · Orca · T3 Code"
+        "Frontend: TypeScript · JavaScript · React 19 · HTML5 & CSS3 · Vite · Vitest\n" +
+        "UI Craft: Design Tokens · WAI-ARIA Accessibility · Responsive Systems · Vercel\n" +
+        "AI Workflow: Claude Code · Cursor · Codex · Antigravity (with human verification)"
       );
       return;
     }
