@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A reusable, framework-free UI kit based on the Luka Gosseye portfolio." />
+    <meta name="theme-color" content="#020202" />
+    <title>Portfolio UI Kit · Luka Gosseye</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./portfolio-kit.css" />
+    <script type="module">
+      import { initPortfolioKit } from "./portfolio-kit.js";
+
+      initPortfolioKit();
+    </script>
+  </head>
+  <body class="pk-page">
+    <a class="pk-skip-link" href="#main">Skip to content</a>
+
+    <header class="pk-header">
+      <div class="pk-container pk-header__inner">
+        <a class="pk-brand" href="#top" aria-label="Portfolio UI Kit home">
+          <span class="pk-brand__mark" aria-hidden="true">LG</span>
+          <span>PORTFOLIO KIT</span>
+        </a>
+
+        <nav class="pk-nav" id="kit-menu" data-pk-menu aria-label="UI kit sections">
+          <ul class="pk-nav__list">
+            <li><a href="#foundations">Foundations</a></li>
+            <li><a href="#effects">Effects</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#patterns">Patterns</a></li>
+          </ul>
+        </nav>
+
+        <div class="pk-header__tools">
+          <button type="button" class="pk-theme-toggle" data-pk-theme-toggle>
+            <span data-pk-theme-label>Use light theme</span>
+          </button>
+          <button
+            type="button"
+            class="pk-menu-toggle"
+            data-pk-menu-toggle
+            aria-expanded="false"
+            aria-controls="kit-menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="pk-main" id="main">
+      <section class="pk-hero pk-container" id="top" aria-labelledby="kit-title">
+        <div>
+          <p class="pk-eyebrow">A small system, ready to grow</p>
+          <h1 class="pk-display" id="kit-title">The portfolio, in pieces.</h1>
+          <p class="pk-lead">
+            A reusable foundation for new sites: the same monochrome palette, typography, and
+            interface patterns as the portfolio, without a framework or build dependency.
+          </p>
+          <div class="pk-actions">
+            <a class="pk-button pk-button--primary" href="#components">Explore components <span aria-hidden="true">↘</span></a>
+            <a class="pk-button pk-button--secondary" href="#patterns">View patterns</a>
+          </div>
+        </div>
+
+        <aside class="pk-card pk-card--featured" aria-label="Kit overview">
+          <p class="pk-card__meta"><span>PORTFOLIO UI KIT</span><span>V0.1</span></p>
+          <h2 class="pk-card__title">Start with the shared language.</h2>
+          <p class="pk-card__body">
+            Load the design tokens, then compose pages from accessible controls, cards, navigation,
+            and content patterns.
+          </p>
+          <div class="pk-card__footer">
+            <span class="pk-chip">HTML</span>
+            <span class="pk-chip">CSS</span>
+            <span class="pk-chip">ES modules</span>
+            <span class="pk-status pk-status--active">No dependencies</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="pk-section" id="foundations" aria-labelledby="foundations-title">
+        <div class="pk-container">
+          <header class="pk-section__header">
+            <p class="pk-section__index">01 / Foundations</p>
+            <h2 class="pk-section__title" id="foundations-title">Color and type set the tone.</h2>
+            <p class="pk-section__description">
+              These variables are extracted from the portfolio theme and shared by the kit and the
+              live site. Switch themes above to preview both palettes.
+            </p>
+          </header>
+
+          <div class="pk-swatch-grid" aria-label="Theme color tokens">
+            <div class="pk-swatch"><div class="pk-swatch__color" style="--pk-swatch: var(--bg)"></div><div class="pk-swatch__label"><span>Background</span><span>--bg</span></div></div>
+            <div class="pk-swatch"><div class="pk-swatch__color" style="--pk-swatch: var(--surface)"></div><div class="pk-swatch__label"><span>Surface</span><span>--surface</span></div></div>
+            <div class="pk-swatch"><div class="pk-swatch__color" style="--pk-swatch: var(--ink)"></div><div class="pk-swatch__label"><span>Ink</span><span>--ink</span></div></div>
+            <div class="pk-swatch"><div class="pk-swatch__color" style="--pk-swatch: var(--accent-blue)"></div><div class="pk-swatch__label"><span>Accent</span><span>--accent-blue</span></div></div>
+          </div>
+
+          <div class="pk-grid pk-grid--spaced">
+            <div class="pk-type-sample">
+              <p class="pk-type-sample__mono">Display · Geist Sans</p>
+              <p class="pk-type-sample__display">Make it clear.</p>
+              <p class="pk-card__body">Headlines use a tight, editorial scale with restrained letter spacing.</p>
+            </div>
+            <div class="pk-type-sample">
+              <p class="pk-type-sample__mono">Interface · Geist Mono</p>
+              <p class="pk-type-sample__mono">COMPONENT / 001 · READY</p>
+              <p class="pk-card__body">Monospace labels carry the portfolio's technical, catalog-like details.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pk-section" id="effects" aria-labelledby="effects-title">
+        <div class="pk-container">
+          <header class="pk-section__header">
+            <p class="pk-section__index">02 / WebGL Effects</p>
+            <h2 class="pk-section__title" id="effects-title">A living Bayer-dither field.</h2>
+            <p class="pk-section__description">
+              This shader-rendered monochrome field responds to pointer movement, scrolling, and the
+              active theme. It respects reduced-motion preferences and falls back to 2D canvas when
+              WebGL is unavailable.
+            </p>
+          </header>
+
+          <div class="pk-effect-stage">
+            <canvas class="pk-effect-stage__canvas" data-pk-bayer-dither aria-hidden="true"></canvas>
+            <div class="pk-effect-stage__caption">
+              <p class="pk-card__meta">WEBGL / BAYER 8×8</p>
+              <p>Motion follows the pointer; switch themes to see the palette invert.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pk-section" id="components" aria-labelledby="components-title">
+        <div class="pk-container">
+          <header class="pk-section__header">
+            <p class="pk-section__index">03 / Components</p>
+            <h2 class="pk-section__title" id="components-title">Small parts, consistent rules.</h2>
+            <p class="pk-section__description">
+              Buttons, labels, status markers, and cards cover the repeated interface pieces used
+              across the portfolio.
+            </p>
+          </header>
+
+          <div class="pk-grid pk-grid--three">
+            <article class="pk-card">
+              <p class="pk-card__meta">ACTION / 001</p>
+              <h3 class="pk-card__title">Buttons</h3>
+              <p class="pk-card__body">Primary, secondary, and quiet actions share one size and focus style.</p>
+              <div class="pk-card__footer">
+                <a class="pk-button pk-button--primary" href="#patterns">Primary</a>
+                <button class="pk-button pk-button--secondary" type="button">Secondary</button>
+              </div>
+            </article>
+
+            <article class="pk-card">
+              <p class="pk-card__meta">LABEL / 002</p>
+              <h3 class="pk-card__title">Tags and states</h3>
+              <p class="pk-card__body">Use chips for categories and status markers for clear, concise state.</p>
+              <div class="pk-card__footer">
+                <span class="pk-chip">Local-first</span>
+                <span class="pk-status pk-status--active">Available</span>
+                <span class="pk-status pk-status--draft">In progress</span>
+              </div>
+            </article>
+
+            <article class="pk-card pk-card--featured">
+              <p class="pk-card__meta"><span>CARD / 003</span><span>FEATURED</span></p>
+              <h3 class="pk-card__title">Featured surface</h3>
+              <p class="pk-card__body">A raised surface and slim accent border distinguish a lead project or callout.</p>
+              <div class="pk-card__footer"><a href="#patterns">Read the pattern <span aria-hidden="true">↗</span></a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pk-section" id="patterns" aria-labelledby="patterns-title">
+        <div class="pk-container">
+          <header class="pk-section__header">
+            <p class="pk-section__index">04 / Patterns</p>
+            <h2 class="pk-section__title" id="patterns-title">Composed for real pages.</h2>
+            <p class="pk-section__description">
+              The kit includes small interaction helpers for tab sets, mobile navigation, theme
+              controls, and accordions. They keep native HTML semantics and keyboard behavior.
+            </p>
+          </header>
+
+          <div class="pk-grid">
+            <div class="pk-tabs" data-pk-tabs>
+              <div class="pk-tabs__list" role="tablist" aria-label="Project detail examples">
+                <button class="pk-tab" id="tab-overview" type="button" role="tab" data-pk-tab aria-selected="true" aria-controls="panel-overview">Overview</button>
+                <button class="pk-tab" id="tab-details" type="button" role="tab" data-pk-tab aria-selected="false" aria-controls="panel-details" tabindex="-1">Details</button>
+              </div>
+              <section class="pk-tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+                <p class="pk-card__meta">PROJECT / OVERVIEW</p>
+                <h3 class="pk-card__title">A focused project summary.</h3>
+                <p class="pk-card__body">Keep the first view concise; put secondary information in its own tab or section.</p>
+              </section>
+              <section class="pk-tab-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details" hidden>
+                <p class="pk-card__meta">PROJECT / DETAILS</p>
+                <h3 class="pk-card__title">More room for specifics.</h3>
+                <p class="pk-card__body">Tab navigation supports click, arrow keys, Home, and End.</p>
+              </section>
+            </div>
+
+            <form class="pk-form">
+              <p class="pk-card__meta">CONTACT / FORM FIELDS</p>
+              <div class="pk-form__row">
+                <div class="pk-field"><label for="sample-name">Name</label><input id="sample-name" name="name" autocomplete="name" placeholder="Your name" /></div>
+                <div class="pk-field"><label for="sample-email">Email</label><input id="sample-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+              </div>
+              <div class="pk-field"><label for="sample-message">Message</label><textarea id="sample-message" name="message" placeholder="A clear field with a visible focus state."></textarea><p class="pk-field__hint">Use native input types and labels for accessible forms.</p></div>
+              <div><button class="pk-button pk-button--primary" type="button">Send message <span aria-hidden="true">↗</span></button></div>
+            </form>
+          </div>
+
+          <div class="pk-pattern">
+            <p class="pk-eyebrow">Accordion / single open</p>
+            <div class="pk-accordion" data-pk-accordion data-single-open>
+              <div class="pk-accordion__item is-open">
+                <h3 class="pk-accordion__heading"><button class="pk-accordion__trigger" type="button" data-pk-accordion-trigger aria-expanded="true" aria-controls="panel-kit-1"><span class="pk-accordion__number">Q. 001 /</span><span>How do I use the kit in a new site?</span><span class="pk-accordion__icon" aria-hidden="true">+</span></button></h3>
+                <div class="pk-accordion-panel" id="panel-kit-1"><p>Load <code>tokens.css</code> and <code>portfolio-kit.css</code>, then import <code>initPortfolioKit</code> from the JavaScript module. The README includes a copy-ready example.</p></div>
+              </div>
+              <div class="pk-accordion__item">
+                <h3 class="pk-accordion__heading"><button class="pk-accordion__trigger" type="button" data-pk-accordion-trigger aria-expanded="false" aria-controls="panel-kit-2"><span class="pk-accordion__number">Q. 002 /</span><span>Can I adjust the colors?</span><span class="pk-accordion__icon" aria-hidden="true">+</span></button></h3>
+                <div class="pk-accordion-panel" id="panel-kit-2" hidden><p>Yes. Override the CSS custom properties in <code>tokens.css</code>, or set <code>data-theme="light"</code> on the document element.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pk-container pk-footer">
+      <span>PORTFOLIO UI KIT · A FRAMEWORK-FREE STARTING POINT</span>
+      <span>Usage notes: portfolio-kit/README.md</span>
+    </footer>
+  </body>
+</html>

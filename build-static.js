@@ -221,6 +221,11 @@ async function buildSite() {
     }
   }
 
+  fs.cpSync(path.join(ROOT, "portfolio-kit"), path.join(PORTFOLIO_OUT, "portfolio-kit"), {
+    recursive: true,
+    filter: (file) => !["README.md", "package.json", "portfolio-kit.test.js"].includes(path.basename(file))
+  });
+
   const temporaryRoot = fs.mkdtempSync(path.join(ROOT, ".site-build-"));
 
   try {

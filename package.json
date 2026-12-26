@@ -5,7 +5,8 @@
   "description": "Architectural bilingual portfolio & CV dossier for Luka Gosseye",
   "scripts": {
     "start": "node local-server.js",
-    "build": "node build-static.js"
+    "build": "node build-static.js",
+    "test:ui-kit": "node --test portfolio-kit/portfolio-kit.test.js"
   },
   "dependencies": {
     "@sparticuz/chromium": "158.0.1",
