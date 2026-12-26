@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-select",
+  "type": "registry:ui",
+  "title": "BaseSelect",
+  "description": "BaseSelect component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseSelect.tsx",
+      "type": "registry:ui",
+      "content": "import { Select } from \"@base-ui/react/select\";\nimport { Check, ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseSelectOption {\n  value: string;\n  label: string;\n  disabled?: boolean;\n}\n\nexport interface BaseSelectProps {\n  options: BaseSelectOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  placeholder?: string;\n  label?: string;\n  disabled?: boolean;\n  className?: string;\n}\n\n/** Accessible select dropdown with typeahead and checkmark indicator. */\nexport function BaseSelect({\n  options,\n  value,\n  defaultValue,\n  onValueChange,\n  placeholder = \"Select an option...\",\n  label,\n  disabled = false,\n  className\n}: BaseSelectProps) {\n  const items = options.map((opt) => ({ value: opt.value, label: opt.label }));\n\n  return (\n    <div className={cn(\"flex flex-col gap-1.5\", className)}>\n      <Select.Root\n        items={items}\n        value={value}\n        defaultValue={defaultValue}\n        disabled={disabled}\n        onValueChange={(nextValue) => {\n          if (typeof nextValue === \"string\") {\n            onValueChange?.(nextValue);\n          }\n        }}\n      >\n        {label && (\n          <Select.Label className=\"font-mono text-xs font-medium text-muted-foreground\">\n            {label}\n          </Select.Label>\n        )}\n        <Select.Trigger className=\"inline-flex h-9 min-w-48 items-center justify-between gap-2 rounded-sm border border-border-strong bg-surface px-3 font-mono text-[13px] text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer\">\n          <Select.Value placeholder={placeholder} className=\"truncate\" />\n          <Select.Icon className=\"text-muted-foreground\">\n            <ChevronDown className=\"size-3.5\" aria-hidden=\"true\" />\n          </Select.Icon>\n        </Select.Trigger>\n        <Select.Portal>\n          <Select.Positioner sideOffset={6} alignItemWithTrigger={false} className=\"z-50\">\n            <Select.Popup className=\"min-w-[var(--anchor-width)] rounded-md border border-border-strong bg-surface-elevated p-1 text-foreground shadow-lg transition-all duration-150 origin-[var(--transform-origin)] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\">\n              <Select.List className=\"max-h-60 overflow-y-auto outline-none\">\n                {options.map((opt) => (\n                  <Select.Item\n                    key={opt.value}\n                    value={opt.value}\n                    disabled={opt.disabled}\n                    className=\"flex items-center justify-between gap-3 rounded-sm px-2.5 py-1.5 font-mono text-[13px] text-foreground outline-none select-none cursor-pointer data-[highlighted]:bg-surface-hover data-[selected]:text-signal data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed\"\n                  >\n                    <Select.ItemText>{opt.label}</Select.ItemText>\n                    <Select.ItemIndicator>\n                      <Check className=\"size-3.5 text-signal\" aria-hidden=\"true\" />\n                    </Select.ItemIndicator>\n                  </Select.Item>\n                ))}\n              </Select.List>\n            </Select.Popup>\n          </Select.Positioner>\n        </Select.Portal>\n      </Select.Root>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

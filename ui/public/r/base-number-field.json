@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-number-field",
+  "type": "registry:ui",
+  "title": "BaseNumberField",
+  "description": "BaseNumberField component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseNumberField.tsx",
+      "type": "registry:ui",
+      "content": "import { useId } from \"react\";\nimport { NumberField } from \"@base-ui/react/number-field\";\nimport { Minus, Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseNumberFieldProps {\n  label?: string;\n  value?: number | null;\n  defaultValue?: number;\n  onValueChange?: (value: number | null) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  disabled?: boolean;\n  className?: string;\n}\n\n/** Scrubbable numeric stepper input built on @base-ui/react/number-field. */\nexport function BaseNumberField({\n  label,\n  value,\n  defaultValue = 0,\n  onValueChange,\n  min,\n  max,\n  step = 1,\n  disabled = false,\n  className\n}: BaseNumberFieldProps) {\n  const id = useId();\n\n  return (\n    <NumberField.Root\n      id={id}\n      value={value}\n      defaultValue={value === undefined ? defaultValue : undefined}\n      onValueChange={(nextValue) => onValueChange?.(nextValue)}\n      min={min}\n      max={max}\n      step={step}\n      disabled={disabled}\n      className={cn(\"flex flex-col items-start gap-1.5\", className)}\n    >\n      {label && (\n        <NumberField.ScrubArea className=\"cursor-ew-resize select-none\">\n          <label\n            htmlFor={id}\n            className=\"cursor-ew-resize font-mono text-xs font-medium text-muted-foreground\"\n          >\n            {label}\n          </label>\n        </NumberField.ScrubArea>\n      )}\n      <NumberField.Group className=\"inline-flex h-9 items-center overflow-hidden rounded-sm border border-border-strong bg-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring\">\n        <NumberField.Decrement\n          aria-label=\"Decrease value\"\n          className=\"inline-flex h-full w-9 items-center justify-center border-r border-border text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer\"\n        >\n          <Minus className=\"size-3.5\" aria-hidden=\"true\" />\n        </NumberField.Decrement>\n        <NumberField.Input className=\"h-full w-20 bg-transparent text-center font-mono text-[13px] tabular-nums text-foreground outline-none disabled:opacity-45\" />\n        <NumberField.Increment\n          aria-label=\"Increase value\"\n          className=\"inline-flex h-full w-9 items-center justify-center border-l border-border text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer\"\n        >\n          <Plus className=\"size-3.5\" aria-hidden=\"true\" />\n        </NumberField.Increment>\n      </NumberField.Group>\n    </NumberField.Root>\n  );\n}\n"
+    }
+  ]
+}

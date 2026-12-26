@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-switch",
+  "type": "registry:ui",
+  "title": "BaseSwitch",
+  "description": "BaseSwitch component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseSwitch.tsx",
+      "type": "registry:ui",
+      "content": "import { Switch } from \"@base-ui/react/switch\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseSwitchProps {\n  label: string;\n  description?: string;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  disabled?: boolean;\n  className?: string;\n}\n\n/** Accessible toggle switch built on @base-ui/react/switch. */\nexport function BaseSwitch({\n  label,\n  description,\n  checked,\n  defaultChecked,\n  onCheckedChange,\n  disabled = false,\n  className\n}: BaseSwitchProps) {\n  return (\n    <label\n      className={cn(\n        \"flex items-start gap-3 select-none\",\n        disabled ? \"cursor-not-allowed opacity-50\" : \"cursor-pointer\",\n        className\n      )}\n    >\n      <Switch.Root\n        checked={checked}\n        defaultChecked={defaultChecked}\n        disabled={disabled}\n        onCheckedChange={(nextChecked) => onCheckedChange?.(nextChecked)}\n        className=\"relative mt-0.5 inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-border-strong bg-surface p-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[checked]:border-accent data-[checked]:bg-accent cursor-pointer disabled:cursor-not-allowed\"\n      >\n        <Switch.Thumb className=\"block size-3.5 rounded-full bg-muted-foreground transition-transform duration-150 data-[checked]:translate-x-4 data-[checked]:bg-accent-foreground\" />\n      </Switch.Root>\n      <span className=\"flex flex-col gap-0.5\">\n        <span className=\"font-mono text-[13px] font-medium text-foreground\">\n          {label}\n        </span>\n        {description && (\n          <span className=\"text-xs text-muted-foreground\">{description}</span>\n        )}\n      </span>\n    </label>\n  );\n}\n"
+    }
+  ]
+}

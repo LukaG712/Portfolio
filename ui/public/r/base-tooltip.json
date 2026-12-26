@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-tooltip",
+  "type": "registry:ui",
+  "title": "BaseTooltip",
+  "description": "BaseTooltip component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseTooltip.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactElement, ReactNode } from \"react\";\nimport { Tooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nexport type BaseTooltipSide = \"top\" | \"bottom\" | \"left\" | \"right\";\n\nexport interface BaseTooltipProviderProps {\n  delay?: number;\n  closeDelay?: number;\n  children: ReactNode;\n}\n\n/** Shared delay group provider for BaseTooltip instances. */\nexport function BaseTooltipProvider({\n  delay = 250,\n  closeDelay = 80,\n  children\n}: BaseTooltipProviderProps) {\n  return (\n    <Tooltip.Provider delay={delay} closeDelay={closeDelay}>\n      {children}\n    </Tooltip.Provider>\n  );\n}\n\nexport interface BaseTooltipProps {\n  content: ReactNode;\n  side?: BaseTooltipSide;\n  children: ReactElement;\n  className?: string;\n}\n\n/** Accessible hover/focus tooltip built on @base-ui/react/tooltip. */\nexport function BaseTooltip({\n  content,\n  side = \"top\",\n  children,\n  className\n}: BaseTooltipProps) {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger render={children} />\n      <Tooltip.Portal>\n        <Tooltip.Positioner side={side} sideOffset={8} className=\"z-50\">\n          <Tooltip.Popup\n            className={cn(\n              \"rounded-sm border border-border-strong bg-surface-elevated px-2.5 py-1.5 font-mono text-xs text-foreground shadow-sm transition-all duration-150 origin-[var(--transform-origin)] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\",\n              className\n            )}\n          >\n            {content}\n          </Tooltip.Popup>\n        </Tooltip.Positioner>\n      </Tooltip.Portal>\n    </Tooltip.Root>\n  );\n}\n"
+    }
+  ]
+}

@@ -69,6 +69,45 @@ body {
   gap: 10px;
 }
 
+.docs-lib-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+  gap: 2px;
+}
+
+.docs-lib-switch-btn {
+  appearance: none;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-ink-muted);
+  font-family: var(--ui-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--ui-transition), color var(--ui-transition);
+}
+
+.docs-lib-switch-btn:hover {
+  color: var(--ui-ink);
+}
+
+.docs-lib-switch-btn.is-active {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+}
+
+.docs-lib-switch-btn:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 1px;
+}
+
 .docs-shell {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);

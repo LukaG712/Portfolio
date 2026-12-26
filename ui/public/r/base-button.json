@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-button",
+  "type": "registry:ui",
+  "title": "BaseButton",
+  "description": "BaseButton component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "lucide-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseButton.tsx",
+      "type": "registry:ui",
+      "content": "import type { ButtonHTMLAttributes } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { Loader2 } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const baseButtonVariants = cva(\n  \"inline-flex items-center justify-center gap-2 rounded-sm border font-mono font-medium tracking-wide leading-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-45 disabled:cursor-not-allowed\",\n  {\n    variants: {\n      variant: {\n        primary:\n          \"bg-accent text-accent-foreground border-accent hover:opacity-90\",\n        secondary:\n          \"bg-surface text-foreground border-border-strong hover:bg-surface-hover hover:border-muted-foreground\",\n        ghost:\n          \"bg-transparent text-foreground border-transparent hover:bg-surface hover:border-border\",\n        danger:\n          \"bg-danger/15 text-danger border-danger hover:bg-danger hover:text-white\"\n      },\n      size: {\n        sm: \"h-[30px] px-2.5 text-xs\",\n        md: \"h-9 px-3.5 text-[13px]\",\n        lg: \"h-11 px-4.5 text-sm\"\n      }\n    },\n    defaultVariants: {\n      variant: \"primary\",\n      size: \"md\"\n    }\n  }\n);\n\nexport type BaseButtonVariant = NonNullable<\n  VariantProps<typeof baseButtonVariants>[\"variant\"]\n>;\nexport type BaseButtonSize = NonNullable<\n  VariantProps<typeof baseButtonVariants>[\"size\"]\n>;\n\nexport interface BaseButtonProps\n  extends ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof baseButtonVariants> {\n  loading?: boolean;\n}\n\n/** CVA-styled button with loading state and @gosseye/ui token parity. */\nexport function BaseButton({\n  className,\n  variant,\n  size,\n  loading = false,\n  disabled,\n  children,\n  type = \"button\",\n  ...props\n}: BaseButtonProps) {\n  return (\n    <button\n      type={type}\n      disabled={disabled || loading}\n      aria-busy={loading || undefined}\n      className={cn(baseButtonVariants({ variant, size }), className)}\n      {...props}\n    >\n      {loading && <Loader2 className=\"size-3.5 animate-spin\" aria-hidden=\"true\" />}\n      {children}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

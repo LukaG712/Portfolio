@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-popover",
+  "type": "registry:ui",
+  "title": "BasePopover",
+  "description": "BasePopover component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BasePopover.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { Popover } from \"@base-ui/react/popover\";\nimport { cn } from \"@/lib/utils\";\n\nexport type BasePopoverSide = \"top\" | \"bottom\" | \"left\" | \"right\";\nexport type BasePopoverAlign = \"start\" | \"center\" | \"end\";\n\nexport interface BasePopoverProps {\n  trigger: ReactNode;\n  title?: string;\n  description?: string;\n  children: ReactNode;\n  side?: BasePopoverSide;\n  align?: BasePopoverAlign;\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  className?: string;\n}\n\n/** Collision-aware floating popover built on @base-ui/react/popover. */\nexport function BasePopover({\n  trigger,\n  title,\n  description,\n  children,\n  side = \"bottom\",\n  align = \"center\",\n  open,\n  onOpenChange,\n  className\n}: BasePopoverProps) {\n  return (\n    <Popover.Root\n      open={open}\n      onOpenChange={(nextOpen) => onOpenChange?.(nextOpen)}\n    >\n      <Popover.Trigger className=\"inline-flex h-9 items-center justify-center rounded-sm border border-border-strong bg-surface px-3.5 font-mono text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring cursor-pointer\">\n        {trigger}\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Positioner side={side} align={align} sideOffset={8} className=\"z-50\">\n          <Popover.Popup\n            className={cn(\n              \"w-72 rounded-md border border-border-strong bg-surface-elevated p-3.5 text-foreground shadow-lg transition-all duration-150 origin-[var(--transform-origin)] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\",\n              className\n            )}\n          >\n            <Popover.Arrow className=\"data-[side=bottom]:-top-1.5 data-[side=top]:-bottom-1.5 data-[side=left]:-right-1.5 data-[side=right]:-left-1.5 flex\">\n              <span className=\"size-2.5 rotate-45 border border-border-strong bg-surface-elevated\" />\n            </Popover.Arrow>\n            {(title || description) && (\n              <div className=\"mb-2 space-y-0.5\">\n                {title && (\n                  <Popover.Title className=\"m-0 font-mono text-xs font-semibold uppercase tracking-wider text-foreground\">\n                    {title}\n                  </Popover.Title>\n                )}\n                {description && (\n                  <Popover.Description className=\"m-0 text-xs text-muted-foreground\">\n                    {description}\n                  </Popover.Description>\n                )}\n              </div>\n            )}\n            <div className=\"text-[13px] leading-relaxed text-foreground\">\n              {children}\n            </div>\n          </Popover.Popup>\n        </Popover.Positioner>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n"
+    }
+  ]
+}
