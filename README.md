@@ -4,12 +4,16 @@ Bilingual (`EN` / `NL`) monochrome portfolio website for **Luka Gosseye**, built
 
 ## Features
 
-- **Monochrome Bayer Dither & Hero Spiral**: Real-time WebGL Bayer 8×8 dither background (`initEdoardoDitherBg`) paired with an interactive text spiral (`initSpiralStage`) supporting Dark & Light monochrome modes.
+- **Monochrome Bayer Dither & Hero Spiral**: Real-time WebGL Bayer 8×8 dither background (`portfolio-kit/webgl-effects.js`) paired with an interactive text spiral (`initSpiralStage`) supporting Dark & Light monochrome modes.
 - **Gosseye Software Ecosystem Showcase (`#orthese-ecosystem`)**: Interactive product-family showcase and SVG topology diagram covering `Gosseye Design` (flagship studio, live showcase & releases), `Gosseye Hub` (in development), `Gosseye Research` (`.orthese-handoff.json` capture sketch), and `Gosseye Library` (curated catalog sketch) with honest maturity boundaries. A concise standalone ecosystem page is available at `/gosseye/`, with a companion Design kit gallery at `/gosseye/libraries/`.
 - **Website Concept Showcase (`#websites`)**: Three bilingual, responsive storefront concepts (Pink Asphalt, Everything, and Kraftwerk Labs), with distinct visual previews, clear showcase-only labels, and direct GitHub source links; Gosseye remains featured first. The portfolio also retains its live 53-week GitHub contribution matrix.
 - **Animated System Specification & Terminal**: Interactive command terminal (`help`, legacy `orthese`, `projects`, `cv`, `stack`, `contact`, `clear`) and specification ledger (`#ascii-ledger`).
 - **CV & Technical Dossier**: Structured dossier (Campus Sint-Ursula Lier, Heilig Hartziekenhuis Lier IT Helpdesk internship, laptop rollout project, languages, and strengths) with Print/PDF export (`@media print`).
 - **Command Palette & UI Sound (`E`, `L`, `T`, `M`, `K`, `/`)**: Full keyboard navigation, instant EN/NL switching, Dark/Light monochrome toggle, optional Web Audio UI clicks, and a mailto-based contact form.
+
+## Portfolio UI Kit
+
+The framework-free [`portfolio-kit/`](portfolio-kit/README.md) contains the shared design tokens, reusable interface patterns, and the portfolio's Bayer-dither WebGL effect. Preview the kit at `/portfolio/portfolio-kit/` after running the static build; it includes the effect, buttons, cards, navigation, tags, tabs, accordions, and form controls.
 
 ## Local Development
 

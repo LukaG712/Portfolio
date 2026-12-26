@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node local-server.js",
     "build": "node build-static.js",
-    "screenshots": "node scripts/capture-screenshots.js"
+    "screenshots": "node scripts/capture-screenshots.js",
+    "test:ui-kit": "node --test portfolio-kit/portfolio-kit.test.js"
   },
   "devDependencies": {
     "playwright-core": "1.66.1",
