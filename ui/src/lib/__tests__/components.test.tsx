@@ -22,9 +22,7 @@ import {
   EmptyState,
   Field,
   FileDropzone,
-  HeroGrid,
   HeroSpiral,
-  HeroTerminal,
   Input,
   Kbd,
   Navbar,
@@ -387,22 +385,6 @@ describe("@gosseye/ui components", () => {
     expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Page 3" }));
     expect(screen.getByRole("button", { name: "Page 3" })).toHaveAttribute("aria-current", "page");
-  });
-
-  it("HeroGrid and HeroTerminal render and run commands", async () => {
-    const user = userEvent.setup();
-    render(
-      <>
-        <HeroGrid title="Design System" subtitle="Monochrome primitives" />
-        <HeroTerminal
-          commands={[{ name: "stack", output: "React 19 + TypeScript" }]}
-        />
-      </>
-    );
-
-    expect(screen.getByRole("heading", { name: "Design System" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "stack" }));
-    expect(screen.getByText("React 19 + TypeScript")).toBeInTheDocument();
   });
 
   it("SegmentedControl navigates with ArrowRight", async () => {

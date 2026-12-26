@@ -15,7 +15,7 @@ const NAV_GROUPS = [
   {
     heading: "Navigation",
     items: [
-      { id: "navbar", label: "Navbar (3 Styles)" },
+      { id: "navbar", label: "Navbar" },
       { id: "breadcrumbs", label: "Breadcrumbs" },
       { id: "pagination", label: "Pagination" },
       { id: "tabs", label: "Tabs" }
@@ -25,8 +25,6 @@ const NAV_GROUPS = [
     heading: "Hero & Motion",
     items: [
       { id: "herospiral", label: "HeroSpiral" },
-      { id: "herogrid", label: "HeroGrid" },
-      { id: "heroterminal", label: "HeroTerminal" },
       { id: "odometer", label: "OdometerText" },
       { id: "marquee", label: "Marquee" }
     ]
@@ -161,7 +159,7 @@ export function App() {
               type="search"
               value={navFilter}
               onChange={(e) => setNavFilter(e.target.value)}
-              placeholder="Filter 38 components..."
+              placeholder="Filter 36 components..."
               aria-label="Filter components"
             />
           </div>
@@ -198,7 +196,7 @@ export function App() {
 
             <div className="docs-stat-grid">
               <div className="docs-stat">
-                <strong>38</strong>
+                <strong>36</strong>
                 <span>Accessible Components</span>
               </div>
               <div className="docs-stat">
@@ -210,7 +208,7 @@ export function App() {
                 <span>TypeScript Mode</span>
               </div>
               <div className="docs-stat">
-                <strong>28 / 28</strong>
+                <strong>27 / 27</strong>
                 <span>Vitest Assertions</span>
               </div>
             </div>

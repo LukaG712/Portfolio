@@ -70,16 +70,9 @@ export { OdometerText, type OdometerTextProps } from "./components/OdometerText"
 export {
   Navbar,
   type NavbarProps,
-  type NavbarVariant,
   type NavItem
 } from "./components/Navbar";
 export { HeroSpiral, type HeroSpiralProps } from "./components/HeroSpiral";
-export { HeroGrid, type HeroGridProps } from "./components/HeroGrid";
-export {
-  HeroTerminal,
-  type HeroTerminalProps,
-  type TerminalCommand
-} from "./components/HeroTerminal";
 export { Marquee, type MarqueeProps } from "./components/Marquee";
 export {
   CommandPalette,

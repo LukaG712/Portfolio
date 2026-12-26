@@ -3,17 +3,14 @@ import {
   Breadcrumbs,
   Navbar,
   Pagination,
-  SegmentedControl,
   Tab,
   TabList,
   TabPanel,
-  Tabs,
-  type NavbarVariant
+  Tabs
 } from "../../lib";
 import { ComponentDoc } from "../ComponentDoc";
 
 export function NavigationShowcases() {
-  const [navVariant, setNavVariant] = useState<NavbarVariant>("bar");
   const [activeNav, setActiveNav] = useState("works");
   const [page, setPage] = useState(2);
 
@@ -51,11 +48,10 @@ export function NavigationShowcases() {
     <>
       <ComponentDoc
         id="navbar"
-        name="Navbar (3 Variants)"
-        description="Responsive architectural topbar with 3 visual styles (Bar, Minimal, Floating), odometer links, active route indicator, live status ping, and mobile drawer."
+        name="Navbar"
+        description="Responsive architectural portfolio topbar with odometer links, active route indicator, live status ping, and mobile drawer."
         a11yNotes="Uses semantic <header> and <nav aria-label='Primary navigation'>, sets aria-current='page' on the active link, and manages aria-expanded + aria-controls on the mobile toggle."
         code={`<Navbar
-  variant="${navVariant}"
   brand="Luka Gosseye"
   activeId="${activeNav}"
   statusText="Available"
@@ -66,34 +62,19 @@ export function NavigationShowcases() {
   ]}
 />`}
         propsTable={[
-          { name: "variant", type: '"bar" | "minimal" | "floating"', defaultValue: '"bar"', description: "Header chrome style." },
           { name: "brand", type: "ReactNode", description: "Left-aligned brand mark or text." },
           { name: "items", type: "NavItem[]", description: "Navigation items with optional click handlers." },
           { name: "activeId", type: "string", description: "Marks active link with aria-current='page'." },
           { name: "statusText", type: "string", description: "Optional live pulsing status indicator." }
         ]}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <SegmentedControl
-            label="Navbar variant"
-            size="sm"
-            value={navVariant}
-            onValueChange={(v) => setNavVariant(v as NavbarVariant)}
-            options={[
-              { value: "bar", label: "Bar" },
-              { value: "minimal", label: "Minimal" },
-              { value: "floating", label: "Floating Pill" }
-            ]}
-          />
-          <Navbar
-            variant={navVariant}
-            brand="Luka Gosseye"
-            brandHref="#navbar"
-            activeId={activeNav}
-            statusText="Antwerp"
-            items={navItems}
-          />
-        </div>
+        <Navbar
+          brand="Luka Gosseye"
+          brandHref="#navbar"
+          activeId={activeNav}
+          statusText="Antwerp"
+          items={navItems}
+        />
       </ComponentDoc>
 
       <ComponentDoc

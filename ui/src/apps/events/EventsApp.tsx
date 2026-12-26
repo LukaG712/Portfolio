@@ -15,7 +15,6 @@ import {
   Drawer,
   EmptyState,
   Field,
-  HeroGrid,
   Input,
   Marquee,
   Navbar,
@@ -214,46 +213,52 @@ function EventsInner() {
 
   return (
     <>
-      <div style={{ padding: "12px 16px 0" }}>
-        <Navbar
-          variant="floating"
-          brand="EventsGrid"
-          brandHref="/events/"
-          activeId="events"
-          items={[
-            { id: "portfolio", label: "Portfolio", href: "/portfolio/" },
-            { id: "ui", label: "UI Library", href: "/ui/" },
-            { id: "pulse", label: "Pulse", href: "/pulse/" },
-            { id: "events", label: "EventsGrid", href: "/events/" }
-          ]}
-          actions={
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <Button size="sm" variant="primary" onClick={() => setBagOpen(true)}>
-                Bag ({totalTickets})
-              </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-              >
-                {theme === "dark" ? "DARK" : "LIGHT"}
-              </Button>
-            </div>
-          }
-        />
-      </div>
+      <Navbar
+        sticky
+        brand="EventsGrid"
+        brandHref="/events/"
+        statusText="Built on @gosseye/ui"
+        activeId="events"
+        items={[
+          { id: "portfolio", label: "Portfolio", href: "/portfolio/" },
+          { id: "ui", label: "UI Library", href: "/ui/" },
+          { id: "pulse", label: "Pulse", href: "/pulse/" },
+          { id: "events", label: "EventsGrid", href: "/events/" }
+        ]}
+        actions={
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Button size="sm" variant="primary" onClick={() => setBagOpen(true)}>
+              Bag ({totalTickets})
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            >
+              {theme === "dark" ? "DARK" : "LIGHT"}
+            </Button>
+          </div>
+        }
+      />
 
       <main className="app-shell">
-        <HeroGrid
-          eyebrow="EVENTSGRID // BUILT ON @GOSSEYE/UI"
-          title="Discover engineering & design events across Belgium."
-          subtitle="Filter by track, budget, and date, reserve seats in your ticket bag, and complete checkout—all powered by @gosseye/ui primitives."
-          actions={
-            <Button onClick={() => setBagOpen(true)}>
-              Open Ticket Bag ({totalTickets})
-            </Button>
-          }
-        />
+        <section
+          className="app-toolbar"
+          style={{ alignItems: "flex-end", paddingBottom: 20, borderBottom: "1px solid var(--ui-border)" }}
+        >
+          <div style={{ maxWidth: 640 }}>
+            <Badge tone="neutral" size="sm">EVENTSGRID // BUILT ON @GOSSEYE/UI</Badge>
+            <h1 style={{ margin: "10px 0 8px", fontSize: "clamp(24px, 3.2vw, 34px)", letterSpacing: "-0.03em", lineHeight: 1.15 }}>
+              Discover engineering &amp; design events across Belgium.
+            </h1>
+            <p style={{ margin: 0, color: "var(--ui-ink-muted)" }}>
+              Filter by track, budget, and date, reserve seats in your ticket bag, and complete checkout—all powered by @gosseye/ui primitives.
+            </p>
+          </div>
+          <Button onClick={() => setBagOpen(true)}>
+            Open Ticket Bag ({totalTickets})
+          </Button>
+        </section>
 
         <Marquee
           items={[

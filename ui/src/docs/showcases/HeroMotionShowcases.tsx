@@ -3,9 +3,7 @@ import {
   Badge,
   Button,
   Field,
-  HeroGrid,
   HeroSpiral,
-  HeroTerminal,
   Input,
   Marquee,
   OdometerText
@@ -54,63 +52,6 @@ export function HeroMotionShowcases() {
             badge={<Badge tone="neutral" size="sm">Hover · Click &amp; Hold</Badge>}
           />
         </div>
-      </ComponentDoc>
-
-      <ComponentDoc
-        id="herogrid"
-        name="HeroGrid"
-        description="Architectural dot-grid hero stage with pointer-tracking radial spotlight glow, eyebrow badge, and dual CTA slot."
-        a11yNotes="Uses semantic <section> and <h2> hierarchy; the decorative spotlight layer is marked aria-hidden='true'."
-        code={`<HeroGrid
-  eyebrow="DESIGN SYSTEM // V1"
-  title="Accessible React primitives, built for speed."
-  subtitle="Zero external UI dependencies, strict TypeScript, and theme parity."
-  actions={<Button>Get Started</Button>}
-/>`}
-        propsTable={[
-          { name: "eyebrow", type: "string", description: "Optional status badge above headline." },
-          { name: "title", type: "string", description: "Hero headline." },
-          { name: "subtitle", type: "string", description: "Supporting copy." },
-          { name: "actions", type: "ReactNode", description: "CTA buttons slot." }
-        ]}
-      >
-        <HeroGrid
-          eyebrow="ARCHITECTURE // FRONTEND"
-          title="Turn designs into fast, accessible interfaces."
-          subtitle="Move your cursor across the dot grid to test the radial spotlight."
-          actions={
-            <>
-              <Button variant="primary">Explore Components</Button>
-              <Button variant="secondary">View Tokens</Button>
-            </>
-          }
-        />
-      </ComponentDoc>
-
-      <ComponentDoc
-        id="heroterminal"
-        name="HeroTerminal"
-        description="Interactive CLI hero shell with clickable command chips, live input, and monochrome output log."
-        a11yNotes="Wrapped in role='region' with aria-live='polite' log output and labeled text input."
-        code={`<HeroTerminal
-  commands={[
-    { name: "stack", output: "React 19 · TypeScript · CSS Tokens · Vitest" },
-    { name: "contact", output: "gosseyeluka@gmail.com" }
-  ]}
-/>`}
-        propsTable={[
-          { name: "commands", type: "TerminalCommand[]", description: "Array of { name, output } commands." },
-          { name: "prompt", type: "string", defaultValue: '"~/ui >"', description: "Shell prompt prefix." },
-          { name: "title", type: "string", description: "Terminal header bar title." }
-        ]}
-      >
-        <HeroTerminal
-          commands={[
-            { name: "stack", output: "React 19 · Strict TypeScript · Zero UI Deps · Vitest" },
-            { name: "a11y", output: "Roving tabIndex · Focus traps · aria-live · Reduced motion" },
-            { name: "contact", output: "gosseyeluka@gmail.com · Lint, Antwerp" }
-          ]}
-        />
       </ComponentDoc>
 
       <ComponentDoc

@@ -250,7 +250,6 @@ function PulseInner() {
     <>
       <Navbar
         sticky
-        variant="bar"
         brand="Pulse // Hiring"
         brandHref="/pulse/"
         statusText="Built on @gosseye/ui"
