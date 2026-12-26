@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Accordion,
   Badge,
   Button,
   Card,
@@ -8,16 +9,21 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  CommandPalette,
   DataTable,
   Dialog,
   Field,
+  HeroSpiral,
   Input,
+  Navbar,
+  OdometerText,
   Select,
   Switch,
   Tab,
   TabList,
   TabPanel,
   Tabs,
+  Tooltip,
   useToast,
   type DataTableColumn
 } from "../lib";
@@ -59,6 +65,9 @@ export function ComponentShowcases() {
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState("works");
+  const [spiralPhrase, setSpiralPhrase] = useState("LUKA GOSSEYE ");
   const [framework, setFramework] = useState("react");
   const { toast } = useToast();
 
@@ -73,6 +82,132 @@ export function ComponentShowcases() {
 
   return (
     <>
+      <ComponentDoc
+        id="navbar"
+        name="Navbar"
+        description="Responsive architectural topbar with centered odometer links, active route indicator, live status ping, and mobile drawer."
+        a11yNotes="Uses semantic <header> and <nav aria-label='Primary navigation'>, sets aria-current='page' on the active link, and manages aria-expanded + aria-controls on the mobile menu button."
+        code={`<Navbar
+  brand="Luka Gosseye"
+  activeId={activeNav}
+  statusText="Available"
+  items={[
+    { id: "works", label: "Works", href: "#works" },
+    { id: "ui", label: "UI Library", href: "#ui" },
+    { id: "contact", label: "Contact", href: "#contact" }
+  ]}
+/>`}
+        propsTable={[
+          { name: "brand", type: "ReactNode", description: "Left-aligned brand mark or text." },
+          { name: "items", type: "NavItem[]", description: "Array of { id, label, href, onClick? }." },
+          { name: "activeId", type: "string", description: "Marks matching item with aria-current='page'." },
+          { name: "statusText", type: "string", description: "Optional live pulsing status indicator." },
+          { name: "sticky", type: "boolean", defaultValue: "false", description: "Sticks navbar to top of viewport." }
+        ]}
+      >
+        <Navbar
+          brand="Luka Gosseye"
+          brandHref="#navbar"
+          activeId={activeNav}
+          statusText="Available in Antwerp"
+          items={[
+            {
+              id: "works",
+              label: "Works",
+              href: "#navbar",
+              onClick: (e) => {
+                e.preventDefault();
+                setActiveNav("works");
+              }
+            },
+            {
+              id: "process",
+              label: "Process",
+              href: "#navbar",
+              onClick: (e) => {
+                e.preventDefault();
+                setActiveNav("process");
+              }
+            },
+            {
+              id: "contact",
+              label: "Contact",
+              href: "#navbar",
+              onClick: (e) => {
+                e.preventDefault();
+                setActiveNav("contact");
+              }
+            }
+          ]}
+          actions={
+            <Button variant="secondary" size="sm" onClick={() => setCmdOpen(true)}>
+              ⌘K
+            </Button>
+          }
+        />
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="herospiral"
+        name="HeroSpiral"
+        description="Interactive concentric kinetic typography canvas ported from gosseye.dev/portfolio. Responds to cursor proximity, click-and-hold charge, release ripples, and theme changes."
+        a11yNotes="Canvas carries role='img' with aria-label, provides a keyboard-accessible Hold button (aria-pressed), and freezes to a static frame when prefers-reduced-motion: reduce is active."
+        code={`<HeroSpiral
+  phrase="LUKA GOSSEYE "
+  ringCount={18}
+  height={340}
+  badge={<Badge tone="accent" size="sm">CANVAS 2D</Badge>}
+/>`}
+        propsTable={[
+          { name: "phrase", type: "string", defaultValue: '"GOSSEYE UI "', description: "Repeating phrase rendered along concentric rings." },
+          { name: "ringCount", type: "number", defaultValue: "18", description: "Number of concentric typography rings." },
+          { name: "height", type: "number", defaultValue: "360", description: "Stage height in pixels." },
+          { name: "showHoldControl", type: "boolean", defaultValue: "true", description: "Shows interactive CLICK & HOLD button." }
+        ]}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ maxWidth: 320 }}>
+            <Field label="Spiral phrase">
+              {(props) => (
+                <Input
+                  {...props}
+                  value={spiralPhrase}
+                  onChange={(e) => setSpiralPhrase(e.target.value.toUpperCase() || "GOSSEYE ")}
+                />
+              )}
+            </Field>
+          </div>
+          <HeroSpiral
+            phrase={spiralPhrase}
+            ringCount={18}
+            height={320}
+            badge={<Badge tone="neutral" size="sm">Hover · Click &amp; Hold</Badge>}
+          />
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="odometer"
+        name="OdometerText"
+        description="Per-character vertical roll micro-interaction used on navigation links and ticket buttons across gosseye.dev."
+        a11yNotes="Exposes a single clean aria-label on the wrapper while marking duplicated character stacks aria-hidden='true' so screen readers never read letters twice."
+        code={`<Button variant="secondary">
+  <OdometerText text="EXPLORE WORKS" />
+</Button>`}
+        propsTable={[
+          { name: "text", type: "string", description: "Text string to animate character-by-character." },
+          { name: "active", type: "boolean", defaultValue: "false", description: "Forces the rolled state programmatically." }
+        ]}
+      >
+        <div className="docs-preview-row">
+          <Button variant="primary">
+            <OdometerText text="EXPLORE WORKS" />
+          </Button>
+          <Button variant="secondary">
+            <OdometerText text="HOVER TO ROLL" />
+          </Button>
+        </div>
+      </ComponentDoc>
       <ComponentDoc
         id="button"
         name="Button"
@@ -377,6 +512,122 @@ toast({ title: "Saved", description: "Tokens synced.", tone: "success" });`}
           >
             Danger Toast
           </Button>
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="commandpalette"
+        name="CommandPalette"
+        description="Keyboard-first modal command launcher with live filtering, shortcut badges, and optional global Cmd/Ctrl+K binding."
+        a11yNotes="Implements role='dialog' + aria-modal='true', combobox + listbox wiring, ArrowUp/ArrowDown/Enter/Escape navigation, and restores focus on close."
+        code={`<CommandPalette
+  open={open}
+  onOpenChange={setOpen}
+  enableShortcut
+  items={[
+    { id: "tokens", label: "Jump to Design Tokens", shortcut: "T", onSelect: () => {} }
+  ]}
+/>`}
+        propsTable={[
+          { name: "open / onOpenChange", type: "boolean / fn", description: "Controlled visibility state." },
+          { name: "items", type: "CommandItem[]", description: "Searchable command actions." },
+          { name: "enableShortcut", type: "boolean", defaultValue: "false", description: "Enables global Cmd/Ctrl+K toggle." }
+        ]}
+      >
+        <div className="docs-preview-row">
+          <Button onClick={() => setCmdOpen(true)}>Open Command Palette</Button>
+          <span style={{ fontFamily: "var(--ui-font-mono)", fontSize: 12, color: "var(--ui-ink-muted)" }}>
+            Or press Ctrl+K / ⌘K
+          </span>
+          <CommandPalette
+            open={cmdOpen}
+            onOpenChange={setCmdOpen}
+            enableShortcut
+            items={[
+              {
+                id: "top",
+                label: "Jump to Overview",
+                group: "NAV",
+                shortcut: "O",
+                onSelect: () => document.getElementById("overview")?.scrollIntoView()
+              },
+              {
+                id: "spiral",
+                label: "Jump to HeroSpiral",
+                group: "NAV",
+                shortcut: "H",
+                onSelect: () => document.getElementById("herospiral")?.scrollIntoView()
+              },
+              {
+                id: "toast",
+                label: "Trigger Success Toast",
+                group: "ACTION",
+                shortcut: "T",
+                onSelect: () =>
+                  toast({ title: "Command executed", description: "Triggered via CommandPalette.", tone: "success" })
+              }
+            ]}
+          />
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="accordion"
+        name="Accordion"
+        description="Expandable disclosure list supporting single or multiple open panels."
+        a11yNotes="Connects each trigger button to its panel via aria-expanded, aria-controls, role='region', and aria-labelledby."
+        code={`<Accordion
+  type="single"
+  items={[
+    { id: "q1", title: "Zero UI dependencies?", content: "Built only with React + TypeScript." }
+  ]}
+/>`}
+        propsTable={[
+          { name: "items", type: "AccordionItem[]", description: "Array of { id, title, content }." },
+          { name: "type", type: '"single" | "multiple"', defaultValue: '"single"', description: "Allow one or many open panels." },
+          { name: "defaultOpenIds", type: "string[]", defaultValue: "[]", description: "Initially expanded item IDs." }
+        ]}
+      >
+        <Accordion
+          defaultOpenIds={["a1"]}
+          items={[
+            {
+              id: "a1",
+              title: "How are these components tested?",
+              content: "Every primitive is verified with Vitest, React Testing Library, and user-event for real keyboard and ARIA interactions."
+            },
+            {
+              id: "a2",
+              title: "Do all components share dark/light theme parity?",
+              content: "Yes. Both tokens.css and gosseye.dev read the same CSS custom properties and localStorage theme key."
+            }
+          ]}
+        />
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="tooltip"
+        name="Tooltip"
+        description="Lightweight hover and keyboard-focus hint bubble with 4 placement options."
+        a11yNotes="Opens on both hover and keyboard focus, closes on blur or Escape, and associates the tooltip via role='tooltip' + aria-describedby."
+        code={`<Tooltip content="Press Ctrl+K to search" placement="top">
+  <Button variant="secondary">Hover or Focus</Button>
+</Tooltip>`}
+        propsTable={[
+          { name: "content", type: "ReactNode", description: "Tooltip text or element." },
+          { name: "placement", type: '"top" | "bottom" | "left" | "right"', defaultValue: '"top"', description: "Relative position." }
+        ]}
+      >
+        <div className="docs-preview-row">
+          <Tooltip content="Top placement" placement="top">
+            <Button variant="secondary">Top</Button>
+          </Tooltip>
+          <Tooltip content="Bottom placement" placement="bottom">
+            <Button variant="secondary">Bottom</Button>
+          </Tooltip>
+          <Tooltip content="Right placement" placement="right">
+            <Button variant="secondary">Right</Button>
+          </Tooltip>
         </div>
       </ComponentDoc>
 

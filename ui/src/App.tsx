@@ -4,19 +4,45 @@ import { ComponentShowcases } from "./docs/ComponentShowcases";
 import { TokenShowcase } from "./docs/TokenShowcase";
 import "./docs/docs.css";
 
-const NAV_ITEMS = [
-  { id: "overview", label: "Overview" },
-  { id: "tokens", label: "Design Tokens" },
-  { id: "button", label: "Button" },
-  { id: "field", label: "Field & Input" },
-  { id: "switch", label: "Switch" },
-  { id: "badge", label: "Badge" },
-  { id: "card", label: "Card" },
-  { id: "tabs", label: "Tabs" },
-  { id: "dialog", label: "Dialog" },
-  { id: "select", label: "Select" },
-  { id: "toast", label: "Toast" },
-  { id: "datatable", label: "DataTable" }
+const NAV_GROUPS = [
+  {
+    heading: "Foundation",
+    items: [
+      { id: "overview", label: "Overview" },
+      { id: "tokens", label: "Design Tokens" }
+    ]
+  },
+  {
+    heading: "Layout & Motion",
+    items: [
+      { id: "navbar", label: "Navbar" },
+      { id: "herospiral", label: "HeroSpiral" },
+      { id: "odometer", label: "OdometerText" }
+    ]
+  },
+  {
+    heading: "Core Primitives",
+    items: [
+      { id: "button", label: "Button" },
+      { id: "field", label: "Field & Input" },
+      { id: "switch", label: "Switch" },
+      { id: "badge", label: "Badge" },
+      { id: "card", label: "Card" },
+      { id: "tabs", label: "Tabs" }
+    ]
+  },
+  {
+    heading: "Overlays & Data",
+    items: [
+      { id: "dialog", label: "Dialog" },
+      { id: "select", label: "Select" },
+      { id: "toast", label: "Toast" },
+      { id: "commandpalette", label: "CommandPalette" },
+      { id: "accordion", label: "Accordion" },
+      { id: "tooltip", label: "Tooltip" },
+      { id: "datatable", label: "DataTable" }
+    ]
+  }
 ];
 
 export function App() {
@@ -86,39 +112,24 @@ export function App() {
 
       <div className="docs-shell">
         <aside className={`docs-sidebar ${mobileNavOpen ? "is-open" : ""}`} aria-label="Component navigation">
-          <div className="docs-nav-group">
-            <h2 className="docs-nav-heading">Foundation</h2>
-            <ul className="docs-nav-list">
-              {NAV_ITEMS.slice(0, 2).map((item) => (
-                <li key={item.id}>
-                  <a
-                    className="docs-nav-link"
-                    href={`#${item.id}`}
-                    onClick={() => setMobileNavOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="docs-nav-group">
-            <h2 className="docs-nav-heading">Components (10)</h2>
-            <ul className="docs-nav-list">
-              {NAV_ITEMS.slice(2).map((item) => (
-                <li key={item.id}>
-                  <a
-                    className="docs-nav-link"
-                    href={`#${item.id}`}
-                    onClick={() => setMobileNavOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {NAV_GROUPS.map((group) => (
+            <div key={group.heading} className="docs-nav-group">
+              <h2 className="docs-nav-heading">{group.heading}</h2>
+              <ul className="docs-nav-list">
+                {group.items.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      className="docs-nav-link"
+                      href={`#${item.id}`}
+                      onClick={() => setMobileNavOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </aside>
 
         <main className="docs-main">
@@ -133,8 +144,8 @@ export function App() {
 
             <div className="docs-stat-grid">
               <div className="docs-stat">
-                <strong>10</strong>
-                <span>Accessible Primitives</span>
+                <strong>16</strong>
+                <span>Accessible Components</span>
               </div>
               <div className="docs-stat">
                 <strong>0</strong>

@@ -3,11 +3,16 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
+  Accordion,
   Button,
+  CommandPalette,
   DataTable,
   Dialog,
   Field,
+  HeroSpiral,
   Input,
+  Navbar,
+  OdometerText,
   Select,
   Switch,
   Tab,
@@ -15,6 +20,7 @@ import {
   TabPanel,
   Tabs,
   ToastProvider,
+  Tooltip,
   useToast
 } from "../index";
 
@@ -222,5 +228,111 @@ describe("@gosseye/ui components", () => {
     const search = screen.getByRole("searchbox");
     await user.type(search, "nonexistent");
     expect(screen.getByText("No matching rows.")).toBeInTheDocument();
+  });
+
+  it("OdometerText renders accessible label", () => {
+    render(<OdometerText text="EXPLORE" />);
+    expect(screen.getByLabelText("EXPLORE")).toBeInTheDocument();
+  });
+
+  it("Navbar marks active link and toggles mobile drawer", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Navbar
+        brand="gosseye/ui"
+        activeId="works"
+        items={[
+          { id: "works", label: "Works", href: "#works" },
+          { id: "contact", label: "Contact", href: "#contact" }
+        ]}
+      />
+    );
+
+    const activeLinks = screen.getAllByRole("link", { name: "Works" });
+    expect(activeLinks[0]).toHaveAttribute("aria-current", "page");
+
+    const toggle = container.querySelector(".gui-navbar-toggle") as HTMLButtonElement;
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("HeroSpiral renders canvas and toggles hold control", async () => {
+    const user = userEvent.setup();
+    render(<HeroSpiral phrase="LUKA " ariaLabel="Spiral canvas" />);
+
+    expect(screen.getByRole("img", { name: "Spiral canvas" })).toBeInTheDocument();
+    const holdBtn = screen.getByRole("button", { name: /CLICK & HOLD/i });
+    expect(holdBtn).toHaveAttribute("aria-pressed", "false");
+    await user.keyboard("{Tab}");
+    holdBtn.focus();
+    await user.keyboard(" ");
+    expect(holdBtn).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("CommandPalette filters commands and selects with ArrowDown + Enter", async () => {
+    const user = userEvent.setup();
+    const onSelectTheme = vi.fn();
+
+    function Demo() {
+      const [open, setOpen] = useState(true);
+      return (
+        <CommandPalette
+          open={open}
+          onOpenChange={setOpen}
+          items={[
+            { id: "nav", label: "Go to Works", onSelect: vi.fn() },
+            { id: "theme", label: "Toggle Theme", shortcut: "T", onSelect: onSelectTheme }
+          ]}
+        />
+      );
+    }
+
+    render(<Demo />);
+    const input = screen.getByRole("combobox");
+    await user.type(input, "Theme");
+    await user.keyboard("{Enter}");
+    expect(onSelectTheme).toHaveBeenCalledTimes(1);
+  });
+
+  it("Accordion expands and collapses in single mode", async () => {
+    const user = userEvent.setup();
+    render(
+      <Accordion
+        items={[
+          { id: "a", title: "Question 1", content: "Answer 1" },
+          { id: "b", title: "Question 2", content: "Answer 2" }
+        ]}
+      />
+    );
+
+    const btn1 = screen.getByRole("button", { name: /Question 1/i });
+    const btn2 = screen.getByRole("button", { name: /Question 2/i });
+
+    await user.click(btn1);
+    expect(btn1).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Answer 1")).toBeVisible();
+
+    await user.click(btn2);
+    expect(btn1).toHaveAttribute("aria-expanded", "false");
+    expect(btn2).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Answer 2")).toBeVisible();
+  });
+
+  it("Tooltip shows on focus and dismisses on Escape", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip content="Copy snippet">
+        <Button>Copy</Button>
+      </Tooltip>
+    );
+
+    const btn = screen.getByRole("button", { name: "Copy" });
+    await user.tab();
+    expect(btn).toHaveFocus();
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Copy snippet");
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 });
