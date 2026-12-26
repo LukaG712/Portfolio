@@ -7,32 +7,45 @@ import {
   Alert,
   Avatar,
   AvatarGroup,
+  Banner,
   Breadcrumbs,
   Button,
   Checkbox,
+  CodeBlock,
   CommandPalette,
   DataTable,
+  DatePicker,
   Dialog,
+  Divider,
   Drawer,
+  DropdownMenu,
+  EmptyState,
   Field,
+  FileDropzone,
   HeroGrid,
   HeroSpiral,
   HeroTerminal,
   Input,
+  Kbd,
   Navbar,
   OdometerText,
   Pagination,
+  Popover,
   Progress,
+  RadioGroup,
   SegmentedControl,
   Select,
   Slider,
   StatCard,
+  Stepper,
   Switch,
   Tab,
   TabList,
   TabPanel,
   Tabs,
+  TagInput,
   Textarea,
+  Timeline,
   ToastProvider,
   Tooltip,
   useToast
@@ -485,5 +498,120 @@ describe("@gosseye/ui components", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
+  });
+
+  it("DropdownMenu opens, navigates, and selects item", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(
+      <DropdownMenu
+        trigger="Actions"
+        items={[
+          { id: "a", label: "Copy", onSelect },
+          { id: "b", label: "Delete", tone: "danger", onSelect: vi.fn() }
+        ]}
+      />
+    );
+
+    const btn = screen.getByRole("button", { name: "Actions" });
+    await user.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    await user.click(screen.getByRole("menuitem", { name: "Copy" }));
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it("Popover opens and closes on Escape", async () => {
+    const user = userEvent.setup();
+    render(<Popover trigger="Details" content={<span>Metadata</span>} />);
+    await user.click(screen.getByRole("button", { name: "Details" }));
+    expect(screen.getByText("Metadata")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByText("Metadata")).not.toBeInTheDocument();
+  });
+
+  it("RadioGroup and TagInput update selections and tags", async () => {
+    const user = userEvent.setup();
+    function Demo() {
+      const [val, setVal] = useState("a");
+      const [tags, setTags] = useState(["React"]);
+      return (
+        <>
+          <RadioGroup
+            label="Track"
+            value={val}
+            onValueChange={setVal}
+            options={[
+              { value: "a", label: "Option A" },
+              { value: "b", label: "Option B" }
+            ]}
+          />
+          <TagInput tags={tags} onTagsChange={setTags} />
+        </>
+      );
+    }
+    render(<Demo />);
+    await user.click(screen.getByRole("radio", { name: "Option B" }));
+    expect(screen.getByRole("radio", { name: "Option B" })).toBeChecked();
+
+    const input = screen.getByLabelText("Tags");
+    await user.type(input, "TypeScript{Enter}");
+    expect(screen.getByText("TypeScript")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Remove React" }));
+    expect(screen.queryByText("React")).not.toBeInTheDocument();
+  });
+
+  it("DatePicker selects day and emits ISO date", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<DatePicker initialYear={2026} initialMonth={11} onValueChange={onChange} />);
+    await user.click(screen.getByRole("button", { name: "2026-12-26" }));
+    expect(onChange).toHaveBeenCalledWith("2026-12-26");
+  });
+
+  it("FileDropzone renders and attaches uploaded file", async () => {
+    const user = userEvent.setup();
+    function Demo() {
+      const [files, setFiles] = useState<File[]>([]);
+      return <FileDropzone files={files} onFilesChange={setFiles} />;
+    }
+    const { container } = render(<Demo />);
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const file = new File(["hello"], "cv.pdf", { type: "application/pdf" });
+    await user.upload(fileInput, file);
+    expect(screen.getByText(/cv\.pdf/)).toBeInTheDocument();
+  });
+
+  it("Stepper marks active step with aria-current=step", () => {
+    render(
+      <Stepper
+        activeStep={1}
+        steps={[
+          { id: "1", title: "Step 1" },
+          { id: "2", title: "Step 2" }
+        ]}
+      />
+    );
+    expect(screen.getByText("Step 2").closest("li")).toHaveAttribute("aria-current", "step");
+  });
+
+  it("Timeline, EmptyState, CodeBlock, Divider, Kbd, and Banner render cleanly", async () => {
+    const user = userEvent.setup();
+    const onDismiss = vi.fn();
+    render(
+      <>
+        <Timeline items={[{ id: "1", title: "Deployed", timestamp: "Now" }]} />
+        <EmptyState title="Empty" description="Nothing here" />
+        <CodeBlock language="ts" code="const x = 1;" />
+        <Divider label="End" />
+        <Kbd>K</Kbd>
+        <Banner message="Notice" onDismiss={onDismiss} />
+      </>
+    );
+    expect(screen.getByText("Deployed")).toBeInTheDocument();
+    expect(screen.getByText("Empty")).toBeInTheDocument();
+    expect(screen.getByText("const x = 1;")).toBeInTheDocument();
+    expect(screen.getByRole("separator")).toHaveTextContent("End");
+    await user.click(screen.getByRole("button", { name: "Dismiss announcement" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,3 +1,4 @@
+import { AdvancedShowcases } from "./showcases/AdvancedShowcases";
 import { DisplayFeedbackShowcases } from "./showcases/DisplayFeedbackShowcases";
 import { HeroMotionShowcases } from "./showcases/HeroMotionShowcases";
 import { InputsShowcases } from "./showcases/InputsShowcases";
@@ -12,6 +13,7 @@ export function ComponentShowcases() {
       <InputsShowcases />
       <DisplayFeedbackShowcases />
       <OverlaysShowcases />
+      <AdvancedShowcases />
     </>
   );
 }

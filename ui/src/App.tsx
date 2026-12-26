@@ -39,9 +39,13 @@ const NAV_GROUPS = [
       { id: "field", label: "Field & Input" },
       { id: "textarea", label: "Textarea" },
       { id: "checkbox", label: "Checkbox" },
+      { id: "radiogroup", label: "RadioGroup" },
       { id: "switch", label: "Switch" },
       { id: "slider", label: "Slider" },
-      { id: "select", label: "Select" }
+      { id: "select", label: "Select" },
+      { id: "taginput", label: "TagInput" },
+      { id: "datepicker", label: "DatePicker" },
+      { id: "filedropzone", label: "FileDropzone" }
     ]
   },
   {
@@ -52,6 +56,11 @@ const NAV_GROUPS = [
       { id: "badge", label: "Badge & Avatar" },
       { id: "alert", label: "Alert (4 Tones)" },
       { id: "progress", label: "Progress & Skeleton" },
+      { id: "stepper", label: "Stepper" },
+      { id: "timeline", label: "Timeline" },
+      { id: "emptystate", label: "EmptyState" },
+      { id: "codeblock", label: "CodeBlock" },
+      { id: "divider", label: "Divider, Kbd & Banner" },
       { id: "toast", label: "Toast" },
       { id: "datatable", label: "DataTable" }
     ]
@@ -61,6 +70,8 @@ const NAV_GROUPS = [
     items: [
       { id: "dialog", label: "Dialog (2 Types)" },
       { id: "drawer", label: "Drawer (Left/Right)" },
+      { id: "dropdownmenu", label: "DropdownMenu" },
+      { id: "popover", label: "Popover" },
       { id: "commandpalette", label: "CommandPalette" },
       { id: "accordion", label: "Accordion" },
       { id: "tooltip", label: "Tooltip" }
@@ -150,7 +161,7 @@ export function App() {
               type="search"
               value={navFilter}
               onChange={(e) => setNavFilter(e.target.value)}
-              placeholder="Filter 26 sections..."
+              placeholder="Filter 38 components..."
               aria-label="Filter components"
             />
           </div>
@@ -187,7 +198,7 @@ export function App() {
 
             <div className="docs-stat-grid">
               <div className="docs-stat">
-                <strong>26</strong>
+                <strong>38</strong>
                 <span>Accessible Components</span>
               </div>
               <div className="docs-stat">
@@ -199,7 +210,7 @@ export function App() {
                 <span>TypeScript Mode</span>
               </div>
               <div className="docs-stat">
-                <strong>21 / 21</strong>
+                <strong>28 / 28</strong>
                 <span>Vitest Assertions</span>
               </div>
             </div>

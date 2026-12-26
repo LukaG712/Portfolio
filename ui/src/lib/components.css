@@ -1932,3 +1932,509 @@ button:focus-visible .gui-odo-stack,
     animation: none;
   }
 }
+
+/* ---------- DROPDOWN MENU & POPOVER ---------- */
+.gui-menu-wrap,
+.gui-popover-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.gui-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  min-width: 200px;
+  z-index: 80;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: var(--ui-surface-elevated);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  box-shadow: var(--ui-shadow-lg);
+}
+
+.gui-menu--start {
+  left: 0;
+}
+
+.gui-menu--end {
+  right: 0;
+}
+
+.gui-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: var(--ui-font-sans);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gui-menu-item:hover:not(:disabled),
+.gui-menu-item--active {
+  background: var(--ui-surface-hover);
+}
+
+.gui-menu-item--danger {
+  color: var(--ui-danger);
+}
+
+.gui-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gui-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 80;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px;
+  background: var(--ui-surface-elevated);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  box-shadow: var(--ui-shadow-lg);
+}
+
+.gui-popover--start {
+  left: 0;
+}
+
+.gui-popover--end {
+  right: 0;
+}
+
+/* ---------- RADIO GROUP ---------- */
+.gui-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gui-radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gui-radio-option {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.gui-radio-option--disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.gui-radio-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-bg);
+  flex-shrink: 0;
+}
+
+.gui-radio-input:checked + .gui-radio-dot {
+  border-color: var(--ui-accent);
+}
+
+.gui-radio-input:checked + .gui-radio-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+}
+
+.gui-radio-input:focus-visible + .gui-radio-dot {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- TAG INPUT ---------- */
+.gui-tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 5px 8px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+}
+
+.gui-tag-input:focus-within {
+  border-color: var(--ui-focus-ring);
+  box-shadow: 0 0 0 1px var(--ui-focus-ring);
+}
+
+.gui-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--ui-surface-elevated);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+  color: var(--ui-ink);
+}
+
+.gui-tag-remove {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ui-ink-muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.gui-tag-remove:hover {
+  color: var(--ui-ink);
+}
+
+.gui-tag-field {
+  flex: 1;
+  min-width: 110px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: var(--ui-font-sans);
+  font-size: 13.5px;
+  outline: none;
+}
+
+/* ---------- DATE PICKER ---------- */
+.gui-calendar {
+  width: 280px;
+  padding: 12px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+}
+
+.gui-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: var(--ui-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.gui-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+
+.gui-calendar-dow {
+  padding: 4px 0;
+  font-family: var(--ui-font-mono);
+  font-size: 10.5px;
+  color: var(--ui-ink-dim);
+}
+
+.gui-calendar-day {
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gui-calendar-day:hover {
+  background: var(--ui-surface-hover);
+}
+
+.gui-calendar-day[aria-pressed="true"] {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  font-weight: 600;
+}
+
+.gui-calendar-day--today {
+  border-color: var(--ui-accent-signal);
+}
+
+/* ---------- FILE DROPZONE ---------- */
+.gui-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px 16px;
+  border: 1px dashed var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-bg);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--ui-transition), background-color var(--ui-transition);
+}
+
+.gui-dropzone--drag {
+  border-color: var(--ui-accent-signal);
+  background: var(--ui-surface);
+}
+
+.gui-dropzone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gui-dropzone-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+
+/* ---------- STEPPER & TIMELINE ---------- */
+.gui-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gui-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-bg);
+}
+
+.gui-step[aria-current="step"] {
+  border-color: var(--ui-accent-signal);
+  background: var(--ui-surface);
+}
+
+.gui-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--ui-border-strong);
+  font-family: var(--ui-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.gui-step--done .gui-step-num {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  border-color: var(--ui-accent);
+}
+
+.gui-timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gui-timeline-item {
+  position: relative;
+  padding: 0 0 18px 22px;
+  border-left: 1px solid var(--ui-border-strong);
+}
+
+.gui-timeline-item:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.gui-timeline-dot {
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ui-accent-signal);
+}
+
+.gui-timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gui-timeline-time {
+  font-family: var(--ui-font-mono);
+  font-size: 11.5px;
+  color: var(--ui-ink-muted);
+}
+
+/* ---------- EMPTY STATE, CODEBLOCK, DIVIDER, KBD, BANNER ---------- */
+.gui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 36px 20px;
+  border: 1px dashed var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-bg);
+}
+
+.gui-empty-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gui-empty-desc {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 13px;
+  color: var(--ui-ink-muted);
+}
+
+.gui-codeblock {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+  overflow: hidden;
+}
+
+.gui-codeblock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--ui-border);
+  font-family: var(--ui-font-mono);
+  font-size: 11.5px;
+  color: var(--ui-ink-muted);
+}
+
+.gui-codeblock-pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--ui-font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.gui-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--ui-ink-muted);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.gui-divider::before,
+.gui-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ui-border);
+}
+
+.gui-divider--vertical {
+  width: 1px;
+  height: 20px;
+  background: var(--ui-border);
+}
+
+.gui-divider--vertical::before,
+.gui-divider--vertical::after {
+  display: none;
+}
+
+.gui-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ui-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface-elevated);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ui-ink);
+}
+
+.gui-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+  font-size: 13px;
+}
+
+.gui-banner--accent {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  border-color: var(--ui-accent);
+}
+
+.gui-banner--warning {
+  background: var(--ui-warning-soft);
+  border-color: var(--ui-warning);
+}
