@@ -237,6 +237,11 @@ describe("@gosseye/ui-base components", () => {
     await user.click(screen.getByRole("button", { name: "Base UI (30)" }));
     expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
 
+    await user.click(screen.getByRole("button", { name: "Templates (2)" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui Templates" })).toBeInTheDocument();
+    expect(await screen.findByText("Runway — SaaS Financial Simulator")).toBeInTheDocument();
+    expect(screen.getByText("Trace — AI Agent Observability")).toBeInTheDocument();
+
     await user.click(screen.getByRole("button", { name: "Core (36)" }));
     expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
   });

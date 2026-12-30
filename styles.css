@@ -1991,6 +1991,7 @@ textarea {
   font-size: 12px;
   min-height: 265px;
   overflow: hidden;
+  cursor: text;
 }
 
 .ca-terminal-head {
@@ -1998,7 +1999,7 @@ textarea {
   justify-content: space-between;
   padding: 10px 14px;
   border-bottom: 1px solid #222222;
-  color: #777777;
+  color: #888888;
   font-size: 10.5px;
 }
 
@@ -2009,9 +2010,15 @@ textarea {
   max-height: 240px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   white-space: pre-wrap;
+  line-height: 1.5;
 }
+
+.ca-term-line--prompt { color: #8E8E8E; }
+.ca-term-line--out { color: #EAEAEA; }
+.ca-term-line--accent { color: #FFDA1A; }
+.ca-term-line--error { color: #F87171; }
 
 .ca-terminal-input-row {
   display: flex;
@@ -2022,8 +2029,9 @@ textarea {
 }
 
 .ca-term-prompt {
-  color: #888888;
+  color: #FFDA1A;
   flex-shrink: 0;
+  font-weight: 500;
 }
 
 .ca-terminal-input-row input {
