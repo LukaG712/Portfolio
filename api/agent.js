@@ -1,4 +1,14 @@
 const { resolvePinnedRepos } = require("../local-server.js");
+const {
+  applyApiSecurityHeaders,
+  checkRateLimit,
+  checkSameOrigin,
+  checkJsonBodySize
+} = require("../lib/api-security.js");
+
+const ALLOWED_PROVIDERS = new Set(["openai", "openrouter", "anthropic"]);
+const MODEL_RE = /^[a-zA-Z0-9._:/-]{1,80}$/;
+const MAX_PROMPT_CHARS = 4000;
 
 const DEFAULT_MODELS = {
   openai: "gpt-4o-mini",
@@ -20,6 +30,7 @@ async function callUpstreamLlm({ provider, model, apiKey, prompt }) {
   if (resolvedProvider === "anthropic") {
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Content-Type": "application/json",
         "x-api-key": apiKey,
@@ -87,6 +98,7 @@ async function callUpstreamLlm({ provider, model, apiKey, prompt }) {
 
   const response = await fetch(endpoint, {
     method: "POST",
+    signal: AbortSignal.timeout(15000),
     headers,
     body: JSON.stringify({
       model: resolvedModel,
@@ -184,9 +196,10 @@ async function runLiveServerAgent({ prompt, approveAction }) {
     let repoError = null;
     try {
       const payload = await resolvePinnedRepos();
-      repos = Array.isArray(payload?.repos) ? payload.repos.slice(0, 4) : [];
-    } catch (err) {
-      repoError = err?.message || "GitHub lookup unavailable";
+      const list = Array.isArray(payload) ? payload : payload?.repos;
+      repos = Array.isArray(list) ? list.slice(0, 4) : [];
+    } catch {
+      repoError = "GitHub lookup unavailable";
     }
 
     const durationMs = Math.max(18, Date.now() - startedAt);
@@ -306,6 +319,7 @@ async function runLiveServerAgent({ prompt, approveAction }) {
 }
 
 module.exports = async function handler(req, res) {
+  applyApiSecurityHeaders(res);
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method === "OPTIONS") {
@@ -313,15 +327,26 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method !== "POST") {
+    res.setHeader("Allow", "POST, OPTIONS");
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  if (!checkSameOrigin(req, res)) return;
+  if (!checkJsonBodySize(req, res, 32768)) return;
+  if (!checkRateLimit(req, res, { bucket: "agent", limit: 20, windowMs: 60 * 1000 })) return;
+
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
-    const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
-    const provider = typeof body.provider === "string" ? body.provider : "openai";
-    const model = typeof body.model === "string" ? body.model : "";
-    const approveAction = typeof body.approveAction === "string" ? body.approveAction : undefined;
+    const rawPrompt = typeof body.prompt === "string" ? body.prompt.replace(/\0/g, "").trim() : "";
+    const prompt = rawPrompt.slice(0, MAX_PROMPT_CHARS);
+    const requestedProvider = typeof body.provider === "string" ? body.provider.trim().toLowerCase() : "openai";
+    const provider = ALLOWED_PROVIDERS.has(requestedProvider) ? requestedProvider : "openai";
+    const rawModel = typeof body.model === "string" ? body.model.trim() : "";
+    const model = rawModel && MODEL_RE.test(rawModel) ? rawModel : "";
+    const approveAction =
+      body.approveAction === "approved" || body.approveAction === "denied"
+        ? body.approveAction
+        : undefined;
 
     if (!prompt && !approveAction) {
       return res.status(400).json({ error: "Prompt is required" });
@@ -347,9 +372,9 @@ module.exports = async function handler(req, res) {
 
     const serverResult = await runLiveServerAgent({ prompt, approveAction });
     return res.status(200).json(serverResult);
-  } catch (err) {
+  } catch {
     return res.status(500).json({
-      error: err?.message || "Agent execution failed"
+      error: "Agent execution failed"
     });
   }
 };

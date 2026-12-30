@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import {
   Accordion,
   Button,
@@ -17,10 +17,17 @@ import {
   TooltipProvider
 } from "../base-lib";
 import { BaseAgentWorkbench } from "./BaseAgentWorkbench";
-import { BaseShowcasesCraft } from "./BaseShowcasesCraft";
-import { BaseShowcasesExtra } from "./BaseShowcasesExtra";
-import { BaseShowcasesMore } from "./BaseShowcasesMore";
 import { ComponentDoc } from "./ComponentDoc";
+
+const BaseShowcasesExtra = lazy(() =>
+  import("./BaseShowcasesExtra").then((m) => ({ default: m.BaseShowcasesExtra }))
+);
+const BaseShowcasesCraft = lazy(() =>
+  import("./BaseShowcasesCraft").then((m) => ({ default: m.BaseShowcasesCraft }))
+);
+const BaseShowcasesMore = lazy(() =>
+  import("./BaseShowcasesMore").then((m) => ({ default: m.BaseShowcasesMore }))
+);
 
 function RegistryCliHint({ item }: { item: string }) {
   return (
@@ -571,9 +578,11 @@ export function BaseShowcases() {
           <RegistryCliHint item="meter" />
         </ComponentDoc>
 
-        <BaseShowcasesExtra />
-        <BaseShowcasesCraft />
-        <BaseShowcasesMore />
+        <Suspense fallback={null}>
+          <BaseShowcasesExtra />
+          <BaseShowcasesCraft />
+          <BaseShowcasesMore />
+        </Suspense>
       </div>
     </TooltipProvider>
   </ToastProvider>

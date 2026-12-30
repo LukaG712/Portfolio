@@ -13,8 +13,29 @@ const CONTRIB_CACHE_TTL = 10 * 60 * 1000;
 let pinnedCache = { ts: 0, data: null };
 let contribCache = { ts: 0, data: null };
 
-function fetchText(url, headers = {}) {
+const ALLOWED_UPSTREAM_HOSTS = new Set([
+  "github.com",
+  "api.github.com",
+  "github-contributions-api.jogruber.de"
+]);
+const MAX_FETCH_BYTES = 2 * 1024 * 1024;
+const MAX_REDIRECTS = 3;
+
+function fetchText(url, headers = {}, redirects = 0) {
   return new Promise((resolve, reject) => {
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      reject(new Error("Invalid upstream URL"));
+      return;
+    }
+
+    if (parsed.protocol !== "https:" || !ALLOWED_UPSTREAM_HOSTS.has(parsed.hostname.toLowerCase())) {
+      reject(new Error(`Blocked upstream host: ${parsed.hostname}`));
+      return;
+    }
+
     const req = https.get(
       url,
       {
@@ -28,7 +49,12 @@ function fetchText(url, headers = {}) {
       (res) => {
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
           res.resume();
-          fetchText(res.headers.location, headers).then(resolve, reject);
+          if (redirects >= MAX_REDIRECTS) {
+            reject(new Error("Too many upstream redirects"));
+            return;
+          }
+          const nextUrl = new URL(res.headers.location, url).toString();
+          fetchText(nextUrl, headers, redirects + 1).then(resolve, reject);
           return;
         }
         if (res.statusCode < 200 || res.statusCode >= 300) {
@@ -37,8 +63,14 @@ function fetchText(url, headers = {}) {
           return;
         }
         let body = "";
+        let totalBytes = 0;
         res.setEncoding("utf8");
         res.on("data", (chunk) => {
+          totalBytes += Buffer.byteLength(chunk, "utf8");
+          if (totalBytes > MAX_FETCH_BYTES) {
+            req.destroy(new Error("Upstream response exceeded size limit"));
+            return;
+          }
           body += chunk;
         });
         res.on("end", () => resolve(body));

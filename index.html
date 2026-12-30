@@ -71,19 +71,7 @@
         ]
       }
     </script>
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("luka-bw-theme");
-          if (t !== "light" && t !== "dark") t = "dark";
-          document.documentElement.setAttribute("data-theme", t);
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", t === "light" ? "#FAFAFA" : "#020202");
-          var lang = localStorage.getItem("luka-bw-lang");
-          if (lang === "nl" || lang === "en") document.documentElement.lang = lang;
-        } catch (e) {}
-      })();
-    </script>
+    <script src="./theme-init.js"></script>
     <link rel="stylesheet" href="./portfolio-kit/tokens.css?v=20261226a" />
     <link rel="stylesheet" href="./styles.css?v=20261226c" />
     <script type="module" src="./script.js?v=20261226c"></script>

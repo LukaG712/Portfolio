@@ -109,7 +109,7 @@ async function buildSite() {
     fs.copyFileSync(path.join(ROOT, "landing", file), path.join(OUT, file));
   }
 
-  for (const file of ["index.html", "styles.css", "script.js", "Luka_Gosseye_CV.pdf"]) {
+  for (const file of ["index.html", "styles.css", "script.js", "theme-init.js", "Luka_Gosseye_CV.pdf"]) {
     fs.copyFileSync(path.join(ROOT, file), path.join(PORTFOLIO_OUT, file));
   }
 

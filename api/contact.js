@@ -1,3 +1,11 @@
+const {
+  applyApiSecurityHeaders,
+  checkRateLimit,
+  checkSameOrigin,
+  checkJsonBodySize,
+  stripHeaderInjection
+} = require("../lib/api-security.js");
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function parseBody(body) {
@@ -13,10 +21,17 @@ function parseBody(body) {
 }
 
 module.exports = async function handler(req, res) {
+  applyApiSecurityHeaders(res);
+  res.setHeader("Cache-Control", "no-store");
+
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
+
+  if (!checkSameOrigin(req, res)) return;
+  if (!checkJsonBodySize(req, res, 16384)) return;
+  if (!checkRateLimit(req, res, { bucket: "contact", limit: 5, windowMs: 10 * 60 * 1000 })) return;
 
   const payload = parseBody(req.body);
 
@@ -25,10 +40,10 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  const name = typeof payload.name === "string" ? payload.name.trim() : "";
-  const email = typeof payload.email === "string" ? payload.email.trim() : "";
-  const subject = typeof payload.subject === "string" ? payload.subject.trim() : "";
-  const message = typeof payload.message === "string" ? payload.message.trim() : "";
+  const name = stripHeaderInjection(payload.name);
+  const email = stripHeaderInjection(payload.email);
+  const subject = stripHeaderInjection(payload.subject);
+  const message = typeof payload.message === "string" ? payload.message.replace(/\0/g, "").trim() : "";
 
   if (!name || name.length > 120) {
     return res.status(400).json({ error: "Please enter a valid name (1-120 characters)." });
@@ -65,6 +80,7 @@ module.exports = async function handler(req, res) {
   try {
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json"
@@ -81,7 +97,7 @@ module.exports = async function handler(req, res) {
     const data = await resendRes.json().catch(() => ({}));
     if (!resendRes.ok) {
       return res.status(502).json({
-        error: data?.message || "Unable to send email via Resend."
+        error: "Unable to send email right now. Please try again later."
       });
     }
 
