@@ -2118,50 +2118,6 @@ textarea {
   padding: 0;
 }
 
-.ca-terminal-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 14px;
-  border-top: 1px solid #222222;
-  background: #0D0D0D;
-}
-
-.ca-terminal-chips button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 27px;
-  padding-inline: 10px;
-  border-radius: 2px;
-  border: 1px solid #2E2E2E;
-  background: #141414;
-  color: #D4D4D4;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.ca-terminal-chips button::before {
-  content: "$";
-  color: #6E6E6E;
-  transition: color 0.15s ease;
-}
-
-.ca-terminal-chips button:hover {
-  background: #FAFAFA;
-  color: #0A0A0A;
-  border-color: #FAFAFA;
-}
-
-.ca-terminal-chips button:hover::before {
-  color: #0A0A0A;
-}
-
 /* =========================================================
    04 // CV DOSSIER
    ========================================================= */
