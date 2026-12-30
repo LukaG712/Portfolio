@@ -2202,7 +2202,7 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
   };
 
   const TERM_COMMANDS = [
-    "help", "ls", "cd", "pwd", "tree", "cat", "projects", "open",
+    "help", "commands", "ls", "cd", "pwd", "tree", "cat", "projects", "open",
     "neofetch", "git", "ping", "history", "whoami", "stack", "cv",
     "contact", "theme", "lang", "date", "uname", "echo", "clear"
   ];
@@ -2310,7 +2310,41 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
           "Navigation:  pwd · cd <dir> · ls [-la] · tree · cat <file>",
           "Portfolio:   projects · open <target> · stack · cv · contact · whoami",
           "Diagnostics: neofetch · git log · git status · ping [host] · history",
-          "Controls:    theme · lang · echo <text> · clear · | grep <pattern>"
+          "Controls:    commands · theme · lang · echo <text> · clear · | grep <pattern>"
+        ].join("\n")
+      };
+    }
+
+    if (cmd === "commands" || cmd === "cmds") {
+      return {
+        text: [
+          "ALL COMMANDS (26):",
+          "  help / commands  Show summary or full command reference",
+          "  pwd              Print current virtual directory",
+          "  cd <dir>         Change directory (~, .., projects)",
+          "  ls [-la] / ll    List files and directories",
+          "  tree             Show virtual filesystem tree",
+          "  cat <file>       Read file (e.g. cat skills.json)",
+          "  projects         List gosseye/ui, Vellum Studio & Templates",
+          "  open <target>    Open ui | vellum | templates | github | cv",
+          "  whoami           Short bio & location",
+          "  stack            Frontend, design & AI tools",
+          "  cv / contact     Print CV summary or contact details",
+          "  neofetch         System & portfolio specs (alias: fastfetch)",
+          "  git log|status   Recent commits or repo status",
+          "  ping [host]      Test latency to host",
+          "  history          Show session command history",
+          "  theme / lang     Toggle dark/light theme or EN/NL",
+          "  date / uname     Current timestamp or kernel info",
+          "  echo <text>      Print text to terminal",
+          "  sudo <cmd>       Try running as root",
+          "  clear            Clear terminal output",
+          "",
+          "PIPING & SHORTCUTS:",
+          "  <cmd> | grep <q> Filter command output (e.g. tree | grep md)",
+          "  Tab / →          Accept inline ghost autocomplete",
+          "  ↑ / ↓            Navigate command history",
+          "  Ctrl+L / Ctrl+C  Clear buffer or abort current line"
         ].join("\n")
       };
     }
