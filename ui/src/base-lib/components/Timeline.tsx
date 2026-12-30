@@ -22,7 +22,7 @@ const MARKER_CLASSES: Record<NonNullable<TimelineItem['status']>, string> = {
 
 export function Timeline({ items, className }: TimelineProps) {
   return (
-    <ol className={cn('relative space-y-4 pl-5', className)}>
+    <ol className={cn('relative m-0 list-none space-y-4 pl-5', className)}>
       <span
         aria-hidden="true"
         className="absolute left-[5px] top-1.5 bottom-1.5 w-px bg-border"

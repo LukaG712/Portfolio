@@ -17,7 +17,7 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-sm font-semibold leading-snug text-foreground", className)}
+      className={cn("m-0 text-sm font-semibold leading-snug text-foreground", className)}
       {...props}
     />
   );
@@ -25,7 +25,7 @@ export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingEle
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn("text-xs leading-relaxed text-muted-foreground", className)} {...props} />
+    <p className={cn("m-0 text-xs leading-relaxed text-muted-foreground", className)} {...props} />
   );
 }
 

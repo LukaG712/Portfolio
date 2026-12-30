@@ -60,7 +60,7 @@ export function CitationPill({
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-signal hover:underline"
+                className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-signal no-underline hover:underline"
               >
                 <span>Open source</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />

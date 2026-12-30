@@ -138,7 +138,7 @@ export function ToolCallCard({
               <div className="mb-1 text-[10px] uppercase tracking-wider text-dim-foreground">
                 Input
               </div>
-              <pre className="overflow-x-auto text-muted-foreground whitespace-pre-wrap break-words">
+              <pre className="m-0 overflow-x-auto text-muted-foreground whitespace-pre-wrap break-words">
                 {formatPayload(input)}
               </pre>
             </div>
@@ -150,7 +150,7 @@ export function ToolCallCard({
               </div>
               <pre
                 className={cn(
-                  'overflow-x-auto whitespace-pre-wrap break-words',
+                  'm-0 overflow-x-auto whitespace-pre-wrap break-words',
                   status === 'error' ? 'text-danger' : 'text-foreground'
                 )}
               >

@@ -60,7 +60,7 @@ export function ApprovalGate({
               </span>
             </div>
             {description && (
-              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              <p className="mt-1 mb-0 text-xs text-muted-foreground leading-relaxed">
                 {description}
               </p>
             )}
@@ -113,7 +113,7 @@ export function ApprovalGate({
       </div>
 
       {details && (
-        <pre className="mt-3 overflow-x-auto rounded-sm border border-border bg-surface-elevated/60 p-2.5 font-mono text-[11px] text-muted-foreground whitespace-pre-wrap">
+        <pre className="mt-3 mb-0 overflow-x-auto rounded-sm border border-border bg-surface-elevated/60 p-2.5 font-mono text-[11px] text-muted-foreground whitespace-pre-wrap">
           {details}
         </pre>
       )}

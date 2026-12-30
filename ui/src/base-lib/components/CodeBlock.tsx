@@ -61,7 +61,7 @@ export function CodeBlock({
         </button>
       </div>
 
-      <pre className="overflow-x-auto p-3 font-mono text-xs leading-6 text-foreground">
+      <pre className="m-0 overflow-x-auto p-3 font-mono text-xs leading-6 text-foreground">
         <code>
           {lines.map((line, i) => (
             <div key={i} className="flex">

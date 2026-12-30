@@ -90,7 +90,7 @@ export function FileDropzone({
       </div>
 
       {files.length > 0 && (
-        <ul className="divide-y divide-border rounded-md border border-border bg-surface">
+        <ul className="m-0 list-none divide-y divide-border rounded-md border border-border bg-surface p-0">
           {files.map((file, idx) => (
             <li key={`${file.name}-${idx}`} className="flex items-center justify-between gap-3 px-3 py-2">
               <div className="min-w-0 font-mono text-xs text-foreground truncate">

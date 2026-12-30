@@ -21,7 +21,7 @@ export function Breadcrumbs({ items, separator, className }: BreadcrumbsProps) {
 
   return (
     <nav aria-label="Breadcrumb" className={cn("font-mono text-xs", className)}>
-      <ol className="flex flex-wrap items-center gap-1.5">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
@@ -35,7 +35,7 @@ export function Breadcrumbs({ items, separator, className }: BreadcrumbsProps) {
                   <a
                     href={item.href}
                     onClick={item.onClick}
-                    className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
+                    className="no-underline text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
                   >
                     {item.label}
                   </a>

@@ -35,7 +35,7 @@ export function HairlineCard({
               </div>
             )}
             {title && (
-              <h3 className="mt-0.5 text-sm font-semibold text-foreground truncate">
+              <h3 className="mt-0.5 mb-0 text-sm font-semibold text-foreground truncate">
                 {title}
               </h3>
             )}

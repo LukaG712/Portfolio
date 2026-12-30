@@ -26,6 +26,7 @@ export function HoldButton({
   const [completed, setCompleted] = React.useState(false);
   const rafRef = React.useRef<number | null>(null);
   const startRef = React.useRef<number>(0);
+  const resetTimerRef = React.useRef<number | null>(null);
 
   const clearAnimation = React.useCallback(() => {
     if (rafRef.current !== null) {
@@ -35,7 +36,12 @@ export function HoldButton({
   }, []);
 
   React.useEffect(() => {
-    return () => clearAnimation();
+    return () => {
+      clearAnimation();
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
   }, [clearAnimation]);
 
   const startHold = () => {
@@ -53,9 +59,13 @@ export function HoldButton({
         setHolding(false);
         setCompleted(true);
         onComplete();
-        window.setTimeout(() => {
+        if (resetTimerRef.current !== null) {
+          window.clearTimeout(resetTimerRef.current);
+        }
+        resetTimerRef.current = window.setTimeout(() => {
           setCompleted(false);
           setProgress(0);
+          resetTimerRef.current = null;
         }, 1200);
         return;
       }

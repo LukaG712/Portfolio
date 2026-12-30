@@ -24,12 +24,6 @@ export function Marquee({
         className
       )}
     >
-      <style>{`
-        @keyframes bui-marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-      `}</style>
       <div
         className={cn(
           "flex w-max items-center gap-6 px-3 motion-reduce:!animate-none motion-reduce:flex-wrap motion-reduce:w-full",

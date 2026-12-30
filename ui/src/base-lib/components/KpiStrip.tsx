@@ -24,7 +24,7 @@ export function KpiStrip({ items, className }: KpiStripProps) {
   return (
     <dl
       className={cn(
-        'grid border border-border bg-surface rounded-md divide-y sm:divide-y-0 sm:divide-x divide-border',
+        'm-0 grid border border-border bg-surface rounded-md divide-y sm:divide-y-0 sm:divide-x divide-border',
         'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
         className
       )}
@@ -36,7 +36,7 @@ export function KpiStrip({ items, className }: KpiStripProps) {
           </dt>
           <dd
             className={cn(
-              'mt-1 font-mono text-lg font-semibold tabular-nums',
+              'm-0 mt-1 font-mono text-lg font-semibold tabular-nums',
               toneClasses[item.tone ?? 'default']
             )}
           >

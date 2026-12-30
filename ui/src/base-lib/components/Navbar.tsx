@@ -45,7 +45,7 @@ export function Navbar({
                 href={link.href}
                 aria-current={link.active ? "page" : undefined}
                 className={cn(
-                  "font-mono text-xs transition-colors",
+                  "font-mono text-xs no-underline transition-colors",
                   link.active
                     ? "text-foreground font-medium"
                     : "text-muted-foreground hover:text-foreground"
@@ -84,7 +84,7 @@ export function Navbar({
                 href={link.href}
                 aria-current={link.active ? "page" : undefined}
                 className={cn(
-                  "font-mono text-xs py-1",
+                  "font-mono text-xs py-1 no-underline",
                   link.active ? "text-foreground font-medium" : "text-muted-foreground"
                 )}
               >
