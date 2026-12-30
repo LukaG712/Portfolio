@@ -80,7 +80,7 @@ export function HeroMotionShowcases() {
       <ComponentDoc
         id="marquee"
         name="Marquee"
-        description="Seamless horizontal ticker with configurable speed, direction, and pause-on-hover."
+        description="Continuous horizontal ticker with configurable speed, direction, and pause-on-hover."
         a11yNotes="Marks the duplicated track aria-hidden='true' and collapses into a static wrapping row under prefers-reduced-motion: reduce."
         code={`<Marquee items={["REACT 19", "TYPESCRIPT", "WAI-ARIA", "VITEST", "CSS TOKENS"]} />`}
         propsTable={[

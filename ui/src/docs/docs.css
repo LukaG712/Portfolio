@@ -31,8 +31,7 @@ body {
   gap: 16px;
   height: 56px;
   padding: 0 20px;
-  background: color-mix(in srgb, var(--ui-bg) 90%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--ui-bg);
   border-bottom: 1px solid var(--ui-border);
 }
 
@@ -208,15 +207,18 @@ body {
 .docs-stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
   margin-bottom: 24px;
 }
 
 .docs-stat {
-  padding: 14px 16px;
-  background: var(--ui-surface);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-sm);
+  padding: 14px 16px 14px 0;
+}
+
+.docs-stat + .docs-stat {
+  padding-left: 16px;
+  border-left: 1px solid var(--ui-border);
 }
 
 .docs-stat strong {
@@ -261,12 +263,9 @@ body {
 
 .docs-preview-box {
   padding: 28px 22px;
-  background-color: var(--ui-bg);
-  background-image: radial-gradient(var(--ui-border) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-color: var(--ui-surface);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-sm);
-  box-shadow: var(--ui-highlight-top);
   margin-bottom: 14px;
 }
 

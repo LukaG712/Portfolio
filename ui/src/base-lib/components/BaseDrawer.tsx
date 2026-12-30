@@ -58,7 +58,7 @@ export function BaseDrawer({
         </Drawer.Trigger>
       )}
       <Drawer.Portal>
-        <Drawer.Backdrop className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] transition-opacity duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+        <Drawer.Backdrop className="fixed inset-0 z-50 bg-black/70 transition-opacity duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
         <Drawer.Viewport className="fixed inset-0 z-50 flex">
           <Drawer.Popup
             className={cn(

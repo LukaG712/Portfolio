@@ -32,8 +32,8 @@
   --ui-surface-elevated: #141414;
   --ui-surface-hover: #1b1b1b;
   --ui-ink: #eeeeee;
-  --ui-ink-muted: #999999;
-  --ui-ink-dim: #666666;
+  --ui-ink-muted: #a6a6a6;
+  --ui-ink-dim: #8c8c8c;
   --ui-border: #262626;
   --ui-border-subtle: rgba(255, 255, 255, 0.06);
   --ui-border-strong: #404040;
@@ -71,8 +71,8 @@
   --ui-surface-elevated: #ffffff;
   --ui-surface-hover: #e6e6e2;
   --ui-ink: #020202;
-  --ui-ink-muted: #555555;
-  --ui-ink-dim: #767676;
+  --ui-ink-muted: #4a4a4a;
+  --ui-ink-dim: #636363;
   --ui-border: #d6d6d3;
   --ui-border-subtle: rgba(0, 0, 0, 0.06);
   --ui-border-strong: #a3a3a0;

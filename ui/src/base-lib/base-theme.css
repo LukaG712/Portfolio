@@ -99,7 +99,11 @@
 @media (prefers-reduced-motion: reduce) {
   .bui-accordion-panel,
   .bui-collapsible-panel,
-  .bui-tabs-indicator {
-    transition: none;
+  .bui-tabs-indicator,
+  .bui-scope *,
+  .bui-scope *::before,
+  .bui-scope *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

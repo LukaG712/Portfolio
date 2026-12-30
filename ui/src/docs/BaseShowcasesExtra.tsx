@@ -207,7 +207,7 @@ export function BaseShowcasesExtra() {
       <ComponentDoc
         id="base-previewcard"
         name="BasePreviewCard"
-        status="NEW · BASE UI"
+        status="BASE UI · TAILWIND"
         description="Hover/focus preview card built on @base-ui/react/preview-card for rich link or package previews."
         code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-preview-card.json
 <BasePreviewCard trigger="@gosseye/ui-base">
@@ -239,7 +239,7 @@ export function BaseShowcasesExtra() {
       <ComponentDoc
         id="base-combobox"
         name="BaseCombobox"
-        status="NEW · BASE UI"
+        status="BASE UI · TAILWIND"
         description="Searchable autocomplete combobox built on @base-ui/react/combobox with live filtering and keyboard selection."
         code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-combobox.json
 <BaseCombobox
@@ -315,7 +315,7 @@ export function BaseShowcasesExtra() {
       <ComponentDoc
         id="base-otpfield"
         name="BaseOtpField"
-        status="NEW · BASE UI"
+        status="BASE UI · TAILWIND"
         description="One-time verification code input built on @base-ui/react/otp-field with paste support and auto-advance."
         code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-otp-field.json
 <BaseOtpField label="Verification Code" length={6} value={otp} onValueChange={setOtp} />`}
@@ -460,7 +460,7 @@ export function BaseShowcasesExtra() {
       <ComponentDoc
         id="base-scrollarea"
         name="BaseScrollArea"
-        status="NEW · BASE UI"
+        status="BASE UI · TAILWIND"
         description="Custom-styled scrollable container built on @base-ui/react/scroll-area with monochrome scrollbar thumb."
         code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-scroll-area.json
 <BaseScrollArea maxHeight={160}>

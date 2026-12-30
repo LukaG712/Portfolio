@@ -371,7 +371,7 @@ export function BaseShowcases() {
         <ComponentDoc
           id="base-collapsible"
           name="BaseCollapsible"
-          status="NEW · BASE UI"
+          status="BASE UI · TAILWIND"
           description="Brand-new component not in Core: lightweight single-panel disclosure for progressive details, filters, and changelogs."
           code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-collapsible.json
 <BaseCollapsible triggerLabel="Show build metadata">
@@ -429,7 +429,7 @@ export function BaseShowcases() {
         <ComponentDoc
           id="base-numberfield"
           name="BaseNumberField"
-          status="NEW · BASE UI"
+          status="BASE UI · TAILWIND"
           description="Brand-new component not in Core: numeric input with min/max clamping, increment/decrement buttons, and scrubbable label."
           code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-number-field.json
 <BaseNumberField
@@ -527,7 +527,7 @@ export function BaseShowcases() {
         <ComponentDoc
           id="base-meter"
           name="BaseMeter"
-          status="NEW · BASE UI"
+          status="BASE UI · TAILWIND"
           description="Brand-new component not in Core: semantic gauge for quotas, storage, or CPU usage (distinct from Progress for task completion)."
           code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-meter.json
 <BaseMeter label="Bundle Budget" value={64} max={100} tone="success" valueLabel="64 KB" />`}

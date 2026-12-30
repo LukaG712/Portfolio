@@ -351,7 +351,7 @@ export function App() {
 
                 <div className="docs-preview-row">
                   <Badge tone="accent">v2.0.0</Badge>
-                  <Badge tone="success" dot>
+                  <Badge tone="success">
                     All Tests Passing
                   </Badge>
                   <Badge tone="neutral">Dark &amp; Light Parity</Badge>
@@ -398,7 +398,7 @@ export function App() {
 
                 <div className="docs-preview-row">
                   <Badge tone="accent">@base-ui/react v1.10</Badge>
-                  <Badge tone="success" dot>
+                  <Badge tone="success">
                     Registry Ready
                   </Badge>
                   <Badge tone="neutral">TanStack Table · cmdk · DayPicker</Badge>

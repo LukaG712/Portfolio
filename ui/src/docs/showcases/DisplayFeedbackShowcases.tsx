@@ -70,7 +70,7 @@ export function DisplayFeedbackShowcases() {
 </Card>`}
         propsTable={[
           { name: "elevated", type: "boolean", defaultValue: "false", description: "Elevated surface + shadow." },
-          { name: "interactive", type: "boolean", defaultValue: "false", description: "Hover border & lift transition." }
+          { name: "interactive", type: "boolean", defaultValue: "false", description: "Hover border and surface feedback." }
         ]}
       >
         <div
@@ -91,7 +91,7 @@ export function DisplayFeedbackShowcases() {
           <Card elevated interactive>
             <CardHeader>
               <CardTitle>Interactive Card</CardTitle>
-              <CardDescription>Elevated + hover lift</CardDescription>
+              <CardDescription>Elevated surface with hover border</CardDescription>
             </CardHeader>
             <CardContent>Ideal for clickable project or feature tiles.</CardContent>
           </Card>
@@ -166,7 +166,7 @@ export function DisplayFeedbackShowcases() {
             <Badge tone="neutral">Neutral</Badge>
             <Badge tone="accent">Accent</Badge>
             <Badge tone="success" dot>Passing</Badge>
-            <Badge tone="warning" dot>Beta</Badge>
+            <Badge tone="warning" dot>In Review</Badge>
             <Badge tone="danger" dot>Blocked</Badge>
           </div>
           <div className="docs-preview-row">

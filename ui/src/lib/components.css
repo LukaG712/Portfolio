@@ -336,7 +336,7 @@
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-sm);
   color: var(--ui-ink);
-  transition: border-color var(--ui-transition), transform var(--ui-transition);
+  transition: border-color var(--ui-transition), background-color var(--ui-transition);
 }
 
 .gui-card--elevated {
@@ -346,7 +346,7 @@
 
 .gui-card--interactive:hover {
   border-color: var(--ui-border-strong);
-  transform: translateY(-1px);
+  background: var(--ui-surface-hover);
 }
 
 .gui-card-header {
@@ -455,7 +455,6 @@
   place-items: center;
   padding: 20px;
   background: var(--ui-backdrop);
-  backdrop-filter: blur(4px);
 }
 
 .gui-dialog {
@@ -820,8 +819,7 @@ button:focus-visible .gui-odo-stack,
 .gui-navbar {
   position: relative;
   width: 100%;
-  background: color-mix(in srgb, var(--ui-bg) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--ui-bg);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-sm);
   font-family: var(--ui-font-sans);
@@ -1099,7 +1097,6 @@ button:focus-visible .gui-odo-stack,
   justify-content: center;
   padding: min(14vh, 110px) 16px 24px;
   background: var(--ui-backdrop);
-  backdrop-filter: blur(4px);
 }
 
 .gui-cmd-dialog {
@@ -1794,7 +1791,6 @@ button:focus-visible .gui-odo-stack,
   z-index: 1000;
   display: flex;
   background: var(--ui-backdrop);
-  backdrop-filter: blur(4px);
 }
 
 .gui-drawer-backdrop--right {
@@ -2505,7 +2501,6 @@ button:focus-visible .gui-odo-stack,
 .gui-card--interactive:hover {
   border-color: var(--ui-ink-dim);
   box-shadow: var(--ui-highlight-top), var(--ui-shadow-sm);
-  transform: translateY(-1.5px);
 }
 
 /* Tabs & Segmented active elevation */

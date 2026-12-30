@@ -47,7 +47,7 @@ export function ComponentDoc({
         <h2 id={`${id}-title`} className="docs-h2">
           {name}
         </h2>
-        <Badge tone="neutral" size="sm" dot>
+        <Badge tone="neutral" size="sm">
           {status}
         </Badge>
       </div>
