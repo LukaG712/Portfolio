@@ -592,7 +592,8 @@ textarea {
   transform: translateX(2.5px);
 }
 
-.ca-ghost-btn[href="#dossier"]:hover .factory-arrow {
+.ca-ghost-btn[href="#dossier"]:hover .factory-arrow,
+.ca-ghost-btn[download]:hover .factory-arrow {
   transform: translateY(2px);
 }
 
