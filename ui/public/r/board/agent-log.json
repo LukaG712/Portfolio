@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-log",
+  "type": "registry:ui",
+  "title": "AgentLog",
+  "description": "AgentLog component from @gosseye/board (Board UI).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/board/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/board/AgentLog.tsx",
+      "type": "registry:ui",
+      "content": "import { CheckCircle2, AlertCircle, Loader2 } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AgentLogEntry {\n  id: string;\n  step: string;\n  detail?: string;\n  status: \"running\" | \"done\" | \"error\";\n  timestamp?: string;\n}\n\nexport interface AgentLogProps {\n  entries: readonly AgentLogEntry[];\n  title?: string;\n  className?: string;\n}\n\nexport function AgentLog({ entries, title = \"Agent execution log\", className }: AgentLogProps) {\n  return (\n    <div className={cn(\"rounded-md border border-border bg-surface overflow-hidden\", className)}>\n      <div className=\"flex items-center justify-between border-b border-border bg-surface-elevated/60 px-3 py-2\">\n        <span className=\"font-mono text-[11px] font-medium uppercase tracking-wider text-foreground\">\n          {title}\n        </span>\n        <span className=\"font-mono text-[10px] text-dim-foreground tabular-nums\">\n          {entries.length} steps\n        </span>\n      </div>\n\n      <ol className=\"m-0 list-none space-y-2 p-3\">\n        {entries.map((entry, idx) => (\n          <li key={entry.id} className=\"relative flex items-start gap-2.5 pl-4\">\n            {idx < entries.length - 1 && (\n              <span\n                aria-hidden=\"true\"\n                className=\"absolute left-[6px] top-4 bottom-[-8px] w-px bg-border\"\n              />\n            )}\n            <span className=\"absolute left-0 top-0.5 bg-surface\">\n              {entry.status === \"running\" && (\n                <Loader2 className=\"h-3.5 w-3.5 animate-spin text-signal motion-reduce:animate-none\" aria-hidden=\"true\" />\n              )}\n              {entry.status === \"done\" && (\n                <CheckCircle2 className=\"h-3.5 w-3.5 text-success\" aria-hidden=\"true\" />\n              )}\n              {entry.status === \"error\" && (\n                <AlertCircle className=\"h-3.5 w-3.5 text-danger\" aria-hidden=\"true\" />\n              )}\n            </span>\n\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"flex items-baseline justify-between gap-2\">\n                <span className=\"font-mono text-xs text-foreground\">{entry.step}</span>\n                {entry.timestamp && (\n                  <time className=\"font-mono text-[10px] text-dim-foreground tabular-nums shrink-0\">\n                    {entry.timestamp}\n                  </time>\n                )}\n              </div>\n              {entry.detail && (\n                <p className=\"m-0 mt-0.5 font-mono text-[11px] text-muted-foreground\">\n                  {entry.detail}\n                </p>\n              )}\n            </div>\n          </li>\n        ))}\n      </ol>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

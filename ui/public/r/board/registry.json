@@ -1,0 +1,159 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "@gosseye/board",
+  "homepage": "https://gosseye.dev/ui/?lib=board",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "gosseye/ui Theme Tokens",
+      "description": "Dark/light monochrome --ui-* CSS variables and Tailwind v4 @theme inline mapping."
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn utility",
+      "description": "Class merging utility built on clsx and tailwind-merge."
+    },
+    {
+      "name": "activity-rings",
+      "type": "registry:ui",
+      "title": "ActivityRings",
+      "description": "ActivityRings component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "agent-chat",
+      "type": "registry:ui",
+      "title": "AgentChat",
+      "description": "AgentChat component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "agent-limits-card",
+      "type": "registry:ui",
+      "title": "AgentLimitsCard",
+      "description": "AgentLimitsCard component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "agent-log",
+      "type": "registry:ui",
+      "title": "AgentLog",
+      "description": "AgentLog component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "agent-progress",
+      "type": "registry:ui",
+      "title": "AgentProgress",
+      "description": "AgentProgress component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "agent-thinking",
+      "type": "registry:ui",
+      "title": "AgentThinking",
+      "description": "AgentThinking component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "AppShell",
+      "description": "AppShell component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "AreaChart",
+      "description": "AreaChart component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:ui",
+      "title": "AuthCard",
+      "description": "AuthCard component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "BarList",
+      "description": "BarList component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "contributions-grid",
+      "type": "registry:ui",
+      "title": "ContributionsGrid",
+      "description": "ContributionsGrid component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "FunnelChart",
+      "description": "FunnelChart component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "heatmap-chart",
+      "type": "registry:ui",
+      "title": "HeatmapChart",
+      "description": "HeatmapChart component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "NotificationCenter",
+      "description": "NotificationCenter component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "settings-panel",
+      "type": "registry:ui",
+      "title": "SettingsPanel",
+      "description": "SettingsPanel component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "stat-cards",
+      "type": "registry:ui",
+      "title": "StatCards",
+      "description": "StatCards component from @gosseye/board (Board UI).",
+      "dependencies": []
+    },
+    {
+      "name": "task-list",
+      "type": "registry:ui",
+      "title": "TaskList",
+      "description": "TaskList component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "web-search-card",
+      "type": "registry:ui",
+      "title": "WebSearchCard",
+      "description": "WebSearchCard component from @gosseye/board (Board UI).",
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

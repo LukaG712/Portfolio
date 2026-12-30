@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heatmap-chart",
+  "type": "registry:ui",
+  "title": "HeatmapChart",
+  "description": "HeatmapChart component from @gosseye/board (Board UI).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/board/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/board/HeatmapChart.tsx",
+      "type": "registry:ui",
+      "content": "import { useState } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface HeatmapChartProps {\n  rows: readonly string[];\n  cols: readonly string[];\n  values: readonly (readonly number[])[];\n  title?: string;\n  className?: string;\n}\n\nexport function HeatmapChart({\n  rows,\n  cols,\n  values,\n  title = \"Latency Heatmap\",\n  className\n}: HeatmapChartProps) {\n  const [cell, setCell] = useState<{ r: string; c: string; v: number } | null>(null);\n  const flatMax = Math.max(...values.flat(), 1);\n\n  return (\n    <div className={cn(\"rounded-md border border-border bg-surface p-4\", className)}>\n      <div className=\"mb-3 flex items-center justify-between gap-2 font-mono text-xs\">\n        <span className=\"font-semibold text-foreground\">{title}</span>\n        <span className=\"text-[11px] text-muted-foreground tabular-nums\">\n          {cell ? `${cell.r} · ${cell.c}: ${cell.v}` : \"Hover cell\"}\n        </span>\n      </div>\n\n      <div className=\"overflow-x-auto\">\n        <div\n          className=\"inline-grid gap-1\"\n          style={{ gridTemplateColumns: `auto repeat(${cols.length}, minmax(24px, 1fr))` }}\n        >\n          <div />\n          {cols.map((c) => (\n            <div key={c} className=\"text-center font-mono text-[10px] text-dim-foreground\">\n              {c}\n            </div>\n          ))}\n\n          {rows.map((rLabel, rIdx) => (\n            <div key={rLabel} className=\"contents\">\n              <div className=\"pr-2 font-mono text-[10px] text-dim-foreground flex items-center\">\n                {rLabel}\n              </div>\n              {cols.map((cLabel, cIdx) => {\n                const v = values[rIdx]?.[cIdx] ?? 0;\n                const intensity = v / flatMax;\n                const bg =\n                  intensity >= 0.8\n                    ? \"bg-signal text-accent-foreground\"\n                    : intensity >= 0.5\n                      ? \"bg-foreground/65\"\n                      : intensity >= 0.25\n                        ? \"bg-foreground/30\"\n                        : \"bg-surface-elevated\";\n\n                return (\n                  <button\n                    key={`${rLabel}-${cLabel}`}\n                    type=\"button\"\n                    aria-label={`${rLabel} ${cLabel}: ${v}`}\n                    onMouseEnter={() => setCell({ r: rLabel, c: cLabel, v })}\n                    onFocus={() => setCell({ r: rLabel, c: cLabel, v })}\n                    className={cn(\n                      \"h-6 rounded-[2px] border border-border/40 font-mono text-[9px] cursor-pointer\",\n                      bg\n                    )}\n                  />\n                );\n              })}\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

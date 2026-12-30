@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-cards",
+  "type": "registry:ui",
+  "title": "StatCards",
+  "description": "StatCards component from @gosseye/board (Board UI).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/board/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/board/StatCards.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/lib/utils\";\n\nexport interface StatCardRowItem {\n  label: string;\n  value: string | number;\n  delta?: string;\n  trend?: \"up\" | \"down\" | \"flat\";\n  hint?: string;\n}\n\nexport interface StatCardsProps {\n  items: readonly StatCardRowItem[];\n  className?: string;\n}\n\nconst TREND_BADGE: Record<NonNullable<StatCardRowItem[\"trend\"]>, string> = {\n  up: \"border-success/40 text-success\",\n  down: \"border-danger/40 text-danger\",\n  flat: \"border-border text-muted-foreground\"\n};\n\nexport function StatCards({ items, className }: StatCardsProps) {\n  return (\n    <div\n      className={cn(\n        \"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-md border border-border bg-border overflow-hidden\",\n        className\n      )}\n    >\n      {items.map((item) => (\n        <div key={item.label} className=\"bg-surface p-4\">\n          <div className=\"flex items-center justify-between gap-2\">\n            <span className=\"font-mono text-[10px] uppercase tracking-[0.1em] text-dim-foreground\">\n              {item.label}\n            </span>\n            {item.delta && (\n              <span\n                className={cn(\n                  \"rounded-sm border px-1.5 py-0.5 font-mono text-[10px] tabular-nums\",\n                  TREND_BADGE[item.trend ?? \"flat\"]\n                )}\n              >\n                {item.delta}\n              </span>\n            )}\n          </div>\n          <div className=\"mt-2 font-mono text-2xl font-semibold text-foreground tabular-nums\">\n            {item.value}\n          </div>\n          {item.hint && (\n            <div className=\"mt-1 font-mono text-[11px] text-muted-foreground\">{item.hint}</div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}
