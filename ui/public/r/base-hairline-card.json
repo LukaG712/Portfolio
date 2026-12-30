@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-hairline-card",
+  "type": "registry:ui",
+  "title": "BaseHairlineCard",
+  "description": "BaseHairlineCard component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseHairlineCard.tsx",
+      "type": "registry:ui",
+      "content": "import React from 'react';\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseHairlineCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  eyebrow?: string;\n  title?: string;\n  meta?: React.ReactNode;\n  interactive?: boolean;\n}\n\nexport function BaseHairlineCard({\n  eyebrow,\n  title,\n  meta,\n  interactive = false,\n  className,\n  children,\n  ...props\n}: BaseHairlineCardProps) {\n  return (\n    <div\n      className={cn(\n        'border border-border bg-surface rounded-md p-4 transition-colors',\n        interactive && 'hover:border-border-strong hover:bg-surface-elevated/60',\n        className\n      )}\n      {...props}\n    >\n      {(eyebrow || title || meta) && (\n        <div className=\"mb-3 flex items-start justify-between gap-3\">\n          <div className=\"min-w-0\">\n            {eyebrow && (\n              <div className=\"font-mono text-[10px] uppercase tracking-[0.12em] text-dim-foreground\">\n                {eyebrow}\n              </div>\n            )}\n            {title && (\n              <h3 className=\"mt-0.5 text-sm font-semibold text-foreground truncate\">\n                {title}\n              </h3>\n            )}\n          </div>\n          {meta && (\n            <div className=\"shrink-0 font-mono text-[11px] text-muted-foreground\">\n              {meta}\n            </div>\n          )}\n        </div>\n      )}\n      {children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

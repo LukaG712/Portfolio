@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-number-flow",
+  "type": "registry:ui",
+  "title": "BaseNumberFlow",
+  "description": "BaseNumberFlow component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseNumberFlow.tsx",
+      "type": "registry:ui",
+      "content": "import React from 'react';\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseNumberFlowProps {\n  value: number;\n  format?: Intl.NumberFormatOptions;\n  locale?: string;\n  durationMs?: number;\n  prefix?: string;\n  suffix?: string;\n  className?: string;\n}\n\nfunction easeOutExpo(t: number): number {\n  return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);\n}\n\nexport function BaseNumberFlow({\n  value,\n  format,\n  locale = 'en-US',\n  durationMs = 420,\n  prefix,\n  suffix,\n  className,\n}: BaseNumberFlowProps) {\n  const [displayValue, setDisplayValue] = React.useState(value);\n  const previousRef = React.useRef(value);\n\n  React.useEffect(() => {\n    const startValue = previousRef.current;\n    const endValue = value;\n    if (startValue === endValue) return;\n\n    const prefersReducedMotion =\n      typeof window !== 'undefined' &&\n      typeof window.matchMedia === 'function' &&\n      window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n    if (prefersReducedMotion || durationMs <= 0) {\n      previousRef.current = endValue;\n      setDisplayValue(endValue);\n      return;\n    }\n\n    let frameId = 0;\n    const startTime = performance.now();\n\n    const step = (now: number) => {\n      const elapsed = now - startTime;\n      const progress = Math.min(elapsed / durationMs, 1);\n      const eased = easeOutExpo(progress);\n      const next = startValue + (endValue - startValue) * eased;\n\n      if (progress < 1) {\n        setDisplayValue(next);\n        frameId = requestAnimationFrame(step);\n      } else {\n        previousRef.current = endValue;\n        setDisplayValue(endValue);\n      }\n    };\n\n    frameId = requestAnimationFrame(step);\n    return () => {\n      cancelAnimationFrame(frameId);\n      previousRef.current = endValue;\n    };\n  }, [value, durationMs]);\n\n  const formatter = React.useMemo(\n    () => new Intl.NumberFormat(locale, format),\n    [locale, format]\n  );\n\n  const roundedForDisplay =\n    format?.maximumFractionDigits === 0 || !format\n      ? Math.round(displayValue)\n      : displayValue;\n\n  return (\n    <span className={cn('font-mono tabular-nums inline-flex items-baseline', className)}>\n      {prefix && <span>{prefix}</span>}\n      <span>{formatter.format(roundedForDisplay)}</span>\n      {suffix && <span>{suffix}</span>}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

@@ -94,6 +94,15 @@
       ]
     },
     {
+      "name": "base-copy-button",
+      "type": "registry:ui",
+      "title": "BaseCopyButton",
+      "description": "BaseCopyButton component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "base-data-table",
       "type": "registry:ui",
       "title": "BaseDataTable",
@@ -153,6 +162,34 @@
       ]
     },
     {
+      "name": "base-hairline-card",
+      "type": "registry:ui",
+      "title": "BaseHairlineCard",
+      "description": "BaseHairlineCard component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-hold-button",
+      "type": "registry:ui",
+      "title": "BaseHoldButton",
+      "description": "BaseHoldButton component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-kpi-strip",
+      "type": "registry:ui",
+      "title": "BaseKpiStrip",
+      "description": "BaseKpiStrip component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-magnetic-button",
+      "type": "registry:ui",
+      "title": "BaseMagneticButton",
+      "description": "BaseMagneticButton component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
       "name": "base-menu",
       "type": "registry:ui",
       "title": "BaseMenu",
@@ -180,6 +217,13 @@
         "@base-ui/react",
         "lucide-react"
       ]
+    },
+    {
+      "name": "base-number-flow",
+      "type": "registry:ui",
+      "title": "BaseNumberFlow",
+      "description": "BaseNumberFlow component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
     },
     {
       "name": "base-otp-field",
@@ -218,12 +262,31 @@
       ]
     },
     {
+      "name": "base-prompt-input",
+      "type": "registry:ui",
+      "title": "BasePromptInput",
+      "description": "BasePromptInput component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "base-radio-group",
       "type": "registry:ui",
       "title": "BaseRadioGroup",
       "description": "BaseRadioGroup component powered by Base UI and Tailwind CSS.",
       "dependencies": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-reasoning-block",
+      "type": "registry:ui",
+      "title": "BaseReasoningBlock",
+      "description": "BaseReasoningBlock component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
       ]
     },
     {
@@ -234,6 +297,13 @@
       "dependencies": [
         "@base-ui/react"
       ]
+    },
+    {
+      "name": "base-segmented-switch",
+      "type": "registry:ui",
+      "title": "BaseSegmentedSwitch",
+      "description": "BaseSegmentedSwitch component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
     },
     {
       "name": "base-select",
@@ -289,6 +359,16 @@
       "description": "BaseToggleGroup component powered by Base UI and Tailwind CSS.",
       "dependencies": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "base-tool-call-card",
+      "type": "registry:ui",
+      "title": "BaseToolCallCard",
+      "description": "BaseToolCallCard component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
       ]
     },
     {

@@ -11,6 +11,7 @@ import {
   BaseCombobox,
   BaseCommandPalette,
   BaseContextMenu,
+  BaseCopyButton,
   BaseDataTable,
   BaseDatePicker,
   BaseDialog,
@@ -18,21 +19,30 @@ import {
   BaseField,
   BaseFieldset,
   BaseForm,
+  BaseHairlineCard,
+  BaseHoldButton,
+  BaseKpiStrip,
+  BaseMagneticButton,
   BaseMenu,
   BaseMeter,
   BaseNumberField,
+  BaseNumberFlow,
   BaseOtpField,
   BasePopover,
   BasePreviewCard,
   BaseProgress,
+  BasePromptInput,
   BaseRadioGroup,
+  BaseReasoningBlock,
   BaseScrollArea,
+  BaseSegmentedSwitch,
   BaseSelect,
   BaseSlider,
   BaseSwitch,
   BaseTabs,
   BaseToastProvider,
   BaseToggleGroup,
+  BaseToolCallCard,
   BaseTooltip,
   BaseTooltipProvider,
   useBaseToast
@@ -234,7 +244,7 @@ describe("@gosseye/ui-base components", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Base UI (30)" }));
+    await user.click(screen.getByRole("button", { name: "Base UI (40)" }));
     expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
 
     expect(await screen.findByText("Runway — SaaS Financial Simulator")).toBeInTheDocument();
@@ -431,5 +441,120 @@ describe("@gosseye/ui-base components", () => {
     await user.click(screen.getByText("Run Build"));
     expect(onCmd).toHaveBeenCalledTimes(1);
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("BasePromptInput submits on Enter and swaps to Stop while streaming", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    const onStop = vi.fn();
+
+    const { rerender } = render(
+      <BasePromptInput
+        value="hello world"
+        onValueChange={vi.fn()}
+        onSubmit={onSubmit}
+      />
+    );
+
+    const textarea = screen.getByLabelText("Prompt input");
+    await user.click(textarea);
+    await user.keyboard("{Enter}");
+    expect(onSubmit).toHaveBeenCalledWith("hello world");
+
+    rerender(
+      <BasePromptInput
+        value="hello world"
+        onValueChange={vi.fn()}
+        isStreaming
+        onStop={onStop}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "Stop generation" }));
+    expect(onStop).toHaveBeenCalledTimes(1);
+  });
+
+  it("BaseReasoningBlock and BaseToolCallCard render status and toggle details", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <>
+        <BaseReasoningBlock title="Plan graph" durationMs={650}>
+          Step one verified
+        </BaseReasoningBlock>
+        <BaseToolCallCard
+          name="run_tests"
+          status="success"
+          durationMs={210}
+          summary="All green"
+          input={{ target: "ui" }}
+          output={{ ok: true }}
+        />
+      </>
+    );
+
+    expect(screen.getByText("650ms")).toBeInTheDocument();
+    await user.click(screen.getByText("Plan graph"));
+    expect(screen.getByText("Step one verified")).toBeVisible();
+
+    expect(screen.getByText("OK")).toBeInTheDocument();
+    await user.click(screen.getByText("run_tests"));
+    expect(screen.getByText(/"target": "ui"/)).toBeVisible();
+  });
+
+  it("BaseNumberFlow, BaseCopyButton, BaseHoldButton, and BaseMagneticButton work interactively", async () => {
+    const user = userEvent.setup();
+    const onCopied = vi.fn();
+
+    render(
+      <>
+        <BaseNumberFlow value={1250} prefix="$" />
+        <BaseCopyButton value="npm test" onCopied={onCopied} />
+        <BaseHoldButton holdDurationMs={50} onComplete={vi.fn()}>
+          Hold action
+        </BaseHoldButton>
+        <BaseMagneticButton variant="primary">Magnetic</BaseMagneticButton>
+      </>
+    );
+
+    expect(screen.getByText("1,250")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Copy" }));
+    expect(onCopied).toHaveBeenCalledWith("npm test");
+    expect(screen.getByText("Copied")).toBeInTheDocument();
+
+    expect(screen.getByRole("button", { name: "Hold action" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Magnetic" })).toBeInTheDocument();
+  });
+
+  it("BaseSegmentedSwitch, BaseHairlineCard, and BaseKpiStrip render and switch options", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    render(
+      <>
+        <BaseSegmentedSwitch
+          value="a"
+          onValueChange={onChange}
+          options={[
+            { value: "a", label: "Alpha" },
+            { value: "b", label: "Beta" }
+          ]}
+        />
+        <BaseHairlineCard eyebrow="SPEC" title="Token Audit" meta="v2">
+          Hairline body
+        </BaseHairlineCard>
+        <BaseKpiStrip
+          items={[
+            { label: "Components", value: 40 },
+            { label: "Health", value: "OK", tone: "success" }
+          ]}
+        />
+      </>
+    );
+
+    await user.click(screen.getByRole("radio", { name: "Beta" }));
+    expect(onChange).toHaveBeenCalledWith("b");
+    expect(screen.getByText("Token Audit")).toBeInTheDocument();
+    expect(screen.getByText("40")).toBeInTheDocument();
   });
 });

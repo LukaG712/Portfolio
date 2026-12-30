@@ -16,6 +16,7 @@ import {
   BaseTooltip,
   BaseTooltipProvider
 } from "../base-lib";
+import { BaseShowcasesCraft } from "./BaseShowcasesCraft";
 import { BaseShowcasesExtra } from "./BaseShowcasesExtra";
 import { ComponentDoc } from "./ComponentDoc";
 
@@ -568,6 +569,7 @@ export function BaseShowcases() {
         </ComponentDoc>
 
         <BaseShowcasesExtra />
+        <BaseShowcasesCraft />
       </div>
     </BaseTooltipProvider>
   </BaseToastProvider>

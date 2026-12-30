@@ -136,3 +136,46 @@ export {
   type BaseCommandItem,
   type BaseCommandPaletteProps
 } from "./components/BaseCommandPalette";
+export {
+  BasePromptInput,
+  type BasePromptInputProps
+} from "./components/BasePromptInput";
+export {
+  BaseReasoningBlock,
+  type BaseReasoningBlockProps
+} from "./components/BaseReasoningBlock";
+export {
+  BaseToolCallCard,
+  type BaseToolCallCardProps,
+  type BaseToolCallStatus
+} from "./components/BaseToolCallCard";
+export {
+  BaseNumberFlow,
+  type BaseNumberFlowProps
+} from "./components/BaseNumberFlow";
+export {
+  BaseCopyButton,
+  type BaseCopyButtonProps
+} from "./components/BaseCopyButton";
+export {
+  BaseHoldButton,
+  type BaseHoldButtonProps
+} from "./components/BaseHoldButton";
+export {
+  BaseMagneticButton,
+  type BaseMagneticButtonProps
+} from "./components/BaseMagneticButton";
+export {
+  BaseSegmentedSwitch,
+  type BaseSegmentedOption,
+  type BaseSegmentedSwitchProps
+} from "./components/BaseSegmentedSwitch";
+export {
+  BaseHairlineCard,
+  type BaseHairlineCardProps
+} from "./components/BaseHairlineCard";
+export {
+  BaseKpiStrip,
+  type BaseKpiItem,
+  type BaseKpiStripProps
+} from "./components/BaseKpiStrip";

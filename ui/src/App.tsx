@@ -163,6 +163,26 @@ const BASE_NAV_GROUPS = [
     ]
   },
   {
+    heading: "AI-Native",
+    items: [
+      { id: "base-prompt-input", label: "BasePromptInput" },
+      { id: "base-reasoning-block", label: "BaseReasoningBlock" },
+      { id: "base-tool-call-card", label: "BaseToolCallCard" }
+    ]
+  },
+  {
+    heading: "Micro-Interactions",
+    items: [
+      { id: "base-number-flow", label: "BaseNumberFlow" },
+      { id: "base-copy-button", label: "BaseCopyButton" },
+      { id: "base-hold-button", label: "BaseHoldButton" },
+      { id: "base-magnetic-button", label: "BaseMagneticButton" },
+      { id: "base-segmented-switch", label: "BaseSegmentedSwitch" },
+      { id: "base-hairline-card", label: "BaseHairlineCard" },
+      { id: "base-kpi-strip", label: "BaseKpiStrip" }
+    ]
+  },
+  {
     heading: "Templates",
     items: [
       { id: "templates", label: "Templates Overview" },
@@ -312,7 +332,7 @@ export function App() {
               aria-pressed={activeLib === "base"}
               onClick={() => handleSwitchLib("base")}
             >
-              Base UI (30)
+              Base UI (40)
             </button>
           </div>
           <div style={{ marginBottom: 18 }}>
@@ -322,7 +342,7 @@ export function App() {
               onChange={(e) => setNavFilter(e.target.value)}
               placeholder={
                 activeLib === "base"
-                  ? "Filter 30 Base UI components..."
+                  ? "Filter 40 Base UI components..."
                   : "Filter 36 components..."
               }
               aria-label="Filter components"
@@ -410,7 +430,7 @@ export function App() {
 
                 <div className="docs-stat-grid">
                   <div className="docs-stat">
-                    <strong>30</strong>
+                    <strong>40</strong>
                     <span>Base UI &amp; Pro Components</span>
                   </div>
                   <div className="docs-stat">
@@ -422,7 +442,7 @@ export function App() {
                     <span>Token-Mapped Theme</span>
                   </div>
                   <div className="docs-stat">
-                    <strong>32</strong>
+                    <strong>42</strong>
                     <span>shadcn Registry Items</span>
                   </div>
                 </div>
