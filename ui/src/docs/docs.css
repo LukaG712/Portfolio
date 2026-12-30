@@ -113,8 +113,7 @@ body {
 .docs-shell {
   display: grid;
   grid-template-columns: 252px minmax(0, 1fr);
-  max-width: 1320px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .docs-sidebar {
@@ -171,6 +170,9 @@ body {
 
 .docs-main {
   min-width: 0;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
   padding: 40px clamp(20px, 4vw, 56px) 96px;
 }
 
