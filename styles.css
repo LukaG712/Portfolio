@@ -1989,36 +1989,86 @@ textarea {
   color: #FAFAFA;
   font-family: var(--font-mono);
   font-size: 12px;
-  min-height: 265px;
+  min-height: 290px;
   overflow: hidden;
   cursor: text;
+  font-variant-ligatures: none;
+}
+
+.ca-terminal.is-expanded {
+  min-height: 440px;
 }
 
 .ca-terminal-head {
   display: flex;
   justify-content: space-between;
-  padding: 10px 14px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
   border-bottom: 1px solid #222222;
   color: #888888;
   font-size: 10.5px;
+}
+
+.ca-term-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ca-term-expand-btn {
+  border: 1px solid #2E2E2E;
+  border-radius: 2px;
+  background: #121212;
+  color: #D4D4D4;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.ca-term-expand-btn:hover {
+  border-color: #FAFAFA;
+  color: #FAFAFA;
 }
 
 .ca-terminal-log {
   flex: 1;
   padding: 14px;
   overflow-y: auto;
-  max-height: 240px;
+  max-height: 250px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   white-space: pre-wrap;
   line-height: 1.5;
+  scrollbar-width: thin;
+  scrollbar-color: #333333 #070707;
+}
+
+.ca-terminal.is-expanded .ca-terminal-log {
+  max-height: 380px;
 }
 
 .ca-term-line--prompt { color: #8E8E8E; }
 .ca-term-line--out { color: #EAEAEA; }
 .ca-term-line--accent { color: #FFDA1A; }
+.ca-term-line--dir { color: #FFDA1A; }
+.ca-term-line--success { color: #4ADE80; }
+.ca-term-line--muted { color: #7A7A7A; }
 .ca-term-line--error { color: #F87171; }
+
+.ca-term-link {
+  color: #FFDA1A;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ca-term-link:hover {
+  color: #FAFAFA;
+}
 
 .ca-terminal-input-row {
   display: flex;
@@ -2034,12 +2084,38 @@ textarea {
   font-weight: 500;
 }
 
-.ca-terminal-input-row input {
+.ca-term-input-wrap {
+  position: relative;
   flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ca-term-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: #4E4E4E;
+  pointer-events: none;
+  white-space: pre;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ca-terminal-input-row input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
   background: transparent;
   border: 0;
   color: #FAFAFA;
+  font-family: var(--font-mono);
+  font-size: 12px;
   outline: none;
+  padding: 0;
 }
 
 .ca-terminal-chips {

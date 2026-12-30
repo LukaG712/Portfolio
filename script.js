@@ -2107,34 +2107,88 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
   }
 
   /* =========================================================
-     7. INTERACTIVE TERMINAL EMULATOR (REAL SHELL BEHAVIOR)
+     7. INTERACTIVE TERMINAL EMULATOR (STATEFUL SHELL)
      ========================================================= */
   const termRoot = document.querySelector(".ca-terminal");
+  const termTitleEl = document.getElementById("ca-term-title");
+  const termPromptEl = document.getElementById("ca-term-prompt");
+  const termGhostEl = document.getElementById("ca-term-ghost");
+  const termExpandBtn = document.getElementById("ca-term-expand");
+
   const termHistory = [];
   let termHistoryIndex = -1;
+  let cwd = "~";
 
-  const TERM_FILES = {
-    "README.md": [
-      "# luka@gosseye",
-      "Frontend Engineer · Lint, Belgium",
-      "Try: projects | ls | cat skills.json | open vellum | theme"
-    ].join("\n"),
-    "skills.json": JSON.stringify({
-      languages: ["TypeScript", "JavaScript", "Python", "SQL", "HTML/CSS"],
-      frameworks: ["React 19", "Next.js 15", "Tailwind v4", "Vite"],
-      design: ["Paper.design", "Figma", "Framer", "Design Tokens"],
-      ai: ["Claude Code", "Cursor", "Codex", "Antigravity"]
-    }, null, 2),
-    "cv.txt": [
-      "NAME:       Luka Gosseye",
-      "LOCATION:   2547 Lint, Antwerp, Belgium",
-      "EMAIL:      gosseyeluka@gmail.com",
-      "EDUCATION:  2023–2025 Application & Data Management (Campus Sint-Ursula, Lier)",
-      "EXPERIENCE: IT Helpdesk Internship (Heilig Hartziekenhuis Lier)",
-      "            Student Laptop Rollout (Campus Sint-Ursula Lier)",
-      "LANGUAGES:  Dutch (Native) · English (Fluent) · French (Basic)"
-    ].join("\n"),
-    "contact.txt": "Email: gosseyeluka@gmail.com\nGitHub: https://github.com/LukaG712\nWeb: https://gosseye.dev"
+  const VFS = {
+    "~": {
+      type: "dir",
+      entries: ["projects", "README.md", "skills.json", "cv.txt", "contact.txt", ".zshrc"]
+    },
+    "~/projects": {
+      type: "dir",
+      entries: ["gosseye-ui.md", "vellum-studio.md", "templates.md"]
+    },
+    "~/README.md": {
+      type: "file",
+      size: "248B",
+      content: [
+        "# luka@gosseye",
+        "Frontend Engineer · 2547 Lint, Belgium",
+        "Try: neofetch | tree | cd projects && ls | cat skills.json | projects | grep vellum"
+      ].join("\n")
+    },
+    "~/skills.json": {
+      type: "file",
+      size: "312B",
+      content: JSON.stringify(
+        {
+          languages: ["TypeScript", "JavaScript", "Python", "SQL", "HTML/CSS"],
+          frameworks: ["React 19", "Next.js 15", "Tailwind v4", "Vite"],
+          design: ["Paper.design", "Figma", "Framer", "Design Tokens"],
+          ai: ["Claude Code", "Cursor", "Codex", "Antigravity"]
+        },
+        null,
+        2
+      )
+    },
+    "~/cv.txt": {
+      type: "file",
+      size: "420B",
+      content: [
+        "NAME:       Luka Gosseye",
+        "LOCATION:   2547 Lint, Antwerp, Belgium",
+        "EMAIL:      gosseyeluka@gmail.com",
+        "EDUCATION:  2023–2025 Application & Data Management (Campus Sint-Ursula, Lier)",
+        "EXPERIENCE: IT Helpdesk Internship (Heilig Hartziekenhuis Lier)",
+        "            Student Laptop Rollout (Campus Sint-Ursula Lier)",
+        "LANGUAGES:  Dutch (Native) · English (Fluent) · French (Basic)"
+      ].join("\n")
+    },
+    "~/contact.txt": {
+      type: "file",
+      size: "96B",
+      content: "Email:  gosseyeluka@gmail.com\nGitHub: https://github.com/LukaG712\nWeb:    https://gosseye.dev"
+    },
+    "~/.zshrc": {
+      type: "file",
+      size: "128B",
+      content: 'export PROMPT="luka@gosseye:%~$"\nexport EDITOR="cursor"\nalias ll="ls -la"'
+    },
+    "~/projects/gosseye-ui.md": {
+      type: "file",
+      size: "210B",
+      content: "# gosseye/ui\nCore (36 zero-dependency components) + Base UI & Tailwind v4 (30 components via shadcn CLI).\nLive: https://gosseye.dev/ui/"
+    },
+    "~/projects/vellum-studio.md": {
+      type: "file",
+      size: "198B",
+      content: "# Vellum Studio\nLocal-first visual design & code studio with Next.js 15, WebGL2 shaders, and two-way Tailwind sync.\nLive: https://gosseye.dev/vellum"
+    },
+    "~/projects/templates.md": {
+      type: "file",
+      size: "184B",
+      content: "# UI Templates\nRunway (24-month startup financial simulator) & Trace (AI agent waterfall inspector).\nLive: https://gosseye.dev/ui/?lib=templates"
+    }
   };
 
   const TERM_ROUTES = {
@@ -2148,17 +2202,298 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
   };
 
   const TERM_COMMANDS = [
-    "help", "ls", "cat", "projects", "open", "whoami", "stack",
-    "cv", "contact", "theme", "lang", "date", "uname", "echo", "clear"
+    "help", "ls", "cd", "pwd", "tree", "cat", "projects", "open",
+    "neofetch", "git", "ping", "history", "whoami", "stack", "cv",
+    "contact", "theme", "lang", "date", "uname", "echo", "clear"
   ];
+
+  function resolvePath(base, target) {
+    if (!target || target === "~") return "~";
+    const raw = target.startsWith("~/")
+      ? target.slice(2).split("/")
+      : target === "/Users/luka"
+        ? []
+        : (base === "~" ? [] : base.slice(2).split("/")).concat(target.split("/"));
+    const stack = [];
+    for (const part of raw) {
+      if (!part || part === ".") continue;
+      if (part === "..") stack.pop();
+      else stack.push(part);
+    }
+    return stack.length ? `~/${stack.join("/")}` : "~";
+  }
+
+  function updatePrompt() {
+    if (termPromptEl) termPromptEl.textContent = `luka@gosseye:${cwd}$`;
+    if (termTitleEl) termTitleEl.textContent = `luka@gosseye: ${cwd} (zsh)`;
+  }
 
   function appendTermLine(text, tone = "out") {
     if (!termLog) return;
     const div = document.createElement("div");
     div.className = `ca-term-line ca-term-line--${tone}`;
-    div.textContent = text;
+
+    const linkPattern = /(https:\/\/[^\s]+|\/(?:ui\/(?:\?lib=templates)?|vellum|runway\/|trace\/)|gosseyeluka@gmail\.com)/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = linkPattern.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        div.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const token = match[0];
+      const a = document.createElement("a");
+      a.className = "ca-term-link";
+      a.textContent = token;
+      if (token.includes("@")) {
+        a.href = `mailto:${token}`;
+      } else {
+        a.href = token;
+        if (token.startsWith("http")) {
+          a.target = "_blank";
+          a.rel = "noreferrer";
+        }
+      }
+      div.appendChild(a);
+      lastIndex = match.index + token.length;
+    }
+    if (lastIndex < text.length) {
+      div.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
     termLog.appendChild(div);
     termLog.scrollTop = termLog.scrollHeight;
+  }
+
+  function getGhostCompletion(val) {
+    if (!val) return "";
+    const trimmed = val.trimStart();
+    if (!trimmed) return "";
+    const hasTrailingSpace = /\s$/.test(val);
+    const parts = trimmed.split(/\s+/);
+    if (parts.length === 1 && !hasTrailingSpace) {
+      const m = TERM_COMMANDS.find((c) => c.startsWith(parts[0].toLowerCase()) && c !== parts[0].toLowerCase());
+      return m ? val + m.slice(parts[0].length) : "";
+    }
+    const cmd = parts[0].toLowerCase();
+    const arg = hasTrailingSpace ? "" : parts[parts.length - 1];
+    if (cmd === "cat" || cmd === "cd") {
+      const dir = VFS[cwd];
+      if (!dir || dir.type !== "dir") return "";
+      const candidates = dir.entries.filter((e) => {
+        if (cmd === "cd") return VFS[resolvePath(cwd, e)]?.type === "dir";
+        return VFS[resolvePath(cwd, e)]?.type === "file";
+      });
+      const hit = candidates.find((e) => e.toLowerCase().startsWith(arg.toLowerCase()) && e !== arg);
+      return hit ? val + hit.slice(arg.length) : "";
+    }
+    if (cmd === "open") {
+      const hit = Object.keys(TERM_ROUTES).find((r) => r.startsWith(arg.toLowerCase()) && r !== arg.toLowerCase());
+      return hit ? val + hit.slice(arg.length) : "";
+    }
+    return "";
+  }
+
+  function updateGhost() {
+    if (!termGhostEl || !termInput) return;
+    const suggestion = getGhostCompletion(termInput.value);
+    termGhostEl.textContent = suggestion;
+  }
+
+  function executeSingleCommand(rawSegment) {
+    const parts = rawSegment.trim().split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const arg = parts.slice(1).join(" ");
+    const isNl = htmlEl.lang === "nl";
+
+    if (cmd === "help") {
+      return {
+        text: [
+          "Navigation:  pwd · cd <dir> · ls [-la] · tree · cat <file>",
+          "Portfolio:   projects · open <target> · stack · cv · contact · whoami",
+          "Diagnostics: neofetch · git log · git status · ping [host] · history",
+          "Controls:    theme · lang · echo <text> · clear · | grep <pattern>"
+        ].join("\n")
+      };
+    }
+
+    if (cmd === "pwd") {
+      return { text: cwd === "~" ? "/Users/luka" : `/Users/luka/${cwd.slice(2)}` };
+    }
+
+    if (cmd === "cd") {
+      const nextPath = resolvePath(cwd, arg || "~");
+      const node = VFS[nextPath];
+      if (!node || node.type !== "dir") {
+        return { text: `cd: ${arg}: No such directory`, tone: "error" };
+      }
+      cwd = nextPath;
+      updatePrompt();
+      return { text: "" };
+    }
+
+    if (cmd === "ls" || cmd === "ll") {
+      const showLong = cmd === "ll" || arg.includes("-l") || arg.includes("-a");
+      const targetArg = arg.split(/\s+/).find((a) => !a.startsWith("-")) || "";
+      const targetPath = targetArg ? resolvePath(cwd, targetArg) : cwd;
+      const node = VFS[targetPath];
+      if (!node) return { text: `ls: ${targetArg}: No such file or directory`, tone: "error" };
+      if (node.type === "file") return { text: targetArg };
+      const entries = node.entries.filter((e) => showLong || !e.startsWith("."));
+      if (!showLong) {
+        return {
+          text: entries.map((e) => (VFS[resolvePath(targetPath, e)]?.type === "dir" ? `${e}/` : e)).join("   "),
+          tone: "dir"
+        };
+      }
+      const lines = entries.map((e) => {
+        const entryNode = VFS[resolvePath(targetPath, e)];
+        const isDir = entryNode?.type === "dir";
+        const perm = isDir ? "drwxr-xr-x" : "-rw-r--r--";
+        const size = (isDir ? "4.0K" : entryNode?.size || "128B").padStart(5, " ");
+        return `${perm}  luka  staff  ${size}  Dec 30 12:00  ${isDir ? e + "/" : e}`;
+      });
+      return { text: lines.join("\n") };
+    }
+
+    if (cmd === "tree") {
+      return {
+        text: [
+          "~",
+          "├── projects/",
+          "│   ├── gosseye-ui.md",
+          "│   ├── vellum-studio.md",
+          "│   └── templates.md",
+          "├── README.md",
+          "├── skills.json",
+          "├── cv.txt",
+          "└── contact.txt"
+        ].join("\n")
+      };
+    }
+
+    if (cmd === "cat") {
+      if (!arg) return { text: "usage: cat <file>", tone: "error" };
+      const resolved = resolvePath(cwd, arg);
+      const node = VFS[resolved];
+      if (!node) return { text: `cat: ${arg}: No such file`, tone: "error" };
+      if (node.type === "dir") return { text: `cat: ${arg}: Is a directory`, tone: "error" };
+      return { text: node.content };
+    }
+
+    if (cmd === "whoami") {
+      return {
+        text: isNl
+          ? "luka — Frontend engineer & webbouwer in 2547 Lint, België."
+          : "luka — Frontend engineer & web builder in 2547 Lint, Belgium."
+      };
+    }
+
+    if (cmd === "projects") {
+      return {
+        text: [
+          "01. gosseye/ui     https://gosseye.dev/ui/                 Core (36) + Base UI (30) + shadcn registry",
+          "02. Vellum Studio  https://gosseye.dev/vellum              Next.js 15 visual design & WebGL2 studio",
+          "03. UI Templates   https://gosseye.dev/ui/?lib=templates   Runway simulator & Trace AI inspector"
+        ].join("\n")
+      };
+    }
+
+    if (cmd === "open") {
+      const target = arg.toLowerCase();
+      if (!target || !TERM_ROUTES[target]) {
+        return { text: `usage: open <${Object.keys(TERM_ROUTES).join("|")}>`, tone: "error" };
+      }
+      const dest = TERM_ROUTES[target];
+      window.open(dest, dest.startsWith("http") ? "_blank" : "_self", "noopener");
+      return { text: `Opening ${dest} ...`, tone: "accent" };
+    }
+
+    if (cmd === "neofetch" || cmd === "fastfetch") {
+      const theme = htmlEl.getAttribute("data-theme") || "dark";
+      const viewport = `${window.innerWidth}x${window.innerHeight}`;
+      return {
+        text: [
+          "  ██╗      ██████╗    luka@gosseye.dev",
+          "  ██║     ██╔════╝    ----------------",
+          `  ██║     ██║  ███╗   OS:       LukaOS / Web (${navigator.platform || "Browser"})`,
+          `  ██║     ██║   ██║   Theme:    ${theme} | Lang: ${(htmlEl.lang || "en").toUpperCase()}`,
+          `  ███████╗╚██████╔╝   Viewport: ${viewport}`,
+          "  ╚══════╝ ╚═════╝    UI Kit:   gosseye/ui (36 Core + 30 Base UI)",
+          "                      Studio:   Vellum Studio (/vellum)",
+          "                      Tools:    Paper.design · Figma · Framer · Claude Code"
+        ].join("\n"),
+        tone: "accent"
+      };
+    }
+
+    if (cmd === "git") {
+      const sub = arg.toLowerCase();
+      if (sub.startsWith("log")) {
+        return {
+          text: [
+            "63dd793 (HEAD -> main) feat(portfolio): add Vellum, interactive shell, UI templates & CVs",
+            "09d5c7f style(ui): switch typography to self-hosted Switzer and JetBrains Mono",
+            "9de9b69 refactor(ui): remove AI-design giveaways, raise contrast, rebuild registry",
+            "150defa feat(vellum): proxy /vellum to vellum-studio and add landing page link"
+          ].join("\n")
+        };
+      }
+      if (sub.startsWith("status")) {
+        return { text: "On branch main\nYour branch is up to date with 'origin/main'.\nnothing to commit, working tree clean", tone: "success" };
+      }
+      return { text: "usage: git <log|status>", tone: "error" };
+    }
+
+    if (cmd === "ping") {
+      const host = arg || "gosseye.dev";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        return {
+          text: `PING ${host}: 56 data bytes\n64 bytes from ${host}: icmp_seq=0 ttl=64 time=11.4 ms\n64 bytes from ${host}: icmp_seq=1 ttl=64 time=10.8 ms\n--- ${host} ping statistics --- 2 packets transmitted, 0% packet loss`,
+          tone: "success"
+        };
+      }
+      appendTermLine(`PING ${host}: 56 data bytes`, "muted");
+      [11.4, 10.8, 11.1].forEach((ms, i) => {
+        window.setTimeout(() => {
+          appendTermLine(`64 bytes from ${host}: icmp_seq=${i} ttl=64 time=${ms} ms`, "success");
+        }, (i + 1) * 180);
+      });
+      return { text: "" };
+    }
+
+    if (cmd === "history") {
+      return {
+        text: termHistory.map((item, idx) => `  ${String(idx + 1).padStart(2, " ")}  ${item}`).join("\n")
+      };
+    }
+
+    if (cmd === "cv") return { text: VFS["~/cv.txt"].content };
+    if (cmd === "contact") return { text: VFS["~/contact.txt"].content };
+    if (cmd === "stack") {
+      return {
+        text: [
+          "Frontend: TypeScript · JavaScript · React 19 · Next.js 15 · Tailwind v4 · Vite",
+          "Design:   Paper.design · Figma · Framer · Design Tokens · WAI-ARIA",
+          "AI:       Claude Code · Cursor · Codex · Antigravity"
+        ].join("\n")
+      };
+    }
+    if (cmd === "theme") {
+      const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      if (typeof applyTheme === "function") applyTheme(next);
+      return { text: `Theme switched to ${next}.`, tone: "accent" };
+    }
+    if (cmd === "lang") {
+      const next = htmlEl.lang === "nl" ? "en" : "nl";
+      if (typeof applyLang === "function") applyLang(next);
+      return { text: `Language switched to ${next.toUpperCase()}.`, tone: "accent" };
+    }
+    if (cmd === "date") return { text: new Date().toString() };
+    if (cmd === "uname") return { text: "LukaOS 2.5.0 x86_64 gosseye.dev" };
+    if (cmd === "echo") return { text: arg };
+    if (cmd === "sudo") return { text: "luka is not in the sudoers file. This incident will be reported.", tone: "error" };
+
+    return { text: `zsh: command not found: ${cmd} (try 'help')`, tone: "error" };
   }
 
   function runTermCommand(rawCmd) {
@@ -2166,87 +2501,112 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
     if (!trimmed) return;
     termHistory.push(trimmed);
     termHistoryIndex = termHistory.length;
-    const isNl = htmlEl.lang === "nl";
-    const parts = trimmed.split(/\s+/);
-    const cmd = parts[0].toLowerCase();
-    const arg = parts.slice(1).join(" ");
-    appendTermLine(`luka@gosseye:~$ ${trimmed}`, "prompt");
-    if (cmd === "clear") { if (termLog) termLog.innerHTML = ""; return; }
-    if (cmd === "help") {
-      appendTermLine([
-        "help              Show this command list",
-        "ls                List workspace files",
-        "cat <file>        Read README.md | skills.json | cv.txt | contact.txt",
-        "projects          List deployed apps & UI library",
-        "open <target>     Open ui | vellum | templates | github | cv",
-        "whoami            Short bio & location",
-        "stack             Frontend, design & AI tools",
-        "theme / lang      Toggle dark/light theme or EN/NL",
-        "clear             Clear terminal buffer (or Ctrl+L)"
-      ].join("\n"));
+
+    appendTermLine(`luka@gosseye:${cwd}$ ${trimmed}`, "prompt");
+
+    const pipeSegments = trimmed.split("|").map((s) => s.trim()).filter(Boolean);
+    const primary = pipeSegments[0];
+    if (primary.toLowerCase() === "clear") {
+      if (termLog) termLog.innerHTML = "";
       return;
     }
-    if (cmd === "ls") { appendTermLine("projects/   README.md   skills.json   cv.txt   contact.txt", "accent"); return; }
-    if (cmd === "cat") {
-      if (!arg) { appendTermLine("usage: cat <README.md|skills.json|cv.txt|contact.txt>", "error"); return; }
-      const matchKey = Object.keys(TERM_FILES).find((k) => k.toLowerCase() === arg.toLowerCase());
-      appendTermLine(matchKey ? TERM_FILES[matchKey] : `cat: ${arg}: No such file`, matchKey ? "out" : "error");
-      return;
+
+    let result = executeSingleCommand(primary);
+    for (let i = 1; i < pipeSegments.length; i += 1) {
+      const pipeCmd = pipeSegments[i];
+      if (pipeCmd.toLowerCase().startsWith("grep ")) {
+        const needle = pipeCmd.slice(5).trim().toLowerCase();
+        const filtered = result.text
+          .split("\n")
+          .filter((line) => line.toLowerCase().includes(needle));
+        result = {
+          text: filtered.length ? filtered.join("\n") : `(no matches for '${needle}')`,
+          tone: filtered.length ? result.tone : "muted"
+        };
+      }
     }
-    if (cmd === "whoami") { appendTermLine(isNl ? "luka — Frontend engineer & webbouwer in 2547 Lint, België." : "luka — Frontend engineer & web builder in 2547 Lint, Belgium."); return; }
-    if (cmd === "projects") {
-      appendTermLine([
-        "01. gosseye/ui     /ui/                 Core (36) + Base UI (30) + shadcn registry",
-        "02. Vellum Studio  /vellum              Next.js 15 visual design & WebGL2 code studio",
-        "03. UI Templates   /ui/?lib=templates   Runway simulator & Trace AI inspector"
-      ].join("\n"));
-      return;
+
+    if (result.text) {
+      appendTermLine(result.text, result.tone || "out");
     }
-    if (cmd === "open") {
-      const target = arg.toLowerCase();
-      if (!target || !TERM_ROUTES[target]) { appendTermLine(`usage: open <${Object.keys(TERM_ROUTES).join("|")}>`, "error"); return; }
-      const dest = TERM_ROUTES[target];
-      appendTermLine(`Opening ${dest} ...`, "accent");
-      window.open(dest, dest.startsWith("http") ? "_blank" : "_self", "noopener");
-      return;
-    }
-    if (cmd === "cv") { appendTermLine(TERM_FILES["cv.txt"]); return; }
-    if (cmd === "stack") {
-      appendTermLine("Frontend: TypeScript · JavaScript · React 19 · Next.js 15 · Tailwind v4 · Vite\nDesign:   Paper.design · Figma · Framer · Design Tokens · WAI-ARIA\nAI:       Claude Code · Cursor · Codex · Antigravity");
-      return;
-    }
-    if (cmd === "contact") { appendTermLine(TERM_FILES["contact.txt"]); return; }
-    if (cmd === "theme") { const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light"; if (typeof applyTheme === "function") applyTheme(next); appendTermLine(`Theme switched to ${next}.`, "accent"); return; }
-    if (cmd === "lang") { const next = htmlEl.lang === "nl" ? "en" : "nl"; if (typeof applyLang === "function") applyLang(next); appendTermLine(`Language switched to ${next.toUpperCase()}.`, "accent"); return; }
-    if (cmd === "date") { appendTermLine(new Date().toString()); return; }
-    if (cmd === "uname") { appendTermLine("LukaOS 2.4.0 x86_64 gosseye.dev"); return; }
-    if (cmd === "echo") { appendTermLine(arg); return; }
-    appendTermLine(`zsh: command not found: ${cmd} (try 'help')`, "error");
+  }
+
+  if (termExpandBtn && termRoot) {
+    termExpandBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const expanded = termRoot.classList.toggle("is-expanded");
+      termExpandBtn.setAttribute("aria-pressed", String(expanded));
+      termExpandBtn.textContent = expanded ? "Compact" : "Expand";
+      if (termInput) termInput.focus();
+    });
   }
 
   if (termRoot && termInput) {
     termRoot.addEventListener("click", (e) => {
-      if (e.target.closest("button")) return;
+      if (e.target.closest("button") || e.target.closest("a")) return;
       termInput.focus();
     });
   }
+
   if (termForm && termInput) {
-    termForm.addEventListener("submit", (e) => { e.preventDefault(); runTermCommand(termInput.value); termInput.value = ""; });
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runTermCommand(termInput.value);
+      termInput.value = "";
+      updateGhost();
+    });
+
+    termInput.addEventListener("input", updateGhost);
+
     termInput.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowUp") { e.preventDefault(); if (termHistory.length && termHistoryIndex > 0) { termHistoryIndex -= 1; termInput.value = termHistory[termHistoryIndex]; } }
-      else if (e.key === "ArrowDown") { e.preventDefault(); if (termHistoryIndex < termHistory.length - 1) { termHistoryIndex += 1; termInput.value = termHistory[termHistoryIndex]; } else { termHistoryIndex = termHistory.length; termInput.value = ""; } }
-      else if (e.key === "Tab") {
+      if (e.key === "ArrowUp") {
         e.preventDefault();
-        const val = termInput.value.trimStart();
-        const parts = val.split(/\s+/);
-        if (parts.length <= 1) { const m = TERM_COMMANDS.find((c) => c.startsWith(parts[0].toLowerCase())); if (m) termInput.value = m + (m === "cat" || m === "open" ? " " : ""); }
-        else if (parts[0].toLowerCase() === "cat") { const f = Object.keys(TERM_FILES).find((k) => k.toLowerCase().startsWith(parts[1].toLowerCase())); if (f) termInput.value = `cat ${f}`; }
-        else if (parts[0].toLowerCase() === "open") { const r = Object.keys(TERM_ROUTES).find((k) => k.startsWith(parts[1].toLowerCase())); if (r) termInput.value = `open ${r}`; }
-      } else if (e.ctrlKey && e.key.toLowerCase() === "l") { e.preventDefault(); if (termLog) termLog.innerHTML = ""; }
+        if (termHistory.length && termHistoryIndex > 0) {
+          termHistoryIndex -= 1;
+          termInput.value = termHistory[termHistoryIndex];
+          updateGhost();
+        }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (termHistoryIndex < termHistory.length - 1) {
+          termHistoryIndex += 1;
+          termInput.value = termHistory[termHistoryIndex];
+        } else {
+          termHistoryIndex = termHistory.length;
+          termInput.value = "";
+        }
+        updateGhost();
+      } else if (e.key === "Tab" || (e.key === "ArrowRight" && termInput.selectionStart === termInput.value.length)) {
+        const suggestion = getGhostCompletion(termInput.value);
+        if (suggestion) {
+          e.preventDefault();
+          const needsSpace = TERM_COMMANDS.includes(suggestion) && (suggestion === "cat" || suggestion === "cd" || suggestion === "open");
+          termInput.value = suggestion + (needsSpace ? " " : "");
+          updateGhost();
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+        }
+      } else if (e.ctrlKey && e.key.toLowerCase() === "l") {
+        e.preventDefault();
+        if (termLog) termLog.innerHTML = "";
+      } else if (e.ctrlKey && e.key.toLowerCase() === "c") {
+        e.preventDefault();
+        appendTermLine(`luka@gosseye:${cwd}$ ${termInput.value}^C`, "prompt");
+        termInput.value = "";
+        updateGhost();
+      }
     });
   }
-  termChips.forEach((chip) => { chip.addEventListener("click", () => runTermCommand(chip.dataset.termCmd)); });
-  appendTermLine("Last login: ttys001 on gosseye.dev — type 'help' or press Tab.", "prompt");
+
+  termChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      runTermCommand(chip.dataset.termCmd);
+      if (termInput) termInput.focus();
+    });
+  });
+
+  updatePrompt();
+  appendTermLine("Last login: ttys001 on gosseye.dev — type 'help', 'neofetch', or press Tab.", "prompt");
 
   /* =========================================================
      8. CV ACTIONS, COPY BUTTONS & CONTACT FORM

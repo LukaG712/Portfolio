@@ -436,28 +436,42 @@
               <!-- INTERACTIVE TERMINAL EMULATOR -->
               <div class="ca-terminal" role="region" aria-label="Interactive portfolio terminal">
                 <div class="ca-terminal-head">
-                  <span>luka@gosseye: ~ (zsh)</span>
-                  <span data-en="TAB AUTOCOMPLETE · ↑/↓ HISTORY · CTRL+L CLEAR" data-nl="TAB AANVULLEN · ↑/↓ HISTORIE · CTRL+L WISSEN">TAB AUTOCOMPLETE · ↑/↓ HISTORY · CTRL+L CLEAR</span>
+                  <span id="ca-term-title">luka@gosseye: ~ (zsh)</span>
+                  <div class="ca-term-head-actions">
+                    <span data-en="TAB · ↑↓ · CTRL+L" data-nl="TAB · ↑↓ · CTRL+L">TAB · ↑↓ · CTRL+L</span>
+                    <button
+                      type="button"
+                      class="ca-term-expand-btn"
+                      id="ca-term-expand"
+                      aria-pressed="false"
+                      aria-label="Toggle expanded terminal"
+                    >
+                      Expand
+                    </button>
+                  </div>
                 </div>
-                <div class="ca-terminal-log" id="ca-terminal-log"></div>
+                <div class="ca-terminal-log" id="ca-terminal-log" aria-live="polite"></div>
                 <form class="ca-terminal-input-row" id="ca-terminal-form">
-                  <span class="ca-term-prompt">luka@gosseye:~$</span>
-                  <input
-                    type="text"
-                    id="ca-terminal-input"
-                    placeholder="type 'help' or press Tab..."
-                    autocomplete="off"
-                    autocapitalize="off"
-                    spellcheck="false"
-                    aria-label="Terminal command input"
-                  />
+                  <span class="ca-term-prompt" id="ca-term-prompt">luka@gosseye:~$</span>
+                  <div class="ca-term-input-wrap">
+                    <span class="ca-term-ghost" id="ca-term-ghost" aria-hidden="true"></span>
+                    <input
+                      type="text"
+                      id="ca-terminal-input"
+                      placeholder="type 'help' or press Tab..."
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      aria-label="Terminal command input"
+                    />
+                  </div>
                 </form>
                 <div class="ca-terminal-chips">
                   <button type="button" data-term-cmd="help">help</button>
-                  <button type="button" data-term-cmd="ls">ls</button>
+                  <button type="button" data-term-cmd="neofetch">neofetch</button>
+                  <button type="button" data-term-cmd="tree">tree</button>
                   <button type="button" data-term-cmd="projects">projects</button>
-                  <button type="button" data-term-cmd="stack">stack</button>
-                  <button type="button" data-term-cmd="cv">cv</button>
+                  <button type="button" data-term-cmd="git log">git log</button>
                   <button type="button" data-term-cmd="theme">theme</button>
                   <button type="button" data-term-cmd="clear">clear</button>
                 </div>
