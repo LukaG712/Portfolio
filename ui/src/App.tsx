@@ -105,7 +105,10 @@ const NAV_GROUPS = [
 const BASE_NAV_GROUPS = [
   {
     heading: "Overview",
-    items: [{ id: "base-overview", label: "Registry & Overview" }]
+    items: [
+      { id: "base-overview", label: "Registry & Overview" },
+      { id: "base-workbench", label: "Live Agent Workbench" }
+    ]
   },
   {
     heading: "Overlays & Menus",

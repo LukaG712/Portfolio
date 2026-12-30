@@ -16,6 +16,7 @@ import {
   BaseTooltip,
   BaseTooltipProvider
 } from "../base-lib";
+import { BaseAgentWorkbench } from "./BaseAgentWorkbench";
 import { BaseShowcasesCraft } from "./BaseShowcasesCraft";
 import { BaseShowcasesExtra } from "./BaseShowcasesExtra";
 import { BaseShowcasesMore } from "./BaseShowcasesMore";
@@ -55,6 +56,7 @@ export function BaseShowcases() {
     <BaseToastProvider>
       <BaseTooltipProvider>
         <div className="bui-scope">
+        <BaseAgentWorkbench />
         {/* OVERLAYS & MENUS */}
         <ComponentDoc
           id="base-dialog"

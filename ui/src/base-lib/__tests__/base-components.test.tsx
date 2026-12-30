@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "../../App";
+import { BaseAgentWorkbench } from "../../docs/BaseAgentWorkbench";
 import {
   BaseAccordion,
   BaseAlertDialog,
@@ -679,5 +680,73 @@ describe("@gosseye/ui-base components", () => {
 
     await user.click(screen.getByText("Test"));
     expect(onStepSelect).toHaveBeenCalledWith(1);
+  });
+
+  it("BaseAgentWorkbench posts to /api/agent and handles live tool + approval gate follow-up", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          mode: "live-server",
+          provider: "vercel-runtime",
+          model: "node-v22",
+          durationMs: 24,
+          reasoning: "1. Staged patch via /api/agent.",
+          toolCalls: [
+            {
+              name: "prepare_theme_diff",
+              status: "success",
+              durationMs: 24,
+              summary: "+2 / -1 lines"
+            }
+          ],
+          approvalGate: {
+            action: "apply_theme_patch",
+            risk: "medium",
+            description: "Confirm staged patch."
+          },
+          reply: "Staged a 1-file token diff."
+        })
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          mode: "live-server",
+          provider: "vercel-runtime",
+          model: "node-v22",
+          durationMs: 12,
+          reasoning: "Approved and executed.",
+          toolCalls: [
+            {
+              name: "execute_gated_action",
+              status: "success",
+              durationMs: 12,
+              summary: "Action committed"
+            }
+          ],
+          reply: "Approved and completed."
+        })
+      });
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    try {
+      render(<BaseAgentWorkbench />);
+
+      await user.click(screen.getByRole("button", { name: "Propose diff + approval gate" }));
+
+      expect(await screen.findByText("prepare_theme_diff")).toBeInTheDocument();
+      expect(await screen.findByText("apply_theme_patch")).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Approve" }));
+
+      expect(await screen.findByText("execute_gated_action")).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });

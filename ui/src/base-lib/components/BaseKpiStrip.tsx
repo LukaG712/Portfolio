@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { cn } from '../cn';
 
 export interface BaseKpiItem {
   label: string;
-  value: string | number;
+  value: ReactNode;
   detail?: string;
   tone?: 'default' | 'success' | 'warning' | 'danger';
 }
