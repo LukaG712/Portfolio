@@ -19,7 +19,7 @@ const TemplatesShowcase = lazy(() =>
   }))
 );
 
-type ActiveLibrary = "core" | "base" | "templates";
+type ActiveLibrary = "core" | "base";
 
 const NAV_GROUPS = [
   {
@@ -91,6 +91,14 @@ const NAV_GROUPS = [
       { id: "accordion", label: "Accordion" },
       { id: "tooltip", label: "Tooltip" }
     ]
+  },
+  {
+    heading: "Templates",
+    items: [
+      { id: "templates", label: "Templates Overview" },
+      { id: "template-runway", label: "Runway Simulator" },
+      { id: "template-trace", label: "Trace Inspector" }
+    ]
   }
 ];
 
@@ -153,17 +161,11 @@ const BASE_NAV_GROUPS = [
       { id: "base-datatable", label: "BaseDataTable" },
       { id: "base-commandpalette", label: "BaseCommandPalette" }
     ]
-  }
-];
-
-const TEMPLATES_NAV_GROUPS = [
-  {
-    heading: "Overview",
-    items: [{ id: "templates-overview", label: "UI Templates" }]
   },
   {
-    heading: "App Templates",
+    heading: "Templates",
     items: [
+      { id: "templates", label: "Templates Overview" },
       { id: "template-runway", label: "Runway Simulator" },
       { id: "template-trace", label: "Trace Inspector" }
     ]
@@ -173,10 +175,9 @@ const TEMPLATES_NAV_GROUPS = [
 export function App() {
   const [activeLib, setActiveLib] = useState<ActiveLibrary>(() => {
     try {
-      const lib = new URLSearchParams(window.location.search).get("lib");
-      if (lib === "base") return "base";
-      if (lib === "templates") return "templates";
-      return "core";
+      return new URLSearchParams(window.location.search).get("lib") === "base"
+        ? "base"
+        : "core";
     } catch {
       return "core";
     }
@@ -202,16 +203,26 @@ export function App() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get("lib") === "templates") {
+        document.getElementById("templates")?.scrollIntoView({ behavior: "smooth" });
+      }
+    } catch {
+      // ignore URL errors
+    }
+  }, []);
+
   const handleSwitchLib = (nextLib: ActiveLibrary) => {
     setActiveLib(nextLib);
     setNavFilter("");
     setMobileNavOpen(false);
     try {
       const url = new URL(window.location.href);
-      if (nextLib === "core") {
-        url.searchParams.delete("lib");
+      if (nextLib === "base") {
+        url.searchParams.set("lib", "base");
       } else {
-        url.searchParams.set("lib", nextLib);
+        url.searchParams.delete("lib");
       }
       window.history.replaceState({}, "", url.toString());
     } catch {
@@ -222,12 +233,7 @@ export function App() {
     }
   };
 
-  const activeNavGroups =
-    activeLib === "base"
-      ? BASE_NAV_GROUPS
-      : activeLib === "templates"
-        ? TEMPLATES_NAV_GROUPS
-        : NAV_GROUPS;
+  const activeNavGroups = activeLib === "base" ? BASE_NAV_GROUPS : NAV_GROUPS;
 
   const filteredGroups = useMemo(() => {
     const q = navFilter.trim().toLowerCase();
@@ -308,14 +314,6 @@ export function App() {
             >
               Base UI (30)
             </button>
-            <button
-              type="button"
-              className={`docs-lib-switch-btn ${activeLib === "templates" ? "is-active" : ""}`}
-              aria-pressed={activeLib === "templates"}
-              onClick={() => handleSwitchLib("templates")}
-            >
-              Templates (2)
-            </button>
           </div>
           <div style={{ marginBottom: 18 }}>
             <Input
@@ -325,9 +323,7 @@ export function App() {
               placeholder={
                 activeLib === "base"
                   ? "Filter 30 Base UI components..."
-                  : activeLib === "templates"
-                    ? "Filter 2 templates..."
-                    : "Filter 36 components..."
+                  : "Filter 36 components..."
               }
               aria-label="Filter components"
             />
@@ -398,7 +394,7 @@ export function App() {
                 <ComponentShowcases />
               </Suspense>
             </>
-          ) : activeLib === "base" ? (
+          ) : (
             <>
               <section id="base-overview" className="docs-hero">
                 <span className="docs-kicker">
@@ -455,44 +451,26 @@ npx shadcn@latest add https://gosseye.dev/ui/r/base-data-table.json`}</code>
                 <BaseShowcases />
               </Suspense>
             </>
-          ) : (
-            <>
-              <section id="templates-overview" className="docs-hero">
-                <span className="docs-kicker">
-                  TEMPLATES · BUILT ON @GOSSEYE/UI · INTERACTIVE APPS
-                </span>
-                <h1 className="docs-h1">gosseye/ui Templates</h1>
-                <p className="docs-lead">
-                  Full-page reference applications composed from <code>@gosseye/ui</code>{" "}
-                  components. Inspect the component architecture, toggle an interactive live
-                  preview inline, or open each template full screen.
-                </p>
-
-                <div className="docs-stat-grid">
-                  <div className="docs-stat">
-                    <strong>2</strong>
-                    <span>Production Templates</span>
-                  </div>
-                  <div className="docs-stat">
-                    <strong>18+</strong>
-                    <span>Composed Components</span>
-                  </div>
-                  <div className="docs-stat">
-                    <strong>Strict</strong>
-                    <span>TypeScript Mode</span>
-                  </div>
-                  <div className="docs-stat">
-                    <strong>Dark / Light</strong>
-                    <span>Token Parity</span>
-                  </div>
-                </div>
-              </section>
-
-              <Suspense fallback={<p className="docs-lead">Loading templates…</p>}>
-                <TemplatesShowcase />
-              </Suspense>
-            </>
           )}
+
+          <section id="templates" className="docs-section" aria-labelledby="templates-title">
+            <div className="docs-section-header">
+              <h2 id="templates-title" className="docs-h2">
+                Templates
+              </h2>
+              <Badge tone="neutral" size="sm">
+                2 APPS
+              </Badge>
+            </div>
+            <p className="docs-section-desc">
+              Full-page reference applications composed from <code>@gosseye/ui</code> components.
+              Toggle an inline interactive preview or open each template full screen.
+            </p>
+          </section>
+
+          <Suspense fallback={<p className="docs-lead">Loading templates…</p>}>
+            <TemplatesShowcase />
+          </Suspense>
         </main>
       </div>
     </ToastProvider>

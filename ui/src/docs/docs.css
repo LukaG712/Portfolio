@@ -70,9 +70,9 @@ body {
 
 .docs-lib-switch {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   width: 100%;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid var(--ui-border-strong);
   border-radius: var(--ui-radius-sm);
   background: var(--ui-surface);
@@ -80,17 +80,17 @@ body {
 }
 
 .docs-lib-switch-btn {
-  width: 100%;
-  text-align: left;
+  flex: 1;
+  text-align: center;
   appearance: none;
   border: 0;
   border-radius: var(--ui-radius-sm);
   background: transparent;
   color: var(--ui-ink-muted);
   font-family: var(--ui-font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  padding: 6px 10px;
+  padding: 5px 8px;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color var(--ui-transition), color var(--ui-transition);

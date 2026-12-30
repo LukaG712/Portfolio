@@ -2187,14 +2187,14 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
     "~/projects/templates.md": {
       type: "file",
       size: "184B",
-      content: "# UI Templates\nRunway (24-month startup financial simulator) & Trace (AI agent waterfall inspector).\nLive: https://gosseye.dev/ui/?lib=templates"
+      content: "# UI Templates\nRunway (24-month startup financial simulator) & Trace (AI agent waterfall inspector).\nLive: https://gosseye.dev/ui/#templates"
     }
   };
 
   const TERM_ROUTES = {
     ui: "/ui/",
     vellum: "/vellum",
-    templates: "/ui/?lib=templates",
+    templates: "/ui/#templates",
     runway: "/runway/",
     trace: "/trace/",
     github: "https://github.com/LukaG712",
@@ -2392,7 +2392,7 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
         text: [
           "01. gosseye/ui     https://gosseye.dev/ui/                 Core (36) + Base UI (30) + shadcn registry",
           "02. Vellum Studio  https://gosseye.dev/vellum              Next.js 15 visual design & WebGL2 studio",
-          "03. UI Templates   https://gosseye.dev/ui/?lib=templates   Runway simulator & Trace AI inspector"
+          "03. UI Templates   https://gosseye.dev/ui/#templates   Runway simulator & Trace AI inspector"
         ].join("\n")
       };
     }
