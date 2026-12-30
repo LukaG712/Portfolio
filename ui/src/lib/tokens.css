@@ -1,15 +1,15 @@
 @font-face {
-  font-family: "GeistSans";
-  src: url("/ui/fonts/geist-variable.woff2") format("woff2");
+  font-family: "Switzer";
+  src: url("/ui/fonts/switzer-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "GeistMono";
-  src: url("/ui/fonts/geist-mono-variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "JetBrains Mono";
+  src: url("/ui/fonts/jetbrains-mono-variable.woff2") format("woff2");
+  font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
@@ -18,8 +18,8 @@
   color-scheme: dark;
 
   /* Typography */
-  --ui-font-sans: "GeistSans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ui-font-mono: "GeistMono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ui-font-sans: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ui-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   /* Spacing & Radius */
   --ui-radius-sm: 2px;
