@@ -35,6 +35,15 @@
       ]
     },
     {
+      "name": "base-approval-gate",
+      "type": "registry:ui",
+      "title": "BaseApprovalGate",
+      "description": "BaseApprovalGate component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "base-button",
       "type": "registry:ui",
       "title": "BaseButton",
@@ -45,6 +54,13 @@
       ]
     },
     {
+      "name": "base-chat-message",
+      "type": "registry:ui",
+      "title": "BaseChatMessage",
+      "description": "BaseChatMessage component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
       "name": "base-checkbox",
       "type": "registry:ui",
       "title": "BaseCheckbox",
@@ -53,6 +69,23 @@
         "@base-ui/react",
         "lucide-react"
       ]
+    },
+    {
+      "name": "base-citation-pill",
+      "type": "registry:ui",
+      "title": "BaseCitationPill",
+      "description": "BaseCitationPill component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "base-code-diff",
+      "type": "registry:ui",
+      "title": "BaseCodeDiff",
+      "description": "BaseCodeDiff component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
     },
     {
       "name": "base-collapsible",
@@ -134,10 +167,27 @@
       ]
     },
     {
+      "name": "base-dock",
+      "type": "registry:ui",
+      "title": "BaseDock",
+      "description": "BaseDock component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
       "name": "base-drawer",
       "type": "registry:ui",
       "title": "BaseDrawer",
       "description": "BaseDrawer component powered by Base UI and Tailwind CSS.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "base-expandable-row",
+      "type": "registry:ui",
+      "title": "BaseExpandableRow",
+      "description": "BaseExpandableRow component powered by Base UI and Tailwind CSS.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -325,6 +375,27 @@
       ]
     },
     {
+      "name": "base-sparkline",
+      "type": "registry:ui",
+      "title": "BaseSparkline",
+      "description": "BaseSparkline component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-status-stepper",
+      "type": "registry:ui",
+      "title": "BaseStatusStepper",
+      "description": "BaseStatusStepper component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-streaming-text",
+      "type": "registry:ui",
+      "title": "BaseStreamingText",
+      "description": "BaseStreamingText component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
       "name": "base-switch",
       "type": "registry:ui",
       "title": "BaseSwitch",
@@ -341,6 +412,27 @@
       "dependencies": [
         "@base-ui/react"
       ]
+    },
+    {
+      "name": "base-text-scramble",
+      "type": "registry:ui",
+      "title": "BaseTextScramble",
+      "description": "BaseTextScramble component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-tilt-card",
+      "type": "registry:ui",
+      "title": "BaseTiltCard",
+      "description": "BaseTiltCard component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
+    },
+    {
+      "name": "base-timeline",
+      "type": "registry:ui",
+      "title": "BaseTimeline",
+      "description": "BaseTimeline component powered by Base UI and Tailwind CSS.",
+      "dependencies": []
     },
     {
       "name": "base-toast",

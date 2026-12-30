@@ -179,3 +179,55 @@ export {
   type BaseKpiItem,
   type BaseKpiStripProps
 } from "./components/BaseKpiStrip";
+export {
+  BaseStreamingText,
+  type BaseStreamingTextProps
+} from "./components/BaseStreamingText";
+export {
+  BaseChatMessage,
+  type BaseChatMessageProps
+} from "./components/BaseChatMessage";
+export {
+  BaseCitationPill,
+  type BaseCitationPillProps
+} from "./components/BaseCitationPill";
+export {
+  BaseApprovalGate,
+  type BaseApprovalGateProps
+} from "./components/BaseApprovalGate";
+export {
+  BaseTextScramble,
+  type BaseTextScrambleProps
+} from "./components/BaseTextScramble";
+export {
+  BaseTiltCard,
+  type BaseTiltCardProps
+} from "./components/BaseTiltCard";
+export {
+  BaseExpandableRow,
+  type BaseExpandableRowProps
+} from "./components/BaseExpandableRow";
+export {
+  BaseDock,
+  type BaseDockItem,
+  type BaseDockProps
+} from "./components/BaseDock";
+export {
+  BaseTimeline,
+  type BaseTimelineItem,
+  type BaseTimelineProps
+} from "./components/BaseTimeline";
+export {
+  BaseSparkline,
+  type BaseSparklineProps
+} from "./components/BaseSparkline";
+export {
+  BaseCodeDiff,
+  type BaseCodeDiffProps,
+  type BaseDiffLine
+} from "./components/BaseCodeDiff";
+export {
+  BaseStatusStepper,
+  type BaseStatusStepperProps,
+  type BaseStepperItem
+} from "./components/BaseStatusStepper";

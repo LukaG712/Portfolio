@@ -18,6 +18,7 @@ import {
 } from "../base-lib";
 import { BaseShowcasesCraft } from "./BaseShowcasesCraft";
 import { BaseShowcasesExtra } from "./BaseShowcasesExtra";
+import { BaseShowcasesMore } from "./BaseShowcasesMore";
 import { ComponentDoc } from "./ComponentDoc";
 
 function RegistryCliHint({ item }: { item: string }) {
@@ -570,6 +571,7 @@ export function BaseShowcases() {
 
         <BaseShowcasesExtra />
         <BaseShowcasesCraft />
+        <BaseShowcasesMore />
       </div>
     </BaseTooltipProvider>
   </BaseToastProvider>

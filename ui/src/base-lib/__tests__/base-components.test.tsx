@@ -5,8 +5,12 @@ import App from "../../App";
 import {
   BaseAccordion,
   BaseAlertDialog,
+  BaseApprovalGate,
   BaseButton,
+  BaseChatMessage,
   BaseCheckbox,
+  BaseCitationPill,
+  BaseCodeDiff,
   BaseCollapsible,
   BaseCombobox,
   BaseCommandPalette,
@@ -15,7 +19,9 @@ import {
   BaseDataTable,
   BaseDatePicker,
   BaseDialog,
+  BaseDock,
   BaseDrawer,
+  BaseExpandableRow,
   BaseField,
   BaseFieldset,
   BaseForm,
@@ -38,8 +44,14 @@ import {
   BaseSegmentedSwitch,
   BaseSelect,
   BaseSlider,
+  BaseSparkline,
+  BaseStatusStepper,
+  BaseStreamingText,
   BaseSwitch,
   BaseTabs,
+  BaseTextScramble,
+  BaseTiltCard,
+  BaseTimeline,
   BaseToastProvider,
   BaseToggleGroup,
   BaseToolCallCard,
@@ -244,7 +256,7 @@ describe("@gosseye/ui-base components", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Base UI (40)" }));
+    await user.click(screen.getByRole("button", { name: "Base UI (52)" }));
     expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
 
     expect(await screen.findByText("Runway — SaaS Financial Simulator")).toBeInTheDocument();
@@ -556,5 +568,116 @@ describe("@gosseye/ui-base components", () => {
     expect(onChange).toHaveBeenCalledWith("b");
     expect(screen.getByText("Token Audit")).toBeInTheDocument();
     expect(screen.getByText("40")).toBeInTheDocument();
+  });
+
+  it("BaseStreamingText, BaseChatMessage, BaseCitationPill, and BaseApprovalGate work", async () => {
+    const user = userEvent.setup();
+    const onApprove = vi.fn();
+    const onDeny = vi.fn();
+
+    render(
+      <>
+        <BaseStreamingText text="Streamed output ready" speedMs={0} />
+        <BaseChatMessage
+          role="assistant"
+          author="AGENT"
+          timestamp="12:00"
+          attachments={["index.ts"]}
+        >
+          Check source{" "}
+          <BaseCitationPill
+            index={1}
+            title="Base UI Docs"
+            source="base-ui.com"
+            excerpt="Popover primitive details"
+          />
+        </BaseChatMessage>
+        <BaseApprovalGate
+          action="deploy_prod"
+          risk="high"
+          onApprove={onApprove}
+          onDeny={onDeny}
+        />
+      </>
+    );
+
+    expect(screen.getByText("Streamed output ready")).toBeInTheDocument();
+    expect(screen.getByText("index.ts")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Citation 1: Base UI Docs" }));
+    expect(await screen.findByText("Popover primitive details")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Approve" }));
+    expect(onApprove).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole("button", { name: "Deny" }));
+    expect(onDeny).toHaveBeenCalledTimes(1);
+  });
+
+  it("BaseTextScramble, BaseTiltCard, BaseExpandableRow, and BaseDock render and interact", async () => {
+    const user = userEvent.setup();
+    const onDockSelect = vi.fn();
+
+    render(
+      <>
+        <BaseTextScramble text="DECODED" durationMs={0} />
+        <BaseTiltCard>Tilt content</BaseTiltCard>
+        <BaseExpandableRow title="Registry Task" subtitle="54 items" status="success">
+          Expanded row body
+        </BaseExpandableRow>
+        <BaseDock
+          items={[
+            { id: "term", label: "Terminal", icon: <span>T</span>, active: true, onSelect: onDockSelect }
+          ]}
+        />
+      </>
+    );
+
+    expect(screen.getByText("DECODED")).toBeInTheDocument();
+    expect(screen.getByText("Tilt content")).toBeInTheDocument();
+    await user.click(screen.getByText("Registry Task"));
+    expect(screen.getByText("Expanded row body")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Terminal" }));
+    expect(onDockSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it("BaseTimeline, BaseSparkline, BaseCodeDiff, and BaseStatusStepper render data and handle selection", async () => {
+    const user = userEvent.setup();
+    const onStepSelect = vi.fn();
+
+    render(
+      <>
+        <BaseTimeline
+          items={[
+            { id: "1", title: "Step Alpha", timestamp: "10:00", status: "completed" }
+          ]}
+        />
+        <BaseSparkline data={[10, 20, 15, 30]} label="Latency" />
+        <BaseCodeDiff
+          filename="app.ts"
+          lines={[
+            { type: "add", newLine: 1, content: "const x = 1;" },
+            { type: "remove", oldLine: 1, content: "const x = 0;" }
+          ]}
+        />
+        <BaseStatusStepper
+          activeIndex={0}
+          onStepSelect={onStepSelect}
+          steps={[
+            { id: "s1", label: "Build", status: "current" },
+            { id: "s2", label: "Test", status: "upcoming" }
+          ]}
+        />
+      </>
+    );
+
+    expect(screen.getByText("Step Alpha")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Latency" })).toBeInTheDocument();
+    expect(screen.getByText("app.ts")).toBeInTheDocument();
+    expect(screen.getByText("+1")).toBeInTheDocument();
+    expect(screen.getByText("-1")).toBeInTheDocument();
+
+    await user.click(screen.getByText("Test"));
+    expect(onStepSelect).toHaveBeenCalledWith(1);
   });
 });

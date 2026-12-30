@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-chat-message",
+  "type": "registry:ui",
+  "title": "BaseChatMessage",
+  "description": "BaseChatMessage component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/BaseChatMessage.tsx",
+      "type": "registry:ui",
+      "content": "import React from 'react';\nimport { cn } from \"@/lib/utils\";\n\nexport interface BaseChatMessageProps {\n  role: 'user' | 'assistant' | 'system';\n  author?: string;\n  timestamp?: string;\n  attachments?: readonly string[];\n  actions?: React.ReactNode;\n  children: React.ReactNode;\n  className?: string;\n}\n\nconst ROLE_LABELS: Record<BaseChatMessageProps['role'], string> = {\n  user: 'USER',\n  assistant: 'ASSISTANT',\n  system: 'SYSTEM',\n};\n\nexport function BaseChatMessage({\n  role,\n  author,\n  timestamp,\n  attachments,\n  actions,\n  children,\n  className,\n}: BaseChatMessageProps) {\n  return (\n    <article\n      aria-label={`${author ?? ROLE_LABELS[role]} message`}\n      className={cn(\n        'border border-border rounded-md px-4 py-3 transition-colors',\n        role === 'user' ? 'bg-surface-elevated/60' : 'bg-surface',\n        role === 'system' && 'border-dashed',\n        className\n      )}\n    >\n      <header className=\"mb-2 flex items-center justify-between gap-3\">\n        <div className=\"flex items-center gap-2 min-w-0\">\n          <span\n            className={cn(\n              'font-mono text-[10px] uppercase tracking-[0.12em]',\n              role === 'assistant' ? 'text-signal' : 'text-dim-foreground'\n            )}\n          >\n            {author ?? ROLE_LABELS[role]}\n          </span>\n          {timestamp && (\n            <time className=\"font-mono text-[10px] text-dim-foreground tabular-nums\">\n              {timestamp}\n            </time>\n          )}\n        </div>\n\n        {actions && <div className=\"flex items-center gap-1.5 shrink-0\">{actions}</div>}\n      </header>\n\n      <div className=\"text-sm leading-relaxed text-foreground\">{children}</div>\n\n      {attachments && attachments.length > 0 && (\n        <div className=\"mt-2.5 flex flex-wrap gap-1.5 border-t border-border pt-2\">\n          {attachments.map((file) => (\n            <span\n              key={file}\n              className=\"inline-flex items-center rounded-sm border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-muted-foreground\"\n            >\n              {file}\n            </span>\n          ))}\n        </div>\n      )}\n    </article>\n  );\n}\n"
+    }
+  ]
+}

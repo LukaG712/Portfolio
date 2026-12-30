@@ -167,7 +167,11 @@ const BASE_NAV_GROUPS = [
     items: [
       { id: "base-prompt-input", label: "BasePromptInput" },
       { id: "base-reasoning-block", label: "BaseReasoningBlock" },
-      { id: "base-tool-call-card", label: "BaseToolCallCard" }
+      { id: "base-tool-call-card", label: "BaseToolCallCard" },
+      { id: "base-streaming-text", label: "BaseStreamingText" },
+      { id: "base-chat-message", label: "BaseChatMessage" },
+      { id: "base-citation-pill", label: "BaseCitationPill" },
+      { id: "base-approval-gate", label: "BaseApprovalGate" }
     ]
   },
   {
@@ -179,7 +183,20 @@ const BASE_NAV_GROUPS = [
       { id: "base-magnetic-button", label: "BaseMagneticButton" },
       { id: "base-segmented-switch", label: "BaseSegmentedSwitch" },
       { id: "base-hairline-card", label: "BaseHairlineCard" },
-      { id: "base-kpi-strip", label: "BaseKpiStrip" }
+      { id: "base-kpi-strip", label: "BaseKpiStrip" },
+      { id: "base-text-scramble", label: "BaseTextScramble" },
+      { id: "base-tilt-card", label: "BaseTiltCard" },
+      { id: "base-expandable-row", label: "BaseExpandableRow" },
+      { id: "base-dock", label: "BaseDock" }
+    ]
+  },
+  {
+    heading: "Data & Status",
+    items: [
+      { id: "base-timeline", label: "BaseTimeline" },
+      { id: "base-sparkline", label: "BaseSparkline" },
+      { id: "base-code-diff", label: "BaseCodeDiff" },
+      { id: "base-status-stepper", label: "BaseStatusStepper" }
     ]
   },
   {
@@ -332,7 +349,7 @@ export function App() {
               aria-pressed={activeLib === "base"}
               onClick={() => handleSwitchLib("base")}
             >
-              Base UI (40)
+              Base UI (52)
             </button>
           </div>
           <div style={{ marginBottom: 18 }}>
@@ -342,7 +359,7 @@ export function App() {
               onChange={(e) => setNavFilter(e.target.value)}
               placeholder={
                 activeLib === "base"
-                  ? "Filter 40 Base UI components..."
+                  ? "Filter 52 Base UI components..."
                   : "Filter 36 components..."
               }
               aria-label="Filter components"
@@ -430,7 +447,7 @@ export function App() {
 
                 <div className="docs-stat-grid">
                   <div className="docs-stat">
-                    <strong>40</strong>
+                    <strong>52</strong>
                     <span>Base UI &amp; Pro Components</span>
                   </div>
                   <div className="docs-stat">
@@ -442,7 +459,7 @@ export function App() {
                     <span>Token-Mapped Theme</span>
                   </div>
                   <div className="docs-stat">
-                    <strong>42</strong>
+                    <strong>54</strong>
                     <span>shadcn Registry Items</span>
                   </div>
                 </div>
