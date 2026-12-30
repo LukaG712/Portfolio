@@ -140,8 +140,43 @@ async function buildSite() {
         filter: (file) => !path.relative(source, file).split(path.sep).some((part) => [".git", "node_modules", ".vercel"].includes(part))
       });
     }
+
+    let esbuild = null;
+    for (const candidate of [
+      path.join(ROOT, "ui", "node_modules", "esbuild"),
+      path.join(temporaryRoot, "ui-build", "node_modules", "esbuild")
+    ]) {
+      if (fs.existsSync(candidate)) {
+        esbuild = require(candidate);
+        break;
+      }
+    }
+
+    if (esbuild) {
+      const minifyTargets = [
+        { file: path.join(PORTFOLIO_OUT, "script.js"), loader: "js" },
+        { file: path.join(PORTFOLIO_OUT, "theme-init.js"), loader: "js" },
+        { file: path.join(PORTFOLIO_OUT, "portfolio-kit", "webgl-effects.js"), loader: "js" },
+        { file: path.join(PORTFOLIO_OUT, "styles.css"), loader: "css" },
+        { file: path.join(PORTFOLIO_OUT, "portfolio-kit", "tokens.css"), loader: "css" },
+        { file: path.join(OUT, "styles.css"), loader: "css" }
+      ];
+      let savedBytes = 0;
+      for (const { file, loader } of minifyTargets) {
+        if (!fs.existsSync(file)) continue;
+        const raw = fs.readFileSync(file, "utf8");
+        const result = esbuild.transformSync(raw, { loader, minify: true, target: "es2020" });
+        savedBytes += Buffer.byteLength(raw, "utf8") - Buffer.byteLength(result.code, "utf8");
+        fs.writeFileSync(file, result.code, "utf8");
+      }
+      console.log(`Minified portfolio & landing assets (saved ${(savedBytes / 1024).toFixed(1)} kB)`);
+    }
   } finally {
-    fs.rmSync(temporaryRoot, { recursive: true, force: true });
+    try {
+      fs.rmSync(temporaryRoot, { recursive: true, force: true, maxRetries: 3 });
+    } catch {
+      // Ignore Windows file-lock errors on temporary build dir cleanup
+    }
   }
 
   console.log("Built portfolio and website showcases at ./site");

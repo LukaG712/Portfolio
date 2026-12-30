@@ -3120,8 +3120,10 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
 
       setInterval(() => {
         if (document.hidden) return;
-        seamStates.forEach((s) => s.mutateFrontier());
-      }, 120);
+        seamStates.forEach((s) => {
+          if (s.isVisible) s.mutateFrontier();
+        });
+      }, 240);
     }
   }
 
@@ -3374,12 +3376,28 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
   requestAnimationFrame(() => initSpiralStage());
   const startDither = () => initEdoardoDitherBg();
   if ("requestIdleCallback" in window) {
-    requestIdleCallback(startDither, { timeout: 200 });
+    requestIdleCallback(startDither, { timeout: 500 });
   } else {
-    setTimeout(startDither, 60);
+    setTimeout(startDither, 150);
   }
-  if (document.getElementById("repo-grid")) {
-    loadRepos();
+  const repoGridEl = document.getElementById("repo-grid");
+  if (repoGridEl) {
+    if ("IntersectionObserver" in window) {
+      let reposLoaded = false;
+      const repoObserver = new IntersectionObserver(
+        (entries) => {
+          if (!reposLoaded && entries.some((e) => e.isIntersecting)) {
+            reposLoaded = true;
+            repoObserver.disconnect();
+            loadRepos();
+          }
+        },
+        { rootMargin: "600px 0px" }
+      );
+      repoObserver.observe(repoGridEl);
+    } else {
+      loadRepos();
+    }
   }
 })();
 

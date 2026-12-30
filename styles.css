@@ -862,6 +862,8 @@ textarea {
    ========================================================= */
 .section-shell {
   padding-block: 7rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 .section-divider {

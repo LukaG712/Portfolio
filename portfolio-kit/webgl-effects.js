@@ -213,7 +213,7 @@ export function initBayerDitherBg(canvas, options = {}) {
         light: gl.getUniformLocation(program, "uIsLight")
       };
 
-      scale = 0.5;
+      scale = 0.35;
       renderFrame = () => {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
@@ -274,7 +274,10 @@ export function initBayerDitherBg(canvas, options = {}) {
     };
   }
 
-  function redraw() {
+  const FRAME_INTERVAL_MS = 1000 / 24;
+  let lastDrawTs = 0;
+
+  function syncSize() {
     if (disposed) return;
     bounds = canvas.getBoundingClientRect();
     const nextWidth = Math.max(1, Math.round(bounds.width || view.innerWidth));
@@ -287,11 +290,16 @@ export function initBayerDitherBg(canvas, options = {}) {
       canvas.width = targetCanvasW;
       canvas.height = targetCanvasH;
     }
+  }
+
+  function redraw() {
+    if (disposed) return;
     renderFrame();
     canvas.dataset.pkBayerTheme = isLightTheme() ? "light" : "dark";
   }
 
   function handleResize() {
+    syncSize();
     redraw();
   }
 
@@ -306,7 +314,10 @@ export function initBayerDitherBg(canvas, options = {}) {
       smoothMouseY += (targetMouseY - smoothMouseY) * mouseEase;
       mouseActive += (mouseTarget - mouseActive) * (1 - Math.exp(-5 * dt));
       smoothScrollY += (scrollYVal - smoothScrollY) * (1 - Math.exp(-8 * dt));
-      redraw();
+      if (now - lastDrawTs >= FRAME_INTERVAL_MS) {
+        lastDrawTs = now;
+        redraw();
+      }
       rafId = view.requestAnimationFrame(tick);
     }
   }
@@ -314,6 +325,7 @@ export function initBayerDitherBg(canvas, options = {}) {
   function startLoop() {
     if (prefersReduced || rafId || documentRef.hidden || disposed) return;
     lastTs = view.performance.now();
+    lastDrawTs = lastTs;
     rafId = view.requestAnimationFrame(tick);
   }
 
@@ -326,7 +338,6 @@ export function initBayerDitherBg(canvas, options = {}) {
   }, { passive: true, signal });
   if (!prefersReduced) {
     view.addEventListener("pointermove", (event) => {
-      bounds = canvas.getBoundingClientRect();
       targetMouseX = event.clientX - bounds.left;
       targetMouseY = event.clientY - bounds.top;
       mouseTarget = 1;
