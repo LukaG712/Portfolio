@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Pagination component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Pagination.tsx",
+      "type": "registry:ui",
+      "content": "import { ChevronLeft, ChevronRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface PaginationProps {\n  page: number;\n  totalPages: number;\n  onPageChange: (page: number) => void;\n  className?: string;\n}\n\nfunction buildPageList(page: number, totalPages: number): Array<number | \"ellipsis\"> {\n  if (totalPages <= 7) {\n    return Array.from({ length: totalPages }, (_, i) => i + 1);\n  }\n  const pages: Array<number | \"ellipsis\"> = [1];\n  if (page > 3) pages.push(\"ellipsis\");\n  const start = Math.max(2, page - 1);\n  const end = Math.min(totalPages - 1, page + 1);\n  for (let p = start; p <= end; p += 1) pages.push(p);\n  if (page < totalPages - 2) pages.push(\"ellipsis\");\n  pages.push(totalPages);\n  return pages;\n}\n\nexport function Pagination({\n  page,\n  totalPages,\n  onPageChange,\n  className\n}: PaginationProps) {\n  const items = buildPageList(page, Math.max(1, totalPages));\n\n  return (\n    <nav aria-label=\"Pagination\" className={cn(\"inline-flex items-center gap-1\", className)}>\n      <button\n        type=\"button\"\n        disabled={page <= 1}\n        onClick={() => onPageChange(Math.max(1, page - 1))}\n        aria-label=\"Previous page\"\n        className=\"inline-flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-surface text-foreground hover:border-border-strong disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-ring\"\n      >\n        <ChevronLeft className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n      </button>\n\n      {items.map((item, idx) =>\n        item === \"ellipsis\" ? (\n          <span\n            key={`e-${idx}`}\n            aria-hidden=\"true\"\n            className=\"px-1.5 font-mono text-xs text-dim-foreground\"\n          >\n            …\n          </span>\n        ) : (\n          <button\n            key={item}\n            type=\"button\"\n            onClick={() => onPageChange(item)}\n            aria-current={item === page ? \"page\" : undefined}\n            className={cn(\n              \"inline-flex h-8 min-w-8 items-center justify-center rounded-sm border px-2 font-mono text-xs tabular-nums transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-ring\",\n              item === page\n                ? \"border-accent bg-accent text-accent-foreground font-semibold\"\n                : \"border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground\"\n            )}\n          >\n            {item}\n          </button>\n        )\n      )}\n\n      <button\n        type=\"button\"\n        disabled={page >= totalPages}\n        onClick={() => onPageChange(Math.min(totalPages, page + 1))}\n        aria-label=\"Next page\"\n        className=\"inline-flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-surface text-foreground hover:border-border-strong disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-ring\"\n      >\n        <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n      </button>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

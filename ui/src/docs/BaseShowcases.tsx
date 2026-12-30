@@ -28,6 +28,9 @@ const BaseShowcasesCraft = lazy(() =>
 const BaseShowcasesMore = lazy(() =>
   import("./BaseShowcasesMore").then((m) => ({ default: m.BaseShowcasesMore }))
 );
+const BaseShowcasesCore = lazy(() =>
+  import("./BaseShowcasesCore").then((m) => ({ default: m.BaseShowcasesCore }))
+);
 
 function RegistryCliHint({ item }: { item: string }) {
   return (
@@ -582,6 +585,7 @@ export function BaseShowcases() {
           <BaseShowcasesExtra />
           <BaseShowcasesCraft />
           <BaseShowcasesMore />
+          <BaseShowcasesCore />
         </Suspense>
       </div>
     </TooltipProvider>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "type": "registry:ui",
+  "title": "Breadcrumbs",
+  "description": "Breadcrumbs component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Breadcrumbs.tsx",
+      "type": "registry:ui",
+      "content": "import { Fragment, type ReactNode } from \"react\";\nimport { ChevronRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BreadcrumbItem {\n  label: string;\n  href?: string;\n  onClick?: () => void;\n}\n\nexport interface BreadcrumbsProps {\n  items: readonly BreadcrumbItem[];\n  separator?: ReactNode;\n  className?: string;\n}\n\nexport function Breadcrumbs({ items, separator, className }: BreadcrumbsProps) {\n  const sep = separator ?? (\n    <ChevronRight className=\"h-3.5 w-3.5 text-dim-foreground\" aria-hidden=\"true\" />\n  );\n\n  return (\n    <nav aria-label=\"Breadcrumb\" className={cn(\"font-mono text-xs\", className)}>\n      <ol className=\"flex flex-wrap items-center gap-1.5\">\n        {items.map((item, idx) => {\n          const isLast = idx === items.length - 1;\n          return (\n            <Fragment key={`${item.label}-${idx}`}>\n              <li className=\"inline-flex items-center\">\n                {isLast ? (\n                  <span aria-current=\"page\" className=\"font-medium text-foreground\">\n                    {item.label}\n                  </span>\n                ) : item.href ? (\n                  <a\n                    href={item.href}\n                    onClick={item.onClick}\n                    className=\"text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring rounded-sm\"\n                  >\n                    {item.label}\n                  </a>\n                ) : (\n                  <button\n                    type=\"button\"\n                    onClick={item.onClick}\n                    className=\"text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring rounded-sm cursor-pointer\"\n                  >\n                    {item.label}\n                  </button>\n                )}\n              </li>\n              {!isLast && <li aria-hidden=\"true\" className=\"inline-flex items-center\">{sep}</li>}\n            </Fragment>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

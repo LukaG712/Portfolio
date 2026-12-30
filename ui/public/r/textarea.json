@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Textarea component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Textarea.tsx",
+      "type": "registry:ui",
+      "content": "import { forwardRef, useId, type TextareaHTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label?: string;\n  description?: string;\n  error?: string;\n  showCount?: boolean;\n}\n\nexport const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(\n  {\n    label,\n    description,\n    error,\n    showCount = false,\n    maxLength,\n    value,\n    className,\n    id,\n    ...props\n  },\n  ref\n) {\n  const autoId = useId();\n  const fieldId = id ?? autoId;\n  const descId = `${fieldId}-desc`;\n  const errorId = `${fieldId}-err`;\n  const count = typeof value === \"string\" ? value.length : 0;\n\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      {label && (\n        <div className=\"flex items-baseline justify-between gap-2\">\n          <label htmlFor={fieldId} className=\"font-mono text-xs font-medium text-foreground\">\n            {label}\n          </label>\n          {showCount && (\n            <span className=\"font-mono text-[10px] text-dim-foreground tabular-nums\">\n              {count}\n              {maxLength ? ` / ${maxLength}` : \"\"}\n            </span>\n          )}\n        </div>\n      )}\n\n      <textarea\n        ref={ref}\n        id={fieldId}\n        value={value}\n        maxLength={maxLength}\n        aria-invalid={Boolean(error) || undefined}\n        aria-describedby={\n          [description ? descId : null, error ? errorId : null].filter(Boolean).join(\" \") ||\n          undefined\n        }\n        className={cn(\n          \"min-h-24 w-full rounded-sm border bg-surface px-3 py-2 text-sm text-foreground\",\n          \"placeholder:text-dim-foreground focus:outline-none focus:ring-1 focus:ring-ring\",\n          error ? \"border-danger\" : \"border-border-strong\",\n          \"disabled:opacity-50 disabled:cursor-not-allowed\",\n          className\n        )}\n        {...props}\n      />\n\n      {description && !error && (\n        <p id={descId} className=\"text-xs text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      {error && (\n        <p id={errorId} className=\"font-mono text-xs text-danger\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

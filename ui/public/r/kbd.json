@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Kbd component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Kbd.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface KbdProps {\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Kbd({ children, className }: KbdProps) {\n  return (\n    <kbd\n      className={cn(\n        \"inline-flex h-5 min-w-5 items-center justify-center rounded-[2px] border border-border-strong bg-surface-elevated px-1.5 font-mono text-[10px] font-medium text-foreground\",\n        className\n      )}\n    >\n      {children}\n    </kbd>\n  );\n}\n\nexport interface KbdShortcutProps {\n  keys: readonly string[];\n  className?: string;\n}\n\nexport function KbdShortcut({ keys, className }: KbdShortcutProps) {\n  return (\n    <span className={cn(\"inline-flex items-center gap-1\", className)}>\n      {keys.map((k, idx) => (\n        <Kbd key={`${k}-${idx}`}>{k}</Kbd>\n      ))}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

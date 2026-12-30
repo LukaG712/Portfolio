@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "Card component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Card.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      className={cn(\"rounded-md border border-border bg-surface text-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"flex flex-col gap-1 p-4 pb-2\", className)} {...props} />;\n}\n\nexport function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {\n  return (\n    <h3\n      className={cn(\"text-sm font-semibold leading-snug text-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {\n  return (\n    <p className={cn(\"text-xs leading-relaxed text-muted-foreground\", className)} {...props} />\n  );\n}\n\nexport function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"p-4 pt-2 text-xs text-muted-foreground\", className)} {...props} />;\n}\n\nexport function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      className={cn(\"flex items-center justify-between gap-2 border-t border-border px-4 py-2.5\", className)}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

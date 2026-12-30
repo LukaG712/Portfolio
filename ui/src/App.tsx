@@ -126,6 +126,17 @@ const BASE_NAV_GROUPS = [
     ]
   },
   {
+    heading: "Navigation & Hero",
+    items: [
+      { id: "base-navbar", label: "Navbar" },
+      { id: "base-breadcrumbs", label: "Breadcrumbs" },
+      { id: "base-pagination", label: "Pagination" },
+      { id: "base-hero-spiral", label: "HeroSpiral" },
+      { id: "base-odometer-text", label: "OdometerText" },
+      { id: "base-marquee", label: "Marquee" }
+    ]
+  },
+  {
     heading: "Navigation & Disclosure",
     items: [
       { id: "base-tabs", label: "Tabs" },
@@ -147,12 +158,24 @@ const BASE_NAV_GROUPS = [
       { id: "base-checkbox", label: "Checkbox" },
       { id: "base-radiogroup", label: "RadioGroup" },
       { id: "base-slider", label: "Slider" },
-      { id: "base-togglegroup", label: "ToggleGroup" }
+      { id: "base-togglegroup", label: "ToggleGroup" },
+      { id: "base-textarea", label: "Textarea" },
+      { id: "base-tag-input", label: "TagInput" },
+      { id: "base-file-dropzone", label: "FileDropzone" }
     ]
   },
   {
-    heading: "Feedback & Data",
+    heading: "Feedback & Display",
     items: [
+      { id: "base-alert", label: "Alert" },
+      { id: "base-avatar", label: "Avatar" },
+      { id: "base-badge", label: "Badge" },
+      { id: "base-card", label: "Card" },
+      { id: "base-code-block", label: "CodeBlock" },
+      { id: "base-divider", label: "Divider" },
+      { id: "base-empty-state", label: "EmptyState" },
+      { id: "base-kbd", label: "Kbd" },
+      { id: "base-stat-card", label: "StatCard" },
       { id: "base-progress", label: "Progress" },
       { id: "base-meter", label: "Meter" },
       { id: "base-toast", label: "Toast" }
@@ -352,7 +375,7 @@ export function App() {
               aria-pressed={activeLib === "base"}
               onClick={() => handleSwitchLib("base")}
             >
-              Base UI (52)
+              Base UI (70)
             </button>
           </div>
           <div style={{ marginBottom: 18 }}>
@@ -362,7 +385,7 @@ export function App() {
               onChange={(e) => setNavFilter(e.target.value)}
               placeholder={
                 activeLib === "base"
-                  ? "Filter 52 Base UI components..."
+                  ? "Filter 70 Base UI components..."
                   : "Filter 36 components..."
               }
               aria-label="Filter components"
@@ -450,7 +473,7 @@ export function App() {
 
                 <div className="docs-stat-grid">
                   <div className="docs-stat">
-                    <strong>52</strong>
+                    <strong>70</strong>
                     <span>Base UI &amp; Pro Components</span>
                   </div>
                   <div className="docs-stat">
@@ -462,7 +485,7 @@ export function App() {
                     <span>Token-Mapped Theme</span>
                   </div>
                   <div className="docs-stat">
-                    <strong>54</strong>
+                    <strong>72</strong>
                     <span>shadcn Registry Items</span>
                   </div>
                 </div>

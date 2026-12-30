@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "divider",
+  "type": "registry:ui",
+  "title": "Divider",
+  "description": "Divider component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Divider.tsx",
+      "type": "registry:ui",
+      "content": "import { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DividerProps {\n  orientation?: \"horizontal\" | \"vertical\";\n  label?: string;\n  className?: string;\n}\n\n/** Accessible separator built on @base-ui/react/separator. */\nexport function Divider({\n  orientation = \"horizontal\",\n  label,\n  className\n}: DividerProps) {\n  if (orientation === \"vertical\") {\n    return (\n      <SeparatorPrimitive\n        orientation=\"vertical\"\n        className={cn(\"inline-block h-5 w-px shrink-0 bg-border\", className)}\n      />\n    );\n  }\n\n  if (label) {\n    return (\n      <div className={cn(\"flex items-center gap-3\", className)}>\n        <SeparatorPrimitive className=\"h-px flex-1 bg-border\" />\n        <span className=\"font-mono text-[10px] uppercase tracking-[0.12em] text-dim-foreground\">\n          {label}\n        </span>\n        <SeparatorPrimitive className=\"h-px flex-1 bg-border\" />\n      </div>\n    );\n  }\n\n  return (\n    <SeparatorPrimitive\n      orientation=\"horizontal\"\n      className={cn(\"h-px w-full bg-border\", className)}\n    />\n  );\n}\n"
+    }
+  ]
+}

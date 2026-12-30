@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "type": "registry:ui",
+  "title": "StatCard",
+  "description": "StatCard component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/StatCard.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface StatCardProps {\n  label: string;\n  value: ReactNode;\n  delta?: string;\n  trend?: \"positive\" | \"negative\" | \"neutral\";\n  detail?: string;\n  className?: string;\n}\n\nconst TREND_CLASSES = {\n  positive: \"text-success\",\n  negative: \"text-danger\",\n  neutral: \"text-muted-foreground\"\n};\n\nexport function StatCard({\n  label,\n  value,\n  delta,\n  trend = \"neutral\",\n  detail,\n  className\n}: StatCardProps) {\n  return (\n    <div className={cn(\"rounded-md border border-border bg-surface p-4\", className)}>\n      <div className=\"font-mono text-[10px] uppercase tracking-[0.12em] text-dim-foreground\">\n        {label}\n      </div>\n      <div className=\"mt-1.5 flex items-baseline justify-between gap-2\">\n        <div className=\"font-mono text-2xl font-semibold text-foreground tabular-nums\">\n          {value}\n        </div>\n        {delta && (\n          <span className={cn(\"font-mono text-xs tabular-nums\", TREND_CLASSES[trend])}>\n            {delta}\n          </span>\n        )}\n      </div>\n      {detail && <div className=\"mt-1 text-xs text-muted-foreground\">{detail}</div>}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

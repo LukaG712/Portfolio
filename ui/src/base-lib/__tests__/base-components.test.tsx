@@ -5,12 +5,21 @@ import App from "../../App";
 import { BaseAgentWorkbench } from "../../docs/BaseAgentWorkbench";
 import {
   Accordion,
+  Alert,
   AlertDialog,
   ApprovalGate,
+  Avatar,
+  Badge,
+  Breadcrumbs,
   Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
   ChatMessage,
   Checkbox,
   CitationPill,
+  CodeBlock,
   CodeDiff,
   Collapsible,
   Combobox,
@@ -20,21 +29,30 @@ import {
   DataTable,
   DatePicker,
   Dialog,
+  Divider,
   Dock,
   Drawer,
+  EmptyState,
   ExpandableRow,
   Field,
   Fieldset,
+  FileDropzone,
   Form,
   HairlineCard,
+  HeroSpiral,
   HoldButton,
+  KbdShortcut,
   KpiStrip,
   MagneticButton,
+  Marquee,
   Menu,
   Meter,
+  Navbar,
   NumberField,
   NumberFlow,
+  OdometerText,
   OtpField,
+  Pagination,
   Popover,
   PreviewCard,
   Progress,
@@ -46,11 +64,14 @@ import {
   Select,
   Slider,
   Sparkline,
+  StatCard,
   StatusStepper,
   StreamingText,
   Switch,
   Tabs,
+  TagInput,
   TextScramble,
+  Textarea,
   TiltCard,
   Timeline,
   ToastProvider,
@@ -257,7 +278,7 @@ describe("@gosseye/ui-base components", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Base UI (52)" }));
+    await user.click(screen.getByRole("button", { name: "Base UI (70)" }));
     expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
 
     expect(await screen.findByText("Runway — SaaS Financial Simulator")).toBeInTheDocument();
@@ -748,5 +769,75 @@ describe("@gosseye/ui-base components", () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+
+  it("Translated Core components (Alert, Avatar, Badge, Breadcrumbs, Card, CodeBlock, Divider, EmptyState, Kbd, Pagination, StatCard) work", async () => {
+    const user = userEvent.setup();
+    const onDismiss = vi.fn();
+    const onPageChange = vi.fn();
+
+    render(
+      <>
+        <Alert tone="warning" title="Heads up" description="Check config" onDismiss={onDismiss} />
+        <Avatar fallback="LG" />
+        <Badge tone="signal">LIVE</Badge>
+        <Breadcrumbs items={[{ label: "Home", href: "#" }, { label: "Docs" }]} />
+        <Card>
+          <CardHeader>
+            <CardTitle>Manifest</CardTitle>
+          </CardHeader>
+          <CardContent>Ready</CardContent>
+        </Card>
+        <CodeBlock filename="demo.ts" code="const a = 1;" showLineNumbers />
+        <Divider label="SPLIT" />
+        <EmptyState title="Nothing here" />
+        <KbdShortcut keys={["⌘", "K"]} />
+        <Pagination page={2} totalPages={5} onPageChange={onPageChange} />
+        <StatCard label="Total" value={70} delta="+18" trend="positive" />
+      </>
+    );
+
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Dismiss alert" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+
+    expect(screen.getByText("LG")).toBeInTheDocument();
+    expect(screen.getByText("LIVE")).toBeInTheDocument();
+    expect(screen.getByText("Docs")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByText("Manifest")).toBeInTheDocument();
+    expect(screen.getByText("demo.ts")).toBeInTheDocument();
+    expect(screen.getByText("SPLIT")).toBeInTheDocument();
+    expect(screen.getByText("Nothing here")).toBeInTheDocument();
+    expect(screen.getByText("⌘")).toBeInTheDocument();
+    expect(screen.getByText("70")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Next page" }));
+    expect(onPageChange).toHaveBeenCalledWith(3);
+  });
+
+  it("Translated Core input & motion components (FileDropzone, TagInput, Textarea, Navbar, OdometerText, Marquee, HeroSpiral) work", async () => {
+    const user = userEvent.setup();
+    const onTagsChange = vi.fn();
+
+    render(
+      <>
+        <FileDropzone label="Drop manifests" />
+        <TagInput value={["react"]} onValueChange={onTagsChange} />
+        <Textarea label="Notes" value="abc" onChange={vi.fn()} showCount maxLength={50} />
+        <Navbar brand="gosseye/ui" links={[{ label: "Home", href: "#home", active: true }]} />
+        <OdometerText text="ROLL" />
+        <Marquee items={["A", "B"]} />
+        <HeroSpiral size={160} />
+      </>
+    );
+
+    expect(screen.getByRole("button", { name: "Drop manifests" })).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Tags"), "base-ui{Enter}");
+    expect(onTagsChange).toHaveBeenCalledWith(["react", "base-ui"]);
+
+    expect(screen.getByText("3 / 50")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getAllByText("ROLL").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByLabelText("Concentric kinetic typography spiral")).toBeInTheDocument();
   });
 });

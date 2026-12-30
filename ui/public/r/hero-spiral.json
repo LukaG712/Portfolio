@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-spiral",
+  "type": "registry:ui",
+  "title": "HeroSpiral",
+  "description": "HeroSpiral component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/HeroSpiral.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface HeroSpiralProps {\n  text?: string;\n  rings?: number;\n  size?: number;\n  className?: string;\n}\n\nexport function HeroSpiral({\n  text = \"GOSSEYE // BASE UI // ARCHITECTURE // \",\n  rings = 5,\n  size = 220,\n  className\n}: HeroSpiralProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const prefersReduced =\n      typeof window !== \"undefined\" &&\n      typeof window.matchMedia === \"function\" &&\n      window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n    let rafId = 0;\n    let angle = 0;\n\n    const draw = () => {\n      const dpr = Math.min(2, window.devicePixelRatio || 1);\n      canvas.width = size * dpr;\n      canvas.height = size * dpr;\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      ctx.clearRect(0, 0, size, size);\n\n      const style = getComputedStyle(canvas);\n      const ink = style.color || \"#fafafa\";\n      ctx.fillStyle = ink;\n      ctx.font = \"500 10px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.textBaseline = \"middle\";\n\n      const cx = size / 2;\n      const cy = size / 2;\n\n      for (let r = 0; r < rings; r += 1) {\n        const radius = 26 + r * ((size * 0.42 - 26) / Math.max(1, rings - 1));\n        const count = Math.max(8, Math.floor((2 * Math.PI * radius) / 14));\n        const dir = r % 2 === 0 ? 1 : -1;\n        for (let i = 0; i < count; i += 1) {\n          const ch = text[(i + r * 3) % text.length];\n          const theta = (i / count) * Math.PI * 2 + angle * dir * (0.4 + r * 0.08);\n          const x = cx + Math.cos(theta) * radius;\n          const y = cy + Math.sin(theta) * radius;\n          ctx.save();\n          ctx.translate(x, y);\n          ctx.rotate(theta + Math.PI / 2);\n          ctx.globalAlpha = 0.35 + (r / Math.max(1, rings)) * 0.55;\n          ctx.fillText(ch, 0, 0);\n          ctx.restore();\n        }\n      }\n    };\n\n    const tick = () => {\n      if (!document.hidden) {\n        angle += 0.008;\n        draw();\n      }\n      if (!prefersReduced) {\n        rafId = requestAnimationFrame(tick);\n      }\n    };\n\n    draw();\n    if (!prefersReduced) {\n      rafId = requestAnimationFrame(tick);\n    }\n\n    return () => {\n      if (rafId) cancelAnimationFrame(rafId);\n    };\n  }, [text, rings, size]);\n\n  return (\n    <canvas\n      ref={canvasRef}\n      width={size}\n      height={size}\n      aria-label=\"Concentric kinetic typography spiral\"\n      className={cn(\"block text-foreground\", className)}\n      style={{ width: size, height: size }}\n    />\n  );\n}\n"
+    }
+  ]
+}

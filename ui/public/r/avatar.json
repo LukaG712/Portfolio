@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Avatar component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Avatar.tsx",
+      "type": "registry:ui",
+      "content": "import { Avatar as AvatarPrimitive } from \"@base-ui/react/avatar\";\nimport { cn } from \"@/lib/utils\";\n\nexport type AvatarSize = \"sm\" | \"md\" | \"lg\";\n\nexport interface AvatarProps {\n  src?: string;\n  alt?: string;\n  fallback: string;\n  size?: AvatarSize;\n  className?: string;\n}\n\nconst SIZE_CLASSES: Record<AvatarSize, string> = {\n  sm: \"h-7 w-7 text-[10px]\",\n  md: \"h-9 w-9 text-xs\",\n  lg: \"h-12 w-12 text-sm\"\n};\n\n/** Accessible user avatar built on @base-ui/react/avatar. */\nexport function Avatar({\n  src,\n  alt = \"\",\n  fallback,\n  size = \"md\",\n  className\n}: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root\n      className={cn(\n        \"inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-sm border border-border-strong bg-surface-elevated font-mono font-semibold text-foreground\",\n        SIZE_CLASSES[size],\n        className\n      )}\n    >\n      {src && (\n        <AvatarPrimitive.Image\n          src={src}\n          alt={alt}\n          className=\"h-full w-full object-cover\"\n        />\n      )}\n      <AvatarPrimitive.Fallback className=\"flex h-full w-full items-center justify-center\">\n        {fallback}\n      </AvatarPrimitive.Fallback>\n    </AvatarPrimitive.Root>\n  );\n}\n"
+    }
+  ]
+}

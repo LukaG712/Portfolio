@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Badge component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Badge.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nexport const badgeVariants = cva(\n  \"inline-flex items-center rounded-sm border px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider leading-none whitespace-nowrap\",\n  {\n    variants: {\n      tone: {\n        neutral: \"border-border bg-surface-elevated text-muted-foreground\",\n        accent: \"border-accent bg-accent text-accent-foreground\",\n        signal: \"border-signal/60 bg-surface-elevated text-signal\",\n        success: \"border-success/50 bg-surface text-success\",\n        warning: \"border-warning/50 bg-surface text-warning\",\n        danger: \"border-danger/55 bg-surface text-danger\"\n      }\n    },\n    defaultVariants: {\n      tone: \"neutral\"\n    }\n  }\n);\n\nexport type BadgeTone = NonNullable<VariantProps<typeof badgeVariants>[\"tone\"]>;\n\nexport interface BadgeProps {\n  tone?: BadgeTone;\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Badge({ tone = \"neutral\", children, className }: BadgeProps) {\n  return <span className={cn(badgeVariants({ tone }), className)}>{children}</span>;\n}\n"
+    }
+  ]
+}

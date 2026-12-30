@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Alert component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Alert.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\nimport { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type AlertTone = \"info\" | \"success\" | \"warning\" | \"danger\";\n\nexport interface AlertProps {\n  tone?: AlertTone;\n  title?: string;\n  description?: ReactNode;\n  action?: ReactNode;\n  onDismiss?: () => void;\n  children?: ReactNode;\n  className?: string;\n}\n\nconst TONE_CLASSES: Record<AlertTone, { wrap: string; icon: ReactNode }> = {\n  info: {\n    wrap: \"border-border-strong bg-surface text-foreground\",\n    icon: <Info className=\"h-4 w-4 shrink-0 text-muted-foreground\" aria-hidden=\"true\" />\n  },\n  success: {\n    wrap: \"border-success/45 bg-surface text-foreground\",\n    icon: <CheckCircle2 className=\"h-4 w-4 shrink-0 text-success\" aria-hidden=\"true\" />\n  },\n  warning: {\n    wrap: \"border-warning/45 bg-surface text-foreground\",\n    icon: <TriangleAlert className=\"h-4 w-4 shrink-0 text-warning\" aria-hidden=\"true\" />\n  },\n  danger: {\n    wrap: \"border-danger/55 bg-surface text-foreground\",\n    icon: <AlertCircle className=\"h-4 w-4 shrink-0 text-danger\" aria-hidden=\"true\" />\n  }\n};\n\nexport function Alert({\n  tone = \"info\",\n  title,\n  description,\n  action,\n  onDismiss,\n  children,\n  className\n}: AlertProps) {\n  const meta = TONE_CLASSES[tone];\n  const role = tone === \"danger\" || tone === \"warning\" ? \"alert\" : \"status\";\n\n  return (\n    <div\n      role={role}\n      className={cn(\n        \"flex items-start justify-between gap-3 rounded-md border px-3.5 py-3\",\n        meta.wrap,\n        className\n      )}\n    >\n      <div className=\"flex items-start gap-2.5 min-w-0\">\n        <div className=\"mt-0.5\">{meta.icon}</div>\n        <div className=\"min-w-0 text-xs leading-relaxed\">\n          {title && <div className=\"font-semibold text-foreground\">{title}</div>}\n          {description && <div className=\"mt-0.5 text-muted-foreground\">{description}</div>}\n          {children && <div className=\"mt-1 text-muted-foreground\">{children}</div>}\n        </div>\n      </div>\n\n      {(action || onDismiss) && (\n        <div className=\"flex items-center gap-2 shrink-0\">\n          {action}\n          {onDismiss && (\n            <button\n              type=\"button\"\n              onClick={onDismiss}\n              aria-label=\"Dismiss alert\"\n              className=\"inline-flex h-6 w-6 items-center justify-center rounded-sm text-muted-foreground hover:bg-surface-elevated hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring cursor-pointer\"\n            >\n              <X className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n            </button>\n          )}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

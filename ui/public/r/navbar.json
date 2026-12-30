@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar",
+  "type": "registry:ui",
+  "title": "Navbar",
+  "description": "Navbar component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Navbar.tsx",
+      "type": "registry:ui",
+      "content": "import { useState, type ReactNode } from \"react\";\nimport { Menu as MenuIcon, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface NavbarLink {\n  label: string;\n  href: string;\n  active?: boolean;\n}\n\nexport interface NavbarProps {\n  brand: ReactNode;\n  links: readonly NavbarLink[];\n  actions?: ReactNode;\n  sticky?: boolean;\n  className?: string;\n}\n\nexport function Navbar({\n  brand,\n  links,\n  actions,\n  sticky = true,\n  className\n}: NavbarProps) {\n  const [mobileOpen, setMobileOpen] = useState(false);\n\n  return (\n    <header\n      className={cn(\n        \"border-b border-border bg-surface\",\n        sticky && \"sticky top-0 z-40\",\n        className\n      )}\n    >\n      <div className=\"flex h-12 items-center justify-between gap-4 px-4\">\n        <div className=\"flex items-center gap-6 min-w-0\">\n          <div className=\"font-mono text-xs font-semibold text-foreground shrink-0\">\n            {brand}\n          </div>\n          <nav aria-label=\"Primary\" className=\"hidden md:flex items-center gap-4\">\n            {links.map((link) => (\n              <a\n                key={link.href}\n                href={link.href}\n                aria-current={link.active ? \"page\" : undefined}\n                className={cn(\n                  \"font-mono text-xs transition-colors\",\n                  link.active\n                    ? \"text-foreground font-medium\"\n                    : \"text-muted-foreground hover:text-foreground\"\n                )}\n              >\n                {link.label}\n              </a>\n            ))}\n          </nav>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          <div className=\"hidden md:flex items-center gap-2\">{actions}</div>\n          <button\n            type=\"button\"\n            aria-expanded={mobileOpen}\n            aria-label={mobileOpen ? \"Close menu\" : \"Open menu\"}\n            onClick={() => setMobileOpen((v) => !v)}\n            className=\"inline-flex h-8 w-8 items-center justify-center rounded-sm border border-border text-foreground md:hidden cursor-pointer\"\n          >\n            {mobileOpen ? (\n              <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n            ) : (\n              <MenuIcon className=\"h-4 w-4\" aria-hidden=\"true\" />\n            )}\n          </button>\n        </div>\n      </div>\n\n      {mobileOpen && (\n        <nav aria-label=\"Mobile\" className=\"border-t border-border px-4 py-3 md:hidden\">\n          <div className=\"flex flex-col gap-2\">\n            {links.map((link) => (\n              <a\n                key={link.href}\n                href={link.href}\n                aria-current={link.active ? \"page\" : undefined}\n                className={cn(\n                  \"font-mono text-xs py-1\",\n                  link.active ? \"text-foreground font-medium\" : \"text-muted-foreground\"\n                )}\n              >\n                {link.label}\n              </a>\n            ))}\n            {actions && <div className=\"pt-2 border-t border-border\">{actions}</div>}\n          </div>\n        </nav>\n      )}\n    </header>\n  );\n}\n"
+    }
+  ]
+}
