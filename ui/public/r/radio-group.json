@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "RadioGroup",
+  "description": "RadioGroup component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/RadioGroup.tsx",
+      "type": "registry:ui",
+      "content": "import { Radio } from \"@base-ui/react/radio\";\r\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport interface RadioOption {\r\n  value: string;\r\n  label: string;\r\n  description?: string;\r\n  disabled?: boolean;\r\n}\r\n\r\nexport interface RadioGroupProps {\r\n  label?: string;\r\n  options: RadioOption[];\r\n  value?: string;\r\n  defaultValue?: string;\r\n  onValueChange?: (value: string) => void;\r\n  disabled?: boolean;\r\n  className?: string;\r\n}\r\n\r\n/** Accessible radio group built on @base-ui/react/radio-group & radio. */\r\nexport function RadioGroup({\r\n  label,\r\n  options,\r\n  value,\r\n  defaultValue,\r\n  onValueChange,\r\n  disabled = false,\r\n  className\r\n}: RadioGroupProps) {\r\n  return (\r\n    <RadioGroupPrimitive\r\n      aria-label={label}\r\n      value={value}\r\n      defaultValue={defaultValue}\r\n      disabled={disabled}\r\n      onValueChange={(nextValue) => {\r\n        if (typeof nextValue === \"string\") {\r\n          onValueChange?.(nextValue);\r\n        }\r\n      }}\r\n      className={cn(\"flex flex-col gap-2.5\", className)}\r\n    >\r\n      {label && (\r\n        <span className=\"font-mono text-xs font-medium text-muted-foreground\">\r\n          {label}\r\n        </span>\r\n      )}\r\n      {options.map((opt) => (\r\n        <label\r\n          key={opt.value}\r\n          className={cn(\r\n            \"flex items-start gap-2.5 select-none\",\r\n            opt.disabled || disabled\r\n              ? \"cursor-not-allowed opacity-50\"\r\n              : \"cursor-pointer\"\r\n          )}\r\n        >\r\n          <Radio.Root\r\n            value={opt.value}\r\n            disabled={opt.disabled}\r\n            className=\"mt-0.5 flex size-4.5 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[checked]:border-accent cursor-pointer\"\r\n          >\r\n            <Radio.Indicator className=\"size-2 rounded-full bg-signal\" />\r\n          </Radio.Root>\r\n          <span className=\"flex flex-col gap-0.5\">\r\n            <span className=\"font-mono text-[13px] font-medium text-foreground\">\r\n              {opt.label}\r\n            </span>\r\n            {opt.description && (\r\n              <span className=\"text-xs text-muted-foreground\">\r\n                {opt.description}\r\n              </span>\r\n            )}\r\n          </span>\r\n        </label>\r\n      ))}\r\n    </RadioGroupPrimitive>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

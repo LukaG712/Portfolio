@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Field component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Field.tsx",
+      "type": "registry:ui",
+      "content": "import type { ChangeEventHandler } from \"react\";\r\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport interface FieldProps {\r\n  label: string;\r\n  description?: string;\r\n  error?: string;\r\n  invalid?: boolean;\r\n  required?: boolean;\r\n  disabled?: boolean;\r\n  placeholder?: string;\r\n  value?: string;\r\n  defaultValue?: string;\r\n  onChange?: ChangeEventHandler<HTMLInputElement>;\r\n  type?: \"text\" | \"email\" | \"password\" | \"url\" | \"search\";\r\n  className?: string;\r\n}\r\n\r\n/** Accessible labeled input field with description and error state. */\r\nexport function Field({\r\n  label,\r\n  description,\r\n  error,\r\n  invalid,\r\n  required = false,\r\n  disabled = false,\r\n  placeholder,\r\n  value,\r\n  defaultValue,\r\n  onChange,\r\n  type = \"text\",\r\n  className\r\n}: FieldProps) {\r\n  const isInvalid = Boolean(invalid || error);\r\n\r\n  return (\r\n    <FieldPrimitive.Root\r\n      invalid={isInvalid}\r\n      disabled={disabled}\r\n      className={cn(\"flex w-full max-w-sm flex-col gap-1.5\", className)}\r\n    >\r\n      <FieldPrimitive.Label className=\"font-mono text-xs font-medium text-foreground\">\r\n        {label}\r\n        {required && (\r\n          <span className=\"ml-1 text-signal\" aria-hidden=\"true\">\r\n            *\r\n          </span>\r\n        )}\r\n      </FieldPrimitive.Label>\r\n      <FieldPrimitive.Control\r\n        type={type}\r\n        required={required}\r\n        disabled={disabled}\r\n        placeholder={placeholder}\r\n        value={value}\r\n        defaultValue={defaultValue}\r\n        onChange={onChange}\r\n        className={cn(\r\n          \"h-9 w-full rounded-sm border bg-surface px-3 font-mono text-[13px] text-foreground placeholder:text-dim-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-45\",\r\n          isInvalid ? \"border-danger\" : \"border-border-strong\"\r\n        )}\r\n      />\r\n      {description && !error && (\r\n        <FieldPrimitive.Description className=\"m-0 text-xs text-muted-foreground\">\r\n          {description}\r\n        </FieldPrimitive.Description>\r\n      )}\r\n      {error && (\r\n        <FieldPrimitive.Error match className=\"m-0 font-mono text-xs text-danger\">\r\n          {error}\r\n        </FieldPrimitive.Error>\r\n      )}\r\n    </FieldPrimitive.Root>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "Collapsible component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Collapsible.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\r\nimport { Collapsible as CollapsiblePrimitive } from \"@base-ui/react/collapsible\";\r\nimport { ChevronRight } from \"lucide-react\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport interface CollapsibleProps {\r\n  triggerLabel: string;\r\n  defaultOpen?: boolean;\r\n  open?: boolean;\r\n  onOpenChange?: (open: boolean) => void;\r\n  children: ReactNode;\r\n  className?: string;\r\n}\r\n\r\n/** Single-section disclosure panel built on @base-ui/react/collapsible. */\r\nexport function Collapsible({\r\n  triggerLabel,\r\n  defaultOpen = false,\r\n  open,\r\n  onOpenChange,\r\n  children,\r\n  className\r\n}: CollapsibleProps) {\r\n  return (\r\n    <CollapsiblePrimitive.Root\r\n      defaultOpen={defaultOpen}\r\n      open={open}\r\n      onOpenChange={(nextOpen) => onOpenChange?.(nextOpen)}\r\n      className={cn(\r\n        \"w-full rounded-md border border-border bg-surface\",\r\n        className\r\n      )}\r\n    >\r\n      <CollapsiblePrimitive.Trigger className=\"group flex w-full items-center gap-2 px-3.5 py-2.5 text-left font-mono text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring cursor-pointer\">\r\n        <ChevronRight\r\n          className=\"size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-data-[panel-open]:rotate-90\"\r\n          aria-hidden=\"true\"\r\n        />\r\n        <span>{triggerLabel}</span>\r\n      </CollapsiblePrimitive.Trigger>\r\n      <CollapsiblePrimitive.Panel className=\"bui-collapsible-panel\">\r\n        <div className=\"border-t border-border px-3.5 py-3 text-[13px] leading-relaxed text-muted-foreground\">\r\n          {children}\r\n        </div>\r\n      </CollapsiblePrimitive.Panel>\r\n    </CollapsiblePrimitive.Root>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

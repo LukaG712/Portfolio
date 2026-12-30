@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "NumberField",
+  "description": "NumberField component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/NumberField.tsx",
+      "type": "registry:ui",
+      "content": "import { useId } from \"react\";\r\nimport { NumberField as NumberFieldPrimitive } from \"@base-ui/react/number-field\";\r\nimport { Minus, Plus } from \"lucide-react\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport interface NumberFieldProps {\r\n  label?: string;\r\n  value?: number | null;\r\n  defaultValue?: number;\r\n  onValueChange?: (value: number | null) => void;\r\n  min?: number;\r\n  max?: number;\r\n  step?: number;\r\n  disabled?: boolean;\r\n  className?: string;\r\n}\r\n\r\n/** Scrubbable numeric stepper input built on @base-ui/react/number-field. */\r\nexport function NumberField({\r\n  label,\r\n  value,\r\n  defaultValue = 0,\r\n  onValueChange,\r\n  min,\r\n  max,\r\n  step = 1,\r\n  disabled = false,\r\n  className\r\n}: NumberFieldProps) {\r\n  const id = useId();\r\n\r\n  return (\r\n    <NumberFieldPrimitive.Root\r\n      id={id}\r\n      value={value}\r\n      defaultValue={value === undefined ? defaultValue : undefined}\r\n      onValueChange={(nextValue) => onValueChange?.(nextValue)}\r\n      min={min}\r\n      max={max}\r\n      step={step}\r\n      disabled={disabled}\r\n      className={cn(\"flex flex-col items-start gap-1.5\", className)}\r\n    >\r\n      {label && (\r\n        <NumberFieldPrimitive.ScrubArea className=\"cursor-ew-resize select-none\">\r\n          <label\r\n            htmlFor={id}\r\n            className=\"cursor-ew-resize font-mono text-xs font-medium text-muted-foreground\"\r\n          >\r\n            {label}\r\n          </label>\r\n        </NumberFieldPrimitive.ScrubArea>\r\n      )}\r\n      <NumberFieldPrimitive.Group className=\"inline-flex h-9 items-center overflow-hidden rounded-sm border border-border-strong bg-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring\">\r\n        <NumberFieldPrimitive.Decrement\r\n          aria-label=\"Decrease value\"\r\n          className=\"inline-flex h-full w-9 items-center justify-center border-r border-border text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer\"\r\n        >\r\n          <Minus className=\"size-3.5\" aria-hidden=\"true\" />\r\n        </NumberFieldPrimitive.Decrement>\r\n        <NumberFieldPrimitive.Input className=\"h-full w-20 bg-transparent text-center font-mono text-[13px] tabular-nums text-foreground outline-none disabled:opacity-45\" />\r\n        <NumberFieldPrimitive.Increment\r\n          aria-label=\"Increase value\"\r\n          className=\"inline-flex h-full w-9 items-center justify-center border-l border-border text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer\"\r\n        >\r\n          <Plus className=\"size-3.5\" aria-hidden=\"true\" />\r\n        </NumberFieldPrimitive.Increment>\r\n      </NumberFieldPrimitive.Group>\r\n    </NumberFieldPrimitive.Root>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

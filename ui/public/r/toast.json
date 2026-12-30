@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Toast component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Toast.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\r\nimport { Toast as ToastPrimitive } from \"@base-ui/react/toast\";\r\nimport { X } from \"lucide-react\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport type ToastTone = \"neutral\" | \"success\" | \"warning\" | \"danger\";\r\n\r\nexport interface ToastInput {\r\n  title: string;\r\n  description?: string;\r\n  tone?: ToastTone;\r\n  timeout?: number;\r\n}\r\n\r\nconst TONE_BORDER: Record<ToastTone, string> = {\r\n  neutral: \"border-border-strong\",\r\n  success: \"border-success/60\",\r\n  warning: \"border-warning/60\",\r\n  danger: \"border-danger/60\"\r\n};\r\n\r\nfunction BaseToastViewport() {\r\n  const { toasts } = ToastPrimitive.useToastManager();\r\n\r\n  return (\r\n    <ToastPrimitive.Portal>\r\n      <ToastPrimitive.Viewport className=\"fixed right-4 bottom-4 z-50 flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2 outline-none\">\r\n        {toasts.map((toast) => {\r\n          const tone = (toast.type as ToastTone | undefined) ?? \"neutral\";\r\n          return (\r\n            <ToastPrimitive.Root\r\n              key={toast.id}\r\n              toast={toast}\r\n              className={cn(\r\n                \"rounded-md border bg-surface-elevated p-3.5 text-foreground shadow-lg transition-all duration-150 data-[starting-style]:translate-y-2 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0\",\r\n                TONE_BORDER[tone]\r\n              )}\r\n            >\r\n              <ToastPrimitive.Content className=\"flex items-start justify-between gap-3\">\r\n                <div className=\"space-y-0.5\">\r\n                  <ToastPrimitive.Title className=\"m-0 font-mono text-[13px] font-medium text-foreground\" />\r\n                  <ToastPrimitive.Description className=\"m-0 text-xs text-muted-foreground\" />\r\n                </div>\r\n                <ToastPrimitive.Close\r\n                  aria-label=\"Dismiss notification\"\r\n                  className=\"inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground cursor-pointer\"\r\n                >\r\n                  <X className=\"size-3.5\" aria-hidden=\"true\" />\r\n                </ToastPrimitive.Close>\r\n              </ToastPrimitive.Content>\r\n            </ToastPrimitive.Root>\r\n          );\r\n        })}\r\n      </ToastPrimitive.Viewport>\r\n    </ToastPrimitive.Portal>\r\n  );\r\n}\r\n\r\n/** Toast provider + viewport built on @base-ui/react/toast. */\r\nexport function ToastProvider({ children }: { children: ReactNode }) {\r\n  return (\r\n    <ToastPrimitive.Provider timeout={4500} limit={4}>\r\n      {children}\r\n      <BaseToastViewport />\r\n    </ToastPrimitive.Provider>\r\n  );\r\n}\r\n\r\n/** Hook returning a typed `toast()` helper for ToastProvider. */\r\nexport function useToast() {\r\n  const manager = ToastPrimitive.useToastManager();\r\n\r\n  return {\r\n    toast: ({ title, description, tone = \"neutral\", timeout }: ToastInput) =>\r\n      manager.add({\r\n        title,\r\n        description,\r\n        type: tone,\r\n        timeout\r\n      }),\r\n    close: manager.close\r\n  };\r\n}\r\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Tabs component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Tabs.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\r\nimport { Tabs as TabsPrimitive } from \"@base-ui/react/tabs\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport interface TabItem {\r\n  value: string;\r\n  label: string;\r\n  content: ReactNode;\r\n  disabled?: boolean;\r\n}\r\n\r\nexport interface TabsProps {\r\n  items: TabItem[];\r\n  value?: string;\r\n  defaultValue?: string;\r\n  onValueChange?: (value: string) => void;\r\n  className?: string;\r\n}\r\n\r\n/** Accessible tabs with animated indicator built on @base-ui/react/tabs. */\r\nexport function Tabs({\r\n  items,\r\n  value,\r\n  defaultValue,\r\n  onValueChange,\r\n  className\r\n}: TabsProps) {\r\n  const initial = defaultValue ?? items[0]?.value;\r\n\r\n  return (\r\n    <TabsPrimitive.Root\r\n      value={value}\r\n      defaultValue={value === undefined ? initial : undefined}\r\n      onValueChange={(nextValue) => {\r\n        if (typeof nextValue === \"string\") {\r\n          onValueChange?.(nextValue);\r\n        }\r\n      }}\r\n      className={cn(\"w-full\", className)}\r\n    >\r\n      <TabsPrimitive.List className=\"relative flex items-center gap-1 border-b border-border\">\r\n        {items.map((item) => (\r\n          <TabsPrimitive.Tab\r\n            key={item.value}\r\n            value={item.value}\r\n            disabled={item.disabled}\r\n            className=\"relative px-3.5 py-2 font-mono text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[active]:text-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer\"\r\n          >\r\n            {item.label}\r\n          </TabsPrimitive.Tab>\r\n        ))}\r\n        <TabsPrimitive.Indicator className=\"bui-tabs-indicator\" />\r\n      </TabsPrimitive.List>\r\n      {items.map((item) => (\r\n        <TabsPrimitive.Panel\r\n          key={item.value}\r\n          value={item.value}\r\n          className=\"pt-4 text-sm text-foreground outline-none\"\r\n        >\r\n          {item.content}\r\n        </TabsPrimitive.Panel>\r\n      ))}\r\n    </TabsPrimitive.Root>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

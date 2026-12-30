@@ -3,231 +3,231 @@ import "./base-theme.css";
 
 export { cn } from "./cn";
 export {
-  BaseButton,
-  baseButtonVariants,
-  type BaseButtonProps,
-  type BaseButtonSize,
-  type BaseButtonVariant
-} from "./components/BaseButton";
+  Button,
+  buttonVariants,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant
+} from "./components/Button";
 export {
-  BaseDialog,
-  type BaseDialogProps,
-  type BaseDialogSize
-} from "./components/BaseDialog";
+  Dialog,
+  type DialogProps,
+  type DialogSize
+} from "./components/Dialog";
 export {
-  BaseAlertDialog,
-  type BaseAlertDialogProps
-} from "./components/BaseAlertDialog";
+  AlertDialog,
+  type AlertDialogProps
+} from "./components/AlertDialog";
 export {
-  BaseDrawer,
-  type BaseDrawerProps,
-  type BaseDrawerSide
-} from "./components/BaseDrawer";
+  Drawer,
+  type DrawerProps,
+  type DrawerSide
+} from "./components/Drawer";
 export {
-  BasePopover,
-  type BasePopoverAlign,
-  type BasePopoverProps,
-  type BasePopoverSide
-} from "./components/BasePopover";
+  Popover,
+  type PopoverAlign,
+  type PopoverProps,
+  type PopoverSide
+} from "./components/Popover";
 export {
-  BasePreviewCard,
-  type BasePreviewCardProps
-} from "./components/BasePreviewCard";
+  PreviewCard,
+  type PreviewCardProps
+} from "./components/PreviewCard";
 export {
-  BaseTooltip,
-  BaseTooltipProvider,
-  type BaseTooltipProps,
-  type BaseTooltipProviderProps,
-  type BaseTooltipSide
-} from "./components/BaseTooltip";
+  Tooltip,
+  TooltipProvider,
+  type TooltipProps,
+  type TooltipProviderProps,
+  type TooltipSide
+} from "./components/Tooltip";
 export {
-  BaseSelect,
-  type BaseSelectOption,
-  type BaseSelectProps
-} from "./components/BaseSelect";
+  Select,
+  type SelectOption,
+  type SelectProps
+} from "./components/Select";
 export {
-  BaseCombobox,
-  type BaseComboboxOption,
-  type BaseComboboxProps
-} from "./components/BaseCombobox";
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps
+} from "./components/Combobox";
 export {
-  BaseMenu,
-  type BaseMenuItem,
-  type BaseMenuProps
-} from "./components/BaseMenu";
+  Menu,
+  type MenuItem,
+  type MenuProps
+} from "./components/Menu";
 export {
-  BaseContextMenu,
-  type BaseContextMenuItem,
-  type BaseContextMenuProps
-} from "./components/BaseContextMenu";
+  ContextMenu,
+  type ContextMenuItem,
+  type ContextMenuProps
+} from "./components/ContextMenu";
 export {
-  BaseTabs,
-  type BaseTabItem,
-  type BaseTabsProps
-} from "./components/BaseTabs";
+  Tabs,
+  type TabItem,
+  type TabsProps
+} from "./components/Tabs";
 export {
-  BaseAccordion,
-  type BaseAccordionItem,
-  type BaseAccordionProps
-} from "./components/BaseAccordion";
+  Accordion,
+  type AccordionItem,
+  type AccordionProps
+} from "./components/Accordion";
 export {
-  BaseCollapsible,
-  type BaseCollapsibleProps
-} from "./components/BaseCollapsible";
-export { BaseField, type BaseFieldProps } from "./components/BaseField";
+  Collapsible,
+  type CollapsibleProps
+} from "./components/Collapsible";
+export { Field, type FieldProps } from "./components/Field";
 export {
-  BaseForm,
-  BaseFieldset,
-  type BaseFormProps,
-  type BaseFieldsetProps
-} from "./components/BaseForm";
+  Form,
+  Fieldset,
+  type FormProps,
+  type FieldsetProps
+} from "./components/Form";
 export {
-  BaseDatePicker,
-  type BaseDatePickerProps
-} from "./components/BaseDatePicker";
+  DatePicker,
+  type DatePickerProps
+} from "./components/DatePicker";
 export {
-  BaseOtpField,
-  type BaseOtpFieldProps
-} from "./components/BaseOtpField";
+  OtpField,
+  type OtpFieldProps
+} from "./components/OtpField";
 export {
-  BaseNumberField,
-  type BaseNumberFieldProps
-} from "./components/BaseNumberField";
-export { BaseSwitch, type BaseSwitchProps } from "./components/BaseSwitch";
-export { BaseCheckbox, type BaseCheckboxProps } from "./components/BaseCheckbox";
+  NumberField,
+  type NumberFieldProps
+} from "./components/NumberField";
+export { Switch, type SwitchProps } from "./components/Switch";
+export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export {
-  BaseRadioGroup,
-  type BaseRadioGroupProps,
-  type BaseRadioOption
-} from "./components/BaseRadioGroup";
-export { BaseSlider, type BaseSliderProps } from "./components/BaseSlider";
+  RadioGroup,
+  type RadioGroupProps,
+  type RadioOption
+} from "./components/RadioGroup";
+export { Slider, type SliderProps } from "./components/Slider";
 export {
-  BaseToggleGroup,
-  type BaseToggleGroupProps,
-  type BaseToggleOption
-} from "./components/BaseToggleGroup";
+  ToggleGroup,
+  type ToggleGroupProps,
+  type ToggleOption
+} from "./components/ToggleGroup";
 export {
-  BaseProgress,
-  type BaseProgressProps,
-  type BaseProgressTone
-} from "./components/BaseProgress";
+  Progress,
+  type ProgressProps,
+  type ProgressTone
+} from "./components/Progress";
 export {
-  BaseMeter,
-  type BaseMeterProps,
-  type BaseMeterTone
-} from "./components/BaseMeter";
+  Meter,
+  type MeterProps,
+  type MeterTone
+} from "./components/Meter";
 export {
-  BaseScrollArea,
-  type BaseScrollAreaProps
-} from "./components/BaseScrollArea";
+  ScrollArea,
+  type ScrollAreaProps
+} from "./components/ScrollArea";
 export {
-  BaseToastProvider,
-  useBaseToast,
-  type BaseToastInput,
-  type BaseToastTone
-} from "./components/BaseToast";
+  ToastProvider,
+  useToast,
+  type ToastInput,
+  type ToastTone
+} from "./components/Toast";
 export {
-  BaseDataTable,
-  type BaseDataTableColumn,
-  type BaseDataTableProps
-} from "./components/BaseDataTable";
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps
+} from "./components/DataTable";
 export {
-  BaseCommandPalette,
-  type BaseCommandItem,
-  type BaseCommandPaletteProps
-} from "./components/BaseCommandPalette";
+  CommandPalette,
+  type CommandItem,
+  type CommandPaletteProps
+} from "./components/CommandPalette";
 export {
-  BasePromptInput,
-  type BasePromptInputProps
-} from "./components/BasePromptInput";
+  PromptInput,
+  type PromptInputProps
+} from "./components/PromptInput";
 export {
-  BaseReasoningBlock,
-  type BaseReasoningBlockProps
-} from "./components/BaseReasoningBlock";
+  ReasoningBlock,
+  type ReasoningBlockProps
+} from "./components/ReasoningBlock";
 export {
-  BaseToolCallCard,
-  type BaseToolCallCardProps,
-  type BaseToolCallStatus
-} from "./components/BaseToolCallCard";
+  ToolCallCard,
+  type ToolCallCardProps,
+  type ToolCallStatus
+} from "./components/ToolCallCard";
 export {
-  BaseNumberFlow,
-  type BaseNumberFlowProps
-} from "./components/BaseNumberFlow";
+  NumberFlow,
+  type NumberFlowProps
+} from "./components/NumberFlow";
 export {
-  BaseCopyButton,
-  type BaseCopyButtonProps
-} from "./components/BaseCopyButton";
+  CopyButton,
+  type CopyButtonProps
+} from "./components/CopyButton";
 export {
-  BaseHoldButton,
-  type BaseHoldButtonProps
-} from "./components/BaseHoldButton";
+  HoldButton,
+  type HoldButtonProps
+} from "./components/HoldButton";
 export {
-  BaseMagneticButton,
-  type BaseMagneticButtonProps
-} from "./components/BaseMagneticButton";
+  MagneticButton,
+  type MagneticButtonProps
+} from "./components/MagneticButton";
 export {
-  BaseSegmentedSwitch,
-  type BaseSegmentedOption,
-  type BaseSegmentedSwitchProps
-} from "./components/BaseSegmentedSwitch";
+  SegmentedSwitch,
+  type SegmentedOption,
+  type SegmentedSwitchProps
+} from "./components/SegmentedSwitch";
 export {
-  BaseHairlineCard,
-  type BaseHairlineCardProps
-} from "./components/BaseHairlineCard";
+  HairlineCard,
+  type HairlineCardProps
+} from "./components/HairlineCard";
 export {
-  BaseKpiStrip,
-  type BaseKpiItem,
-  type BaseKpiStripProps
-} from "./components/BaseKpiStrip";
+  KpiStrip,
+  type KpiItem,
+  type KpiStripProps
+} from "./components/KpiStrip";
 export {
-  BaseStreamingText,
-  type BaseStreamingTextProps
-} from "./components/BaseStreamingText";
+  StreamingText,
+  type StreamingTextProps
+} from "./components/StreamingText";
 export {
-  BaseChatMessage,
-  type BaseChatMessageProps
-} from "./components/BaseChatMessage";
+  ChatMessage,
+  type ChatMessageProps
+} from "./components/ChatMessage";
 export {
-  BaseCitationPill,
-  type BaseCitationPillProps
-} from "./components/BaseCitationPill";
+  CitationPill,
+  type CitationPillProps
+} from "./components/CitationPill";
 export {
-  BaseApprovalGate,
-  type BaseApprovalGateProps
-} from "./components/BaseApprovalGate";
+  ApprovalGate,
+  type ApprovalGateProps
+} from "./components/ApprovalGate";
 export {
-  BaseTextScramble,
-  type BaseTextScrambleProps
-} from "./components/BaseTextScramble";
+  TextScramble,
+  type TextScrambleProps
+} from "./components/TextScramble";
 export {
-  BaseTiltCard,
-  type BaseTiltCardProps
-} from "./components/BaseTiltCard";
+  TiltCard,
+  type TiltCardProps
+} from "./components/TiltCard";
 export {
-  BaseExpandableRow,
-  type BaseExpandableRowProps
-} from "./components/BaseExpandableRow";
+  ExpandableRow,
+  type ExpandableRowProps
+} from "./components/ExpandableRow";
 export {
-  BaseDock,
-  type BaseDockItem,
-  type BaseDockProps
-} from "./components/BaseDock";
+  Dock,
+  type DockItem,
+  type DockProps
+} from "./components/Dock";
 export {
-  BaseTimeline,
-  type BaseTimelineItem,
-  type BaseTimelineProps
-} from "./components/BaseTimeline";
+  Timeline,
+  type TimelineItem,
+  type TimelineProps
+} from "./components/Timeline";
 export {
-  BaseSparkline,
-  type BaseSparklineProps
-} from "./components/BaseSparkline";
+  Sparkline,
+  type SparklineProps
+} from "./components/Sparkline";
 export {
-  BaseCodeDiff,
-  type BaseCodeDiffProps,
-  type BaseDiffLine
-} from "./components/BaseCodeDiff";
+  CodeDiff,
+  type CodeDiffProps,
+  type DiffLine
+} from "./components/CodeDiff";
 export {
-  BaseStatusStepper,
-  type BaseStatusStepperProps,
-  type BaseStepperItem
-} from "./components/BaseStatusStepper";
+  StatusStepper,
+  type StatusStepperProps,
+  type StepperItem
+} from "./components/StatusStepper";

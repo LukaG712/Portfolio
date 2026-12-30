@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "ContextMenu",
+  "description": "ContextMenu component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/ContextMenu.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\r\nimport { ContextMenu as ContextMenuPrimitive } from \"@base-ui/react/context-menu\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport type ContextMenuItem =\r\n  | {\r\n      type?: \"item\";\r\n      id: string;\r\n      label: string;\r\n      shortcut?: string;\r\n      danger?: boolean;\r\n      disabled?: boolean;\r\n      onSelect?: () => void;\r\n    }\r\n  | {\r\n      type: \"separator\";\r\n      id: string;\r\n    };\r\n\r\nexport interface ContextMenuProps {\r\n  children: ReactNode;\r\n  items: ContextMenuItem[];\r\n  className?: string;\r\n}\r\n\r\n/** Right-click context menu built on @base-ui/react/context-menu. */\r\nexport function ContextMenu({\r\n  children,\r\n  items,\r\n  className\r\n}: ContextMenuProps) {\r\n  return (\r\n    <ContextMenuPrimitive.Root>\r\n      <ContextMenuPrimitive.Trigger className={cn(\"block\", className)}>\r\n        {children}\r\n      </ContextMenuPrimitive.Trigger>\r\n      <ContextMenuPrimitive.Portal>\r\n        <ContextMenuPrimitive.Positioner className=\"z-50\">\r\n          <ContextMenuPrimitive.Popup className=\"min-w-52 rounded-md border border-border-strong bg-surface-elevated p-1 text-foreground shadow-lg transition-all duration-150 origin-[var(--transform-origin)] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\">\r\n            {items.map((item) =>\r\n              item.type === \"separator\" ? (\r\n                <ContextMenuPrimitive.Separator\r\n                  key={item.id}\r\n                  className=\"my-1 h-px bg-border\"\r\n                />\r\n              ) : (\r\n                <ContextMenuPrimitive.Item\r\n                  key={item.id}\r\n                  disabled={item.disabled}\r\n                  onClick={() => item.onSelect?.()}\r\n                  className={cn(\r\n                    \"flex items-center justify-between gap-4 rounded-sm px-2.5 py-1.5 font-mono text-[13px] outline-none select-none cursor-pointer data-[highlighted]:bg-surface-hover data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed\",\r\n                    item.danger\r\n                      ? \"text-danger data-[highlighted]:bg-danger/15\"\r\n                      : \"text-foreground\"\r\n                  )}\r\n                >\r\n                  <span>{item.label}</span>\r\n                  {item.shortcut && (\r\n                    <kbd className=\"font-mono text-[11px] text-dim-foreground\">\r\n                      {item.shortcut}\r\n                    </kbd>\r\n                  )}\r\n                </ContextMenuPrimitive.Item>\r\n              )\r\n            )}\r\n          </ContextMenuPrimitive.Popup>\r\n        </ContextMenuPrimitive.Positioner>\r\n      </ContextMenuPrimitive.Portal>\r\n    </ContextMenuPrimitive.Root>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

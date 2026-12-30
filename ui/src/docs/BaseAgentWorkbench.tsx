@@ -1,26 +1,26 @@
 import { useRef, useState } from "react";
 import {
-  BaseApprovalGate,
-  BaseButton,
-  BaseChatMessage,
-  BaseCitationPill,
-  BaseCodeDiff,
-  BaseCopyButton,
-  BaseKpiStrip,
-  BaseNumberFlow,
-  BasePromptInput,
-  BaseReasoningBlock,
-  BaseSegmentedSwitch,
-  BaseStatusStepper,
-  BaseStreamingText,
-  BaseToolCallCard,
-  type BaseDiffLine,
-  type BaseToolCallStatus
+  ApprovalGate,
+  Button,
+  ChatMessage,
+  CitationPill,
+  CodeDiff,
+  CopyButton,
+  KpiStrip,
+  NumberFlow,
+  PromptInput,
+  ReasoningBlock,
+  SegmentedSwitch,
+  StatusStepper,
+  StreamingText,
+  ToolCallCard,
+  type DiffLine,
+  type ToolCallStatus
 } from "../base-lib";
 
 interface AgentToolCall {
   name: string;
-  status: BaseToolCallStatus;
+  status: ToolCallStatus;
   durationMs?: number;
   summary?: string;
   input?: unknown;
@@ -51,7 +51,7 @@ interface AgentApiResponse {
   toolCalls?: AgentToolCall[];
   codeDiff?: {
     filename: string;
-    lines: BaseDiffLine[];
+    lines: DiffLine[];
   };
   approvalGate?: AgentApproval;
   reply: string;
@@ -263,7 +263,7 @@ export function BaseAgentWorkbench() {
           </p>
         </div>
 
-        <BaseSegmentedSwitch
+        <SegmentedSwitch
           value={mode}
           onValueChange={setMode}
           ariaLabel="Workbench execution mode"
@@ -332,7 +332,7 @@ export function BaseAgentWorkbench() {
       )}
 
       <div className="mt-4">
-        <BaseKpiStrip
+        <KpiStrip
           items={[
             {
               label: "Runtime",
@@ -341,17 +341,17 @@ export function BaseAgentWorkbench() {
             },
             {
               label: "Last Latency",
-              value: <BaseNumberFlow value={lastLatencyMs} suffix="ms" />,
+              value: <NumberFlow value={lastLatencyMs} suffix="ms" />,
               detail: "Measured round-trip"
             },
             {
               label: "Turns",
-              value: <BaseNumberFlow value={turns.length} />,
+              value: <NumberFlow value={turns.length} />,
               detail: "Live session"
             },
             {
               label: "Tool Calls",
-              value: <BaseNumberFlow value={totalToolCalls} />,
+              value: <NumberFlow value={totalToolCalls} />,
               tone: totalToolCalls > 0 ? "success" : "default",
               detail: "Executed"
             }
@@ -360,7 +360,7 @@ export function BaseAgentWorkbench() {
       </div>
 
       <div className="mt-3">
-        <BaseStatusStepper
+        <StatusStepper
           activeIndex={stepIndex}
           steps={[
             { id: "input", label: "Prompt", detail: "User turn", status: stepStatus(0) },
@@ -372,34 +372,34 @@ export function BaseAgentWorkbench() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <BaseButton
+        <Button
           size="sm"
           variant="secondary"
           disabled={isRunning}
           onClick={() => runPrompt("Inspect live github repos")}
         >
           Inspect live GitHub repos
-        </BaseButton>
-        <BaseButton
+        </Button>
+        <Button
           size="sm"
           variant="secondary"
           disabled={isRunning}
           onClick={() => runPrompt("Propose token diff with approval gate")}
         >
           Propose diff + approval gate
-        </BaseButton>
-        <BaseButton
+        </Button>
+        <Button
           size="sm"
           variant="secondary"
           disabled={isRunning}
           onClick={() => runPrompt("Audit 54-item registry status")}
         >
           Audit 54-item registry
-        </BaseButton>
+        </Button>
       </div>
 
       <div className="mt-4">
-        <BasePromptInput
+        <PromptInput
           value={prompt}
           onValueChange={setPrompt}
           isStreaming={isRunning}
@@ -413,12 +413,12 @@ export function BaseAgentWorkbench() {
         <div className="mt-5 space-y-4 border-t border-border pt-4">
           {turns.map((turn) => (
             <div key={turn.id} className="space-y-2.5">
-              <BaseChatMessage role="user" timestamp={turn.timestamp}>
+              <ChatMessage role="user" timestamp={turn.timestamp}>
                 {turn.prompt}
-              </BaseChatMessage>
+              </ChatMessage>
 
               {turn.loading && (
-                <BaseToolCallCard
+                <ToolCallCard
                   name="POST /api/agent"
                   status="running"
                   summary="Executing live turn..."
@@ -426,7 +426,7 @@ export function BaseAgentWorkbench() {
               )}
 
               {turn.error && (
-                <BaseToolCallCard
+                <ToolCallCard
                   name="POST /api/agent"
                   status="error"
                   summary={turn.error}
@@ -436,16 +436,16 @@ export function BaseAgentWorkbench() {
               {turn.response && (
                 <div className="space-y-2.5">
                   {turn.response.reasoning && (
-                    <BaseReasoningBlock
+                    <ReasoningBlock
                       title={`Reasoning (${turn.response.mode})`}
                       durationMs={turn.response.durationMs}
                     >
                       {turn.response.reasoning}
-                    </BaseReasoningBlock>
+                    </ReasoningBlock>
                   )}
 
                   {turn.response.toolCalls?.map((tc, i) => (
-                    <BaseToolCallCard
+                    <ToolCallCard
                       key={`${turn.id}-tc-${i}`}
                       name={tc.name}
                       status={tc.status}
@@ -457,14 +457,14 @@ export function BaseAgentWorkbench() {
                   ))}
 
                   {turn.response.codeDiff && (
-                    <BaseCodeDiff
+                    <CodeDiff
                       filename={turn.response.codeDiff.filename}
                       lines={turn.response.codeDiff.lines}
                     />
                   )}
 
                   {turn.response.approvalGate && (
-                    <BaseApprovalGate
+                    <ApprovalGate
                       action={turn.response.approvalGate.action}
                       risk={turn.response.approvalGate.risk}
                       description={turn.response.approvalGate.description}
@@ -475,17 +475,17 @@ export function BaseAgentWorkbench() {
                     />
                   )}
 
-                  <BaseChatMessage
+                  <ChatMessage
                     role="assistant"
                     author={turn.response.provider.toUpperCase()}
                     timestamp={turn.timestamp}
-                    actions={<BaseCopyButton value={turn.response.reply} iconOnly />}
+                    actions={<CopyButton value={turn.response.reply} iconOnly />}
                   >
-                    <BaseStreamingText text={turn.response.reply} speedMs={8} isStreaming />
+                    <StreamingText text={turn.response.reply} speedMs={8} isStreaming />
                     {turn.response.citations && turn.response.citations.length > 0 && (
                       <span className="ml-2 inline-flex gap-1">
                         {turn.response.citations.map((c) => (
-                          <BaseCitationPill
+                          <CitationPill
                             key={c.index}
                             index={c.index}
                             title={c.title}
@@ -496,7 +496,7 @@ export function BaseAgentWorkbench() {
                         ))}
                       </span>
                     )}
-                  </BaseChatMessage>
+                  </ChatMessage>
                 </div>
               )}
             </div>

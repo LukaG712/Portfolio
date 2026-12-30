@@ -1,20 +1,20 @@
 import { useState } from "react";
 import {
-  BaseAccordion,
-  BaseButton,
-  BaseCheckbox,
-  BaseCollapsible,
-  BaseDialog,
-  BaseMenu,
-  BaseMeter,
-  BaseNumberField,
-  BasePopover,
-  BaseSelect,
-  BaseSwitch,
-  BaseTabs,
-  BaseToastProvider,
-  BaseTooltip,
-  BaseTooltipProvider
+  Accordion,
+  Button,
+  Checkbox,
+  Collapsible,
+  Dialog,
+  Menu,
+  Meter,
+  NumberField,
+  Popover,
+  Select,
+  Switch,
+  Tabs,
+  ToastProvider,
+  Tooltip,
+  TooltipProvider
 } from "../base-lib";
 import { BaseAgentWorkbench } from "./BaseAgentWorkbench";
 import { BaseShowcasesCraft } from "./BaseShowcasesCraft";
@@ -53,18 +53,18 @@ export function BaseShowcases() {
   const [cpuLoad, setCpuLoad] = useState(64);
 
   return (
-    <BaseToastProvider>
-      <BaseTooltipProvider>
+    <ToastProvider>
+      <TooltipProvider>
         <div className="bui-scope">
         <BaseAgentWorkbench />
         {/* OVERLAYS & MENUS */}
         <ComponentDoc
           id="base-dialog"
-          name="BaseDialog"
+          name="Dialog"
           status="BASE UI · TAILWIND"
           description="Accessible modal dialog built on @base-ui/react/dialog with backdrop blur, focus trapping, Escape dismissal, and smooth CSS transitions."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-dialog.json
-<BaseDialog
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/dialog.json
+<Dialog
   open={open}
   onOpenChange={setOpen}
   trigger="Open Dialog"
@@ -72,13 +72,13 @@ export function BaseShowcases() {
   description="This publishes the latest registry artifacts to gosseye.dev/ui."
   footer={
     <>
-      <BaseButton variant="ghost" onClick={() => setOpen(false)}>Cancel</BaseButton>
-      <BaseButton onClick={() => setOpen(false)}>Confirm</BaseButton>
+      <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button onClick={() => setOpen(false)}>Confirm</Button>
     </>
   }
 >
   <p>All 13 registry items are built and verified.</p>
-</BaseDialog>`}
+</Dialog>`}
           a11yNotes="Traps focus inside Popup, restores focus to Trigger on close, binds aria-labelledby/aria-describedby automatically, and closes on Escape or backdrop click."
           propsTable={[
             { name: "open / defaultOpen", type: "boolean", description: "Controlled or initial open state." },
@@ -87,20 +87,20 @@ export function BaseShowcases() {
             { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Maximum width of the dialog." }
           ]}
         >
-          <BaseDialog
+          <Dialog
             open={dialogOpen}
             onOpenChange={setDialogOpen}
-            trigger={<BaseButton variant="primary">Open BaseDialog</BaseButton>}
+            trigger={<Button variant="primary">Open Dialog</Button>}
             title="Publish Registry Bundle"
             description="Emit shadcn-compatible JSON manifests to /ui/r/ for CLI distribution."
             footer={
               <>
-                <BaseButton variant="ghost" onClick={() => setDialogOpen(false)}>
+                <Button variant="ghost" onClick={() => setDialogOpen(false)}>
                   Cancel
-                </BaseButton>
-                <BaseButton variant="primary" onClick={() => setDialogOpen(false)}>
+                </Button>
+                <Button variant="primary" onClick={() => setDialogOpen(false)}>
                   Publish
-                </BaseButton>
+                </Button>
               </>
             }
           >
@@ -109,23 +109,23 @@ export function BaseShowcases() {
               <code className="font-mono text-foreground">npx shadcn@latest add</code> without
               pulling unused code.
             </p>
-          </BaseDialog>
-          <RegistryCliHint item="base-dialog" />
+          </Dialog>
+          <RegistryCliHint item="dialog" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-popover"
-          name="BasePopover"
+          name="Popover"
           status="BASE UI · TAILWIND"
           description="Collision-aware floating popover powered by Floating UI inside @base-ui/react/popover, complete with directional arrow and viewport flipping."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-popover.json
-<BasePopover
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/popover.json
+<Popover
   trigger="Inspect Token"
   title="Signal Accent"
   description="Used for focus rings and active tab indicators."
 >
   <p>Dark: #FFDA1A · Light: #0058A3</p>
-</BasePopover>`}
+</Popover>`}
           a11yNotes="Manages aria-expanded on the trigger, repositions automatically on scroll/resize, and closes on Escape or outside pointer press."
           propsTable={[
             { name: "trigger", type: "ReactNode", description: "Button label or node that toggles the popover." },
@@ -134,7 +134,7 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex flex-wrap gap-3">
-            <BasePopover
+            <Popover
               trigger="Open Popover"
               title="Registry Metadata"
               description="MIT-licensed source distributed as JSON."
@@ -145,22 +145,22 @@ export function BaseShowcases() {
                 Each component ships as a single self-contained TSX file mapped to your{" "}
                 <code className="font-mono text-foreground">--ui-*</code> tokens.
               </p>
-            </BasePopover>
+            </Popover>
           </div>
-          <RegistryCliHint item="base-popover" />
+          <RegistryCliHint item="popover" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-tooltip"
-          name="BaseTooltip"
+          name="Tooltip"
           status="BASE UI · TAILWIND"
-          description="Accessible hover/focus tooltip with shared delay group (BaseTooltipProvider) so moving between adjacent controls feels instant."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-tooltip.json
-<BaseTooltipProvider delay={250}>
-  <BaseTooltip content="Copy CLI command">
-    <BaseButton variant="secondary">Hover or focus me</BaseButton>
-  </BaseTooltip>
-</BaseTooltipProvider>`}
+          description="Accessible hover/focus tooltip with shared delay group (TooltipProvider) so moving between adjacent controls feels instant."
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/tooltip.json
+<TooltipProvider delay={250}>
+  <Tooltip content="Copy CLI command">
+    <Button variant="secondary">Hover or focus me</Button>
+  </Tooltip>
+</TooltipProvider>`}
           a11yNotes="Opens on hover and keyboard focus, dismisses on Escape, and links trigger to popup via aria-describedby."
           propsTable={[
             { name: "content", type: "ReactNode", description: "Tooltip text or element." },
@@ -169,23 +169,23 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex flex-wrap gap-3">
-            <BaseTooltip content="Top placement (default)" side="top">
-              <BaseButton variant="secondary">Top Tooltip</BaseButton>
-            </BaseTooltip>
-            <BaseTooltip content="Right placement" side="right">
-              <BaseButton variant="secondary">Right Tooltip</BaseButton>
-            </BaseTooltip>
+            <Tooltip content="Top placement (default)" side="top">
+              <Button variant="secondary">Top Tooltip</Button>
+            </Tooltip>
+            <Tooltip content="Right placement" side="right">
+              <Button variant="secondary">Right Tooltip</Button>
+            </Tooltip>
           </div>
-          <RegistryCliHint item="base-tooltip" />
+          <RegistryCliHint item="tooltip" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-select"
-          name="BaseSelect"
+          name="Select"
           status="BASE UI · TAILWIND"
           description="Keyboard-first select dropdown with typeahead search, active checkmark indicator, and collision-aware popup."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-select.json
-<BaseSelect
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/select.json
+<Select
   label="Primitive Engine"
   value={value}
   onValueChange={setValue}
@@ -197,13 +197,13 @@ export function BaseShowcases() {
 />`}
           a11yNotes="Supports ArrowUp/ArrowDown, Home/End, type-to-select, Enter/Space selection, and Escape dismissal."
           propsTable={[
-            { name: "options", type: "BaseSelectOption[]", description: "Array of { value, label, disabled? }." },
+            { name: "options", type: "SelectOption[]", description: "Array of { value, label, disabled? }." },
             { name: "value / defaultValue", type: "string", description: "Controlled or initial selected value." },
             { name: "onValueChange", type: "(value: string) => void", description: "Fires when selection changes." }
           ]}
         >
           <div className="flex flex-wrap items-end gap-4">
-            <BaseSelect
+            <Select
               label="Primitive Engine"
               value={selectedFramework}
               onValueChange={setSelectedFramework}
@@ -218,16 +218,16 @@ export function BaseShowcases() {
               Selected: <code className="text-foreground">{selectedFramework}</code>
             </span>
           </div>
-          <RegistryCliHint item="base-select" />
+          <RegistryCliHint item="select" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-menu"
-          name="BaseMenu"
+          name="Menu"
           status="BASE UI · TAILWIND"
           description="Dropdown action menu with keyboard shortcuts, separators, disabled states, and destructive item styling."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-menu.json
-<BaseMenu
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/menu.json
+<Menu
   trigger="Actions"
   items={[
     { id: "copy", label: "Copy Registry URL", shortcut: "⌘C", onSelect: () => {} },
@@ -238,12 +238,12 @@ export function BaseShowcases() {
           a11yNotes="Implements WAI-ARIA Menu pattern with roving tabindex, ArrowUp/ArrowDown navigation, and Escape to close."
           propsTable={[
             { name: "trigger", type: "ReactNode", description: "Button label for the menu trigger." },
-            { name: "items", type: "BaseMenuItem[]", description: "Action items or separators." },
+            { name: "items", type: "MenuItem[]", description: "Action items or separators." },
             { name: "side / align", type: "Placement", defaultValue: '"bottom" / "start"', description: "Popup positioning." }
           ]}
         >
           <div className="flex flex-wrap items-center gap-4">
-            <BaseMenu
+            <Menu
               trigger="Workspace Actions"
               items={[
                 {
@@ -276,17 +276,17 @@ export function BaseShowcases() {
               Last action: <code className="text-foreground">{lastMenuAction}</code>
             </span>
           </div>
-          <RegistryCliHint item="base-menu" />
+          <RegistryCliHint item="menu" />
         </ComponentDoc>
 
         {/* NAVIGATION & DISCLOSURE */}
         <ComponentDoc
           id="base-tabs"
-          name="BaseTabs"
+          name="Tabs"
           status="BASE UI · TAILWIND"
           description="Tabs with an animated signal indicator driven by Base UI's --active-tab-left and --active-tab-width CSS variables."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-tabs.json
-<BaseTabs
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/tabs.json
+<Tabs
   defaultValue="install"
   items={[
     { value: "install", label: "CLI Install", content: "npx shadcn@latest add ..." },
@@ -295,12 +295,12 @@ export function BaseShowcases() {
 />`}
           a11yNotes="Automatic arrow-key roving focus across tabs, Home/End jumps, and aria-selected/aria-controls wiring."
           propsTable={[
-            { name: "items", type: "BaseTabItem[]", description: "Tab definitions with value, label, content, disabled?." },
+            { name: "items", type: "TabItem[]", description: "Tab definitions with value, label, content, disabled?." },
             { name: "value / defaultValue", type: "string", description: "Controlled or initial active tab." },
             { name: "onValueChange", type: "(value: string) => void", description: "Fires when active tab changes." }
           ]}
         >
-          <BaseTabs
+          <Tabs
             defaultValue="cli"
             items={[
               {
@@ -323,16 +323,16 @@ export function BaseShowcases() {
               }
             ]}
           />
-          <RegistryCliHint item="base-tabs" />
+          <RegistryCliHint item="tabs" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-accordion"
-          name="BaseAccordion"
+          name="Accordion"
           status="BASE UI · TAILWIND"
           description="Multi-section disclosure accordion with animated panel height and rotating chevron indicator."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-accordion.json
-<BaseAccordion
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/accordion.json
+<Accordion
   defaultValue={["a"]}
   items={[
     { value: "a", title: "MIT Licensed", content: "Safe for commercial apps and redistribution." },
@@ -341,12 +341,12 @@ export function BaseShowcases() {
 />`}
           a11yNotes="Uses semantic heading + button triggers with aria-expanded and aria-controls, supporting ArrowUp/ArrowDown navigation."
           propsTable={[
-            { name: "items", type: "BaseAccordionItem[]", description: "Array of { value, title, content, disabled? }." },
+            { name: "items", type: "AccordionItem[]", description: "Array of { value, title, content, disabled? }." },
             { name: "multiple", type: "boolean", defaultValue: "false", description: "Allow multiple panels open simultaneously." },
             { name: "defaultValue", type: "string[]", description: "Initially expanded item values." }
           ]}
         >
-          <BaseAccordion
+          <Accordion
             defaultValue={["license"]}
             items={[
               {
@@ -369,18 +369,18 @@ export function BaseShowcases() {
               }
             ]}
           />
-          <RegistryCliHint item="base-accordion" />
+          <RegistryCliHint item="accordion" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-collapsible"
-          name="BaseCollapsible"
+          name="Collapsible"
           status="BASE UI · TAILWIND"
           description="Brand-new component not in Core: lightweight single-panel disclosure for progressive details, filters, and changelogs."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-collapsible.json
-<BaseCollapsible triggerLabel="Show build metadata">
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/collapsible.json
+<Collapsible triggerLabel="Show build metadata">
   <p>Vite 6 · React 19 · Tailwind v4 · Base UI 1.10</p>
-</BaseCollapsible>`}
+</Collapsible>`}
           a11yNotes="Sets aria-expanded and aria-controls on the trigger and toggles visibility cleanly with Enter or Space."
           propsTable={[
             { name: "triggerLabel", type: "string", description: "Text displayed inside the disclosure button." },
@@ -388,7 +388,7 @@ export function BaseShowcases() {
             { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback when toggled." }
           ]}
         >
-          <BaseCollapsible triggerLabel="View registry output details">
+          <Collapsible triggerLabel="View registry output details">
             <p className="m-0">
               Each component in <code className="font-mono text-foreground">src/base-lib/</code>{" "}
               is compiled into a standalone JSON manifest in{" "}
@@ -396,21 +396,21 @@ export function BaseShowcases() {
               <code className="font-mono text-foreground">@/lib/utils</code> imports ready for
               consumer apps.
             </p>
-          </BaseCollapsible>
-          <RegistryCliHint item="base-collapsible" />
+          </Collapsible>
+          <RegistryCliHint item="collapsible" />
         </ComponentDoc>
 
         {/* INPUTS & CONTROLS */}
         <ComponentDoc
           id="base-button"
-          name="BaseButton"
+          name="Button"
           status="BASE UI · TAILWIND"
           description="CVA-powered button with 4 variants, 3 sizes, and built-in loading spinner matching @gosseye/ui tokens."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-button.json
-<BaseButton variant="primary">Primary</BaseButton>
-<BaseButton variant="secondary">Secondary</BaseButton>
-<BaseButton variant="ghost">Ghost</BaseButton>
-<BaseButton variant="danger">Danger</BaseButton>`}
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/button.json
+<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="danger">Danger</Button>`}
           a11yNotes="Native <button> with focus-visible ring, disabled state, and aria-busy when loading."
           propsTable={[
             { name: "variant", type: '"primary" | "secondary" | "ghost" | "danger"', defaultValue: '"primary"', description: "Visual style variant." },
@@ -419,24 +419,24 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex flex-wrap items-center gap-3">
-            <BaseButton variant="primary">Primary</BaseButton>
-            <BaseButton variant="secondary">Secondary</BaseButton>
-            <BaseButton variant="ghost">Ghost</BaseButton>
-            <BaseButton variant="danger">Danger</BaseButton>
-            <BaseButton variant="secondary" loading>
+            <Button variant="primary">Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="secondary" loading>
               Building
-            </BaseButton>
+            </Button>
           </div>
-          <RegistryCliHint item="base-button" />
+          <RegistryCliHint item="button" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-numberfield"
-          name="BaseNumberField"
+          name="NumberField"
           status="BASE UI · TAILWIND"
           description="Brand-new component not in Core: numeric input with min/max clamping, increment/decrement buttons, and scrubbable label."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-number-field.json
-<BaseNumberField
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/number-field.json
+<NumberField
   label="Worker Threads"
   value={quantity}
   onValueChange={setQuantity}
@@ -452,7 +452,7 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex flex-wrap items-end gap-4">
-            <BaseNumberField
+            <NumberField
               label="Worker Threads (1–16)"
               value={quantity}
               onValueChange={setQuantity}
@@ -464,16 +464,16 @@ export function BaseShowcases() {
               Value: <code className="text-foreground">{quantity ?? "null"}</code>
             </span>
           </div>
-          <RegistryCliHint item="base-number-field" />
+          <RegistryCliHint item="number-field" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-switch"
-          name="BaseSwitch"
+          name="Switch"
           status="BASE UI · TAILWIND"
           description="Accessible toggle switch built on @base-ui/react/switch with label and optional helper description."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-switch.json
-<BaseSwitch
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/switch.json
+<Switch
   label="Strict Registry Validation"
   description="Verify schema and imports before publishing."
   checked={enabled}
@@ -487,23 +487,23 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex flex-col gap-3">
-            <BaseSwitch
+            <Switch
               label="Strict Registry Validation"
               description="Verify schema and imports before publishing."
               checked={notifications}
               onCheckedChange={setNotifications}
             />
           </div>
-          <RegistryCliHint item="base-switch" />
+          <RegistryCliHint item="switch" />
         </ComponentDoc>
 
         <ComponentDoc
           id="base-checkbox"
-          name="BaseCheckbox"
+          name="Checkbox"
           status="BASE UI · TAILWIND"
           description="Accessible checkbox with checked, unchecked, and indeterminate states built on @base-ui/react/checkbox."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-checkbox.json
-<BaseCheckbox
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/checkbox.json
+<Checkbox
   label="Include MIT license header"
   checked={checked}
   onCheckedChange={setChecked}
@@ -516,25 +516,25 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex flex-col gap-3">
-            <BaseCheckbox
+            <Checkbox
               label="Emit shadcn registry JSON"
               description="Generate public/r/*.json for CLI installation."
               checked={telemetry}
               onCheckedChange={setTelemetry}
             />
-            <BaseCheckbox label="Indeterminate selection" indeterminate />
+            <Checkbox label="Indeterminate selection" indeterminate />
           </div>
-          <RegistryCliHint item="base-checkbox" />
+          <RegistryCliHint item="checkbox" />
         </ComponentDoc>
 
         {/* FEEDBACK & DATA */}
         <ComponentDoc
           id="base-meter"
-          name="BaseMeter"
+          name="Meter"
           status="BASE UI · TAILWIND"
           description="Brand-new component not in Core: semantic gauge for quotas, storage, or CPU usage (distinct from Progress for task completion)."
-          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-meter.json
-<BaseMeter label="Bundle Budget" value={64} max={100} tone="success" valueLabel="64 KB" />`}
+          code={`// npx shadcn@latest add https://gosseye.dev/ui/r/meter.json
+<Meter label="Bundle Budget" value={64} max={100} tone="success" valueLabel="64 KB" />`}
           a11yNotes="Uses role='meter' with aria-valuenow, aria-valuemin, aria-valuemax, and associated label."
           propsTable={[
             { name: "label", type: "string", description: "Accessible meter label." },
@@ -544,7 +544,7 @@ export function BaseShowcases() {
           ]}
         >
           <div className="flex w-full max-w-md flex-col gap-4">
-            <BaseMeter
+            <Meter
               label="Bundle Budget"
               value={cpuLoad}
               max={100}
@@ -552,30 +552,30 @@ export function BaseShowcases() {
               valueLabel={`${cpuLoad}%`}
             />
             <div className="flex gap-2">
-              <BaseButton
+              <Button
                 size="sm"
                 variant="secondary"
                 onClick={() => setCpuLoad((v) => Math.max(0, v - 15))}
               >
                 -15%
-              </BaseButton>
-              <BaseButton
+              </Button>
+              <Button
                 size="sm"
                 variant="secondary"
                 onClick={() => setCpuLoad((v) => Math.min(100, v + 15))}
               >
                 +15%
-              </BaseButton>
+              </Button>
             </div>
           </div>
-          <RegistryCliHint item="base-meter" />
+          <RegistryCliHint item="meter" />
         </ComponentDoc>
 
         <BaseShowcasesExtra />
         <BaseShowcasesCraft />
         <BaseShowcasesMore />
       </div>
-    </BaseTooltipProvider>
-  </BaseToastProvider>
+    </TooltipProvider>
+  </ToastProvider>
   );
 }

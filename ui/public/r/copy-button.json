@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "CopyButton",
+  "description": "CopyButton component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/CopyButton.tsx",
+      "type": "registry:ui",
+      "content": "import React from 'react';\nimport { Check, Copy } from 'lucide-react';\nimport { cn } from \"@/lib/utils\";\n\nexport interface CopyButtonProps\n  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onCopy'> {\n  value: string;\n  label?: string;\n  copiedLabel?: string;\n  resetAfterMs?: number;\n  iconOnly?: boolean;\n  onCopied?: (value: string) => void;\n}\n\nexport function CopyButton({\n  value,\n  label = 'Copy',\n  copiedLabel = 'Copied',\n  resetAfterMs = 1600,\n  iconOnly = false,\n  onCopied,\n  className,\n  onClick,\n  ...props\n}: CopyButtonProps) {\n  const [copied, setCopied] = React.useState(false);\n  const timerRef = React.useRef<number | null>(null);\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current !== null) {\n        window.clearTimeout(timerRef.current);\n      }\n    };\n  }, []);\n\n  const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {\n    onClick?.(e);\n    if (e.defaultPrevented) return;\n\n    try {\n      if (navigator.clipboard?.writeText) {\n        await navigator.clipboard.writeText(value);\n      }\n    } catch {\n      // Clipboard may be unavailable in restricted contexts; still reflect user action cleanly.\n    }\n\n    setCopied(true);\n    onCopied?.(value);\n\n    if (timerRef.current !== null) {\n      window.clearTimeout(timerRef.current);\n    }\n    timerRef.current = window.setTimeout(() => {\n      setCopied(false);\n    }, resetAfterMs);\n  };\n\n  return (\n    <button\n      type=\"button\"\n      onClick={handleCopy}\n      aria-label={iconOnly ? (copied ? copiedLabel : label) : props['aria-label']}\n      className={cn(\n        'inline-flex items-center justify-center gap-1.5 rounded-sm border border-border bg-surface px-2.5 h-8',\n        'font-mono text-xs text-foreground hover:bg-surface-elevated hover:border-border-strong',\n        'focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2',\n        'transition-colors cursor-pointer select-none',\n        iconOnly && 'w-8 px-0',\n        copied && 'border-border-strong text-success',\n        className\n      )}\n      {...props}\n    >\n      <span className=\"relative flex h-3.5 w-3.5 items-center justify-center\">\n        <Copy\n          className={cn(\n            'h-3.5 w-3.5 transition-all duration-150 motion-reduce:transition-none',\n            copied ? 'scale-50 opacity-0' : 'scale-100 opacity-100'\n          )}\n          aria-hidden=\"true\"\n        />\n        <Check\n          className={cn(\n            'absolute h-3.5 w-3.5 transition-all duration-150 motion-reduce:transition-none',\n            copied ? 'scale-100 opacity-100' : 'scale-50 opacity-0'\n          )}\n          aria-hidden=\"true\"\n        />\n      </span>\n      {!iconOnly && <span>{copied ? copiedLabel : label}</span>}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

@@ -113,93 +113,93 @@ const BASE_NAV_GROUPS = [
   {
     heading: "Overlays & Menus",
     items: [
-      { id: "base-dialog", label: "BaseDialog" },
-      { id: "base-alertdialog", label: "BaseAlertDialog" },
-      { id: "base-drawer", label: "BaseDrawer" },
-      { id: "base-popover", label: "BasePopover" },
-      { id: "base-previewcard", label: "BasePreviewCard" },
-      { id: "base-tooltip", label: "BaseTooltip" },
-      { id: "base-select", label: "BaseSelect" },
-      { id: "base-combobox", label: "BaseCombobox" },
-      { id: "base-menu", label: "BaseMenu" },
-      { id: "base-contextmenu", label: "BaseContextMenu" }
+      { id: "base-dialog", label: "Dialog" },
+      { id: "base-alertdialog", label: "AlertDialog" },
+      { id: "base-drawer", label: "Drawer" },
+      { id: "base-popover", label: "Popover" },
+      { id: "base-previewcard", label: "PreviewCard" },
+      { id: "base-tooltip", label: "Tooltip" },
+      { id: "base-select", label: "Select" },
+      { id: "base-combobox", label: "Combobox" },
+      { id: "base-menu", label: "Menu" },
+      { id: "base-contextmenu", label: "ContextMenu" }
     ]
   },
   {
     heading: "Navigation & Disclosure",
     items: [
-      { id: "base-tabs", label: "BaseTabs" },
-      { id: "base-accordion", label: "BaseAccordion" },
-      { id: "base-collapsible", label: "BaseCollapsible" },
-      { id: "base-scrollarea", label: "BaseScrollArea" }
+      { id: "base-tabs", label: "Tabs" },
+      { id: "base-accordion", label: "Accordion" },
+      { id: "base-collapsible", label: "Collapsible" },
+      { id: "base-scrollarea", label: "ScrollArea" }
     ]
   },
   {
     heading: "Inputs & Controls",
     items: [
-      { id: "base-button", label: "BaseButton" },
-      { id: "base-form", label: "BaseForm & Fieldset" },
-      { id: "base-field", label: "BaseField" },
-      { id: "base-otpfield", label: "BaseOtpField" },
-      { id: "base-numberfield", label: "BaseNumberField" },
-      { id: "base-datepicker", label: "BaseDatePicker" },
-      { id: "base-switch", label: "BaseSwitch" },
-      { id: "base-checkbox", label: "BaseCheckbox" },
-      { id: "base-radiogroup", label: "BaseRadioGroup" },
-      { id: "base-slider", label: "BaseSlider" },
-      { id: "base-togglegroup", label: "BaseToggleGroup" }
+      { id: "base-button", label: "Button" },
+      { id: "base-form", label: "Form & Fieldset" },
+      { id: "base-field", label: "Field" },
+      { id: "base-otpfield", label: "OtpField" },
+      { id: "base-numberfield", label: "NumberField" },
+      { id: "base-datepicker", label: "DatePicker" },
+      { id: "base-switch", label: "Switch" },
+      { id: "base-checkbox", label: "Checkbox" },
+      { id: "base-radiogroup", label: "RadioGroup" },
+      { id: "base-slider", label: "Slider" },
+      { id: "base-togglegroup", label: "ToggleGroup" }
     ]
   },
   {
     heading: "Feedback & Data",
     items: [
-      { id: "base-progress", label: "BaseProgress" },
-      { id: "base-meter", label: "BaseMeter" },
-      { id: "base-toast", label: "BaseToast" }
+      { id: "base-progress", label: "Progress" },
+      { id: "base-meter", label: "Meter" },
+      { id: "base-toast", label: "Toast" }
     ]
   },
   {
     heading: "Pro Engines",
     items: [
-      { id: "base-datatable", label: "BaseDataTable" },
-      { id: "base-commandpalette", label: "BaseCommandPalette" }
+      { id: "base-datatable", label: "DataTable" },
+      { id: "base-commandpalette", label: "CommandPalette" }
     ]
   },
   {
     heading: "AI-Native",
     items: [
-      { id: "base-prompt-input", label: "BasePromptInput" },
-      { id: "base-reasoning-block", label: "BaseReasoningBlock" },
-      { id: "base-tool-call-card", label: "BaseToolCallCard" },
-      { id: "base-streaming-text", label: "BaseStreamingText" },
-      { id: "base-chat-message", label: "BaseChatMessage" },
-      { id: "base-citation-pill", label: "BaseCitationPill" },
-      { id: "base-approval-gate", label: "BaseApprovalGate" }
+      { id: "base-prompt-input", label: "PromptInput" },
+      { id: "base-reasoning-block", label: "ReasoningBlock" },
+      { id: "base-tool-call-card", label: "ToolCallCard" },
+      { id: "base-streaming-text", label: "StreamingText" },
+      { id: "base-chat-message", label: "ChatMessage" },
+      { id: "base-citation-pill", label: "CitationPill" },
+      { id: "base-approval-gate", label: "ApprovalGate" }
     ]
   },
   {
     heading: "Micro-Interactions",
     items: [
-      { id: "base-number-flow", label: "BaseNumberFlow" },
-      { id: "base-copy-button", label: "BaseCopyButton" },
-      { id: "base-hold-button", label: "BaseHoldButton" },
-      { id: "base-magnetic-button", label: "BaseMagneticButton" },
-      { id: "base-segmented-switch", label: "BaseSegmentedSwitch" },
-      { id: "base-hairline-card", label: "BaseHairlineCard" },
-      { id: "base-kpi-strip", label: "BaseKpiStrip" },
-      { id: "base-text-scramble", label: "BaseTextScramble" },
-      { id: "base-tilt-card", label: "BaseTiltCard" },
-      { id: "base-expandable-row", label: "BaseExpandableRow" },
-      { id: "base-dock", label: "BaseDock" }
+      { id: "base-number-flow", label: "NumberFlow" },
+      { id: "base-copy-button", label: "CopyButton" },
+      { id: "base-hold-button", label: "HoldButton" },
+      { id: "base-magnetic-button", label: "MagneticButton" },
+      { id: "base-segmented-switch", label: "SegmentedSwitch" },
+      { id: "base-hairline-card", label: "HairlineCard" },
+      { id: "base-kpi-strip", label: "KpiStrip" },
+      { id: "base-text-scramble", label: "TextScramble" },
+      { id: "base-tilt-card", label: "TiltCard" },
+      { id: "base-expandable-row", label: "ExpandableRow" },
+      { id: "base-dock", label: "Dock" }
     ]
   },
   {
     heading: "Data & Status",
     items: [
-      { id: "base-timeline", label: "BaseTimeline" },
-      { id: "base-sparkline", label: "BaseSparkline" },
-      { id: "base-code-diff", label: "BaseCodeDiff" },
-      { id: "base-status-stepper", label: "BaseStatusStepper" }
+      { id: "base-timeline", label: "Timeline" },
+      { id: "base-sparkline", label: "Sparkline" },
+      { id: "base-code-diff", label: "CodeDiff" },
+      { id: "base-status-stepper", label: "StatusStepper" }
     ]
   },
   {

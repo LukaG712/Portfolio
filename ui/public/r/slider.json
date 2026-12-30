@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Slider component powered by Base UI and Tailwind CSS.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/Slider.tsx",
+      "type": "registry:ui",
+      "content": "import { Slider as SliderPrimitive } from \"@base-ui/react/slider\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport interface SliderProps {\r\n  label?: string;\r\n  value?: number;\r\n  defaultValue?: number;\r\n  onValueChange?: (value: number) => void;\r\n  min?: number;\r\n  max?: number;\r\n  step?: number;\r\n  disabled?: boolean;\r\n  valueSuffix?: string;\r\n  className?: string;\r\n}\r\n\r\n/** Accessible range slider built on @base-ui/react/slider. */\r\nexport function Slider({\r\n  label,\r\n  value,\r\n  defaultValue = 50,\r\n  onValueChange,\r\n  min = 0,\r\n  max = 100,\r\n  step = 1,\r\n  disabled = false,\r\n  valueSuffix = \"\",\r\n  className\r\n}: SliderProps) {\r\n  return (\r\n    <SliderPrimitive.Root\r\n      value={value}\r\n      defaultValue={value === undefined ? defaultValue : undefined}\r\n      min={min}\r\n      max={max}\r\n      step={step}\r\n      disabled={disabled}\r\n      onValueChange={(nextValue) => {\r\n        if (typeof nextValue === \"number\") {\r\n          onValueChange?.(nextValue);\r\n        }\r\n      }}\r\n      className={cn(\"flex w-full max-w-sm flex-col gap-2\", className)}\r\n    >\r\n      <div className=\"flex items-center justify-between gap-2 font-mono text-xs\">\r\n        {label ? (\r\n          <SliderPrimitive.Label className=\"font-medium text-foreground\">\r\n            {label}\r\n          </SliderPrimitive.Label>\r\n        ) : (\r\n          <span />\r\n        )}\r\n        <SliderPrimitive.Value className=\"tabular-nums text-muted-foreground\">\r\n          {(formatted) => `${formatted}${valueSuffix}`}\r\n        </SliderPrimitive.Value>\r\n      </div>\r\n      <SliderPrimitive.Control className=\"flex h-5 w-full touch-none items-center select-none data-[disabled]:opacity-45\">\r\n        <SliderPrimitive.Track className=\"relative h-1.5 w-full rounded-full border border-border bg-surface\">\r\n          <SliderPrimitive.Indicator className=\"h-full rounded-full bg-accent\" />\r\n          <SliderPrimitive.Thumb className=\"block size-4 rounded-full border border-border-strong bg-accent shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[dragging]:scale-110 cursor-pointer\" />\r\n        </SliderPrimitive.Track>\r\n      </SliderPrimitive.Control>\r\n    </SliderPrimitive.Root>\r\n  );\r\n}\r\n"
+    }
+  ]
+}

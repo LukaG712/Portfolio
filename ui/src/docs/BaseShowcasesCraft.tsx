@@ -1,16 +1,16 @@
 import { useState } from "react";
 import {
-  BaseButton,
-  BaseCopyButton,
-  BaseHairlineCard,
-  BaseHoldButton,
-  BaseKpiStrip,
-  BaseMagneticButton,
-  BaseNumberFlow,
-  BasePromptInput,
-  BaseReasoningBlock,
-  BaseSegmentedSwitch,
-  BaseToolCallCard
+  Button,
+  CopyButton,
+  HairlineCard,
+  HoldButton,
+  KpiStrip,
+  MagneticButton,
+  NumberFlow,
+  PromptInput,
+  ReasoningBlock,
+  SegmentedSwitch,
+  ToolCallCard
 } from "../base-lib";
 import { ComponentDoc } from "./ComponentDoc";
 
@@ -36,28 +36,28 @@ function CliHint({ item }: { item: string }) {
 }
 
 export function BaseShowcasesCraft() {
-  // BasePromptInput state
+  // PromptInput state
   const [prompt, setPrompt] = useState("Inspect bundle size regressions in src/base-lib");
   const [streaming, setStreaming] = useState(false);
   const [lastSubmitted, setLastSubmitted] = useState<string | null>(null);
 
-  // BaseNumberFlow state
+  // NumberFlow state
   const [metricValue, setMetricValue] = useState(1420);
 
-  // BaseHoldButton state
+  // HoldButton state
   const [holdCount, setHoldCount] = useState(0);
 
-  // BaseSegmentedSwitch state
+  // SegmentedSwitch state
   const [envTab, setEnvTab] = useState<"preview" | "staging" | "production">("preview");
 
   return (
     <>
       <ComponentDoc
         id="base-prompt-input"
-        name="BasePromptInput"
+        name="PromptInput"
         status="stable"
         description="Auto-sizing AI prompt composer with Enter-to-submit, Shift+Enter newline, attachment slot, and streaming stop state."
-        code={`<BasePromptInput
+        code={`<PromptInput
   value={prompt}
   onValueChange={setPrompt}
   isStreaming={streaming}
@@ -73,7 +73,7 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex w-full max-w-xl flex-col gap-3">
-          <BasePromptInput
+          <PromptInput
             value={prompt}
             onValueChange={setPrompt}
             isStreaming={streaming}
@@ -95,18 +95,18 @@ export function BaseShowcasesCraft() {
             </div>
           )}
         </div>
-        <CliHint item="base-prompt-input" />
+        <CliHint item="prompt-input" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-reasoning-block"
-        name="BaseReasoningBlock"
+        name="ReasoningBlock"
         status="stable"
         description="Collapsible agent reasoning trace built on Base UI Collapsible with streaming status and elapsed duration readout."
-        code={`<BaseReasoningBlock title="Planning dependency graph" durationMs={1420} defaultOpen>
+        code={`<ReasoningBlock title="Planning dependency graph" durationMs={1420} defaultOpen>
   1. Scan src/base-lib/components/*.tsx
   2. Rewrite ../cn imports to @/lib/utils
-</BaseReasoningBlock>`}
+</ReasoningBlock>`}
         a11yNotes="Backed by @base-ui/react/collapsible with aria-expanded, keyboard toggle, and reduced-motion chevron rotation."
         propsTable={[
           { name: "title", type: "string", defaultValue: '"Reasoning trace"', description: "Header label shown in the trigger." },
@@ -116,26 +116,26 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex w-full max-w-xl flex-col gap-3">
-          <BaseReasoningBlock
+          <ReasoningBlock
             title="Auditing registry imports"
             durationMs={840}
             defaultOpen
           >
             {`1. Verified 40 component files in src/base-lib/components/\n2. Confirmed ../cn import rewrite rule for shadcn registry\n3. Checked prefers-reduced-motion guards on animated primitives`}
-          </BaseReasoningBlock>
-          <BaseReasoningBlock title="Streaming verification pass" isStreaming>
+          </ReasoningBlock>
+          <ReasoningBlock title="Streaming verification pass" isStreaming>
             Inspecting token contrast and keyboard focus states...
-          </BaseReasoningBlock>
+          </ReasoningBlock>
         </div>
-        <CliHint item="base-reasoning-block" />
+        <CliHint item="reasoning-block" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-tool-call-card"
-        name="BaseToolCallCard"
+        name="ToolCallCard"
         status="stable"
         description="Structured MCP and agent tool invocation card with running, success, and error states plus collapsible JSON payload inspection."
-        code={`<BaseToolCallCard
+        code={`<ToolCallCard
   name="build_registry"
   status="success"
   durationMs={312}
@@ -152,7 +152,7 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex w-full max-w-xl flex-col gap-2.5">
-          <BaseToolCallCard
+          <ToolCallCard
             name="vitest_run"
             status="success"
             durationMs={418}
@@ -161,12 +161,12 @@ export function BaseShowcasesCraft() {
             output={{ passed: 57, failed: 0 }}
             defaultOpen
           />
-          <BaseToolCallCard
+          <ToolCallCard
             name="tsc_typecheck"
             status="running"
             summary="Checking strict locals"
           />
-          <BaseToolCallCard
+          <ToolCallCard
             name="deploy_preview"
             status="error"
             durationMs={129}
@@ -174,15 +174,15 @@ export function BaseShowcasesCraft() {
             output="Authentication required before creating preview deployment."
           />
         </div>
-        <CliHint item="base-tool-call-card" />
+        <CliHint item="tool-call-card" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-number-flow"
-        name="BaseNumberFlow"
+        name="NumberFlow"
         status="stable"
         description="Smoothly interpolated numeric readout using Intl.NumberFormat and tabular numerals, honoring prefers-reduced-motion."
-        code={`<BaseNumberFlow
+        code={`<NumberFlow
   value={metricValue}
   prefix="$"
   format={{ maximumFractionDigits: 0 }}
@@ -196,37 +196,37 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
-          <BaseNumberFlow
+          <NumberFlow
             value={metricValue}
             prefix="$"
             className="text-3xl font-semibold text-foreground"
           />
           <div className="flex gap-2">
-            <BaseButton
+            <Button
               size="sm"
               variant="secondary"
               onClick={() => setMetricValue((v) => Math.max(0, v - 275))}
             >
               -275
-            </BaseButton>
-            <BaseButton
+            </Button>
+            <Button
               size="sm"
               variant="secondary"
               onClick={() => setMetricValue((v) => v + 450)}
             >
               +450
-            </BaseButton>
+            </Button>
           </div>
         </div>
-        <CliHint item="base-number-flow" />
+        <CliHint item="number-flow" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-copy-button"
-        name="BaseCopyButton"
+        name="CopyButton"
         status="stable"
         description="Clipboard action button with icon cross-fade confirmation and automatic reset."
-        code={`<BaseCopyButton value="npx shadcn@latest add https://gosseye.dev/ui/r/base-button.json" />`}
+        code={`<CopyButton value="npx shadcn@latest add https://gosseye.dev/ui/r/button.json" />`}
         a11yNotes="Provides explicit aria-label in iconOnly mode and visible focus-visible outline."
         propsTable={[
           { name: "value", type: "string", description: "Text written to navigator.clipboard." },
@@ -236,23 +236,23 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <BaseCopyButton value="npm i @base-ui/react lucide-react" label="Copy install" />
-          <BaseCopyButton value="https://gosseye.dev/ui" iconOnly />
+          <CopyButton value="npm i @base-ui/react lucide-react" label="Copy install" />
+          <CopyButton value="https://gosseye.dev/ui" iconOnly />
         </div>
-        <CliHint item="base-copy-button" />
+        <CliHint item="copy-button" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-hold-button"
-        name="BaseHoldButton"
+        name="HoldButton"
         status="stable"
         description="Press-and-hold confirmation button with progressive fill bar to prevent accidental destructive actions."
-        code={`<BaseHoldButton
+        code={`<HoldButton
   holdDurationMs={1200}
   onComplete={() => console.log("Purged")}
 >
   Hold to purge cache
-</BaseHoldButton>`}
+</HoldButton>`}
         a11yNotes="Supports both pointer hold and keyboard Space/Enter hold, exposing progress via aria-valuenow."
         propsTable={[
           { name: "holdDurationMs", type: "number", defaultValue: "1200", description: "Milliseconds required to complete." },
@@ -261,29 +261,29 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
-          <BaseHoldButton
+          <HoldButton
             holdDurationMs={900}
             onComplete={() => setHoldCount((c) => c + 1)}
             holdingLabel="Keep holding..."
             completedLabel="Purged"
           >
             Hold to purge
-          </BaseHoldButton>
+          </HoldButton>
           <span className="font-mono text-xs text-muted-foreground">
             Completed: {holdCount}
           </span>
         </div>
-        <CliHint item="base-hold-button" />
+        <CliHint item="hold-button" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-magnetic-button"
-        name="BaseMagneticButton"
+        name="MagneticButton"
         status="stable"
         description="Pointer-reactive button that subtly tracks cursor offset within clamped bounds and resets on leave."
-        code={`<BaseMagneticButton variant="primary">
+        code={`<MagneticButton variant="primary">
   Launch Workspace
-</BaseMagneticButton>`}
+</MagneticButton>`}
         a11yNotes="Respects prefers-reduced-motion by disabling pointer translation when reduced motion is requested."
         propsTable={[
           { name: "strength", type: "number", defaultValue: "0.25", description: "Pointer attraction multiplier (clamped to 0..0.6)." },
@@ -291,19 +291,19 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <BaseMagneticButton variant="primary">Primary Action</BaseMagneticButton>
-          <BaseMagneticButton variant="secondary">Secondary Action</BaseMagneticButton>
-          <BaseMagneticButton variant="ghost">Ghost</BaseMagneticButton>
+          <MagneticButton variant="primary">Primary Action</MagneticButton>
+          <MagneticButton variant="secondary">Secondary Action</MagneticButton>
+          <MagneticButton variant="ghost">Ghost</MagneticButton>
         </div>
-        <CliHint item="base-magnetic-button" />
+        <CliHint item="magnetic-button" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-segmented-switch"
-        name="BaseSegmentedSwitch"
+        name="SegmentedSwitch"
         status="stable"
         description="Single-select segmented control with measured sliding active indicator and arrow-key navigation."
-        code={`<BaseSegmentedSwitch
+        code={`<SegmentedSwitch
   value={envTab}
   onValueChange={setEnvTab}
   options={[
@@ -314,13 +314,13 @@ export function BaseShowcasesCraft() {
 />`}
         a11yNotes="Implements role='radiogroup' and role='radio' with aria-checked and Left/Right arrow navigation."
         propsTable={[
-          { name: "options", type: "BaseSegmentedOption[]", description: "Array of { value, label, disabled? }." },
+          { name: "options", type: "SegmentedOption[]", description: "Array of { value, label, disabled? }." },
           { name: "value / onValueChange", type: "T / (v: T) => void", description: "Controlled active option." },
           { name: "size", type: '"sm" | "md"', defaultValue: '"md"', description: "Control height." }
         ]}
       >
         <div className="flex flex-col items-start gap-2.5">
-          <BaseSegmentedSwitch
+          <SegmentedSwitch
             value={envTab}
             onValueChange={setEnvTab}
             ariaLabel="Environment target"
@@ -334,22 +334,22 @@ export function BaseShowcasesCraft() {
             Target: {envTab}
           </span>
         </div>
-        <CliHint item="base-segmented-switch" />
+        <CliHint item="segmented-switch" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-hairline-card"
-        name="BaseHairlineCard"
+        name="HairlineCard"
         status="stable"
         description="Minimal 1px-bordered structural container with eyebrow label, title, right-aligned metadata, and optional hover elevation."
-        code={`<BaseHairlineCard
+        code={`<HairlineCard
   eyebrow="DEPLOYMENT"
   title="gosseye.dev/ui"
   meta="iad1"
   interactive
 >
   Static registry served from edge cache.
-</BaseHairlineCard>`}
+</HairlineCard>`}
         a11yNotes="Uses semantic heading hierarchy and clean 1px hairline contrast without decorative shadows or glows."
         propsTable={[
           { name: "eyebrow", type: "string", description: "Monospace uppercase section label." },
@@ -359,7 +359,7 @@ export function BaseShowcasesCraft() {
         ]}
       >
         <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-          <BaseHairlineCard
+          <HairlineCard
             eyebrow="REGISTRY"
             title="shadcn/ui JSON"
             meta="42 items"
@@ -368,8 +368,8 @@ export function BaseShowcasesCraft() {
             <p className="text-xs text-muted-foreground leading-relaxed">
               Every component compiles to a standalone JSON manifest under /r/.
             </p>
-          </BaseHairlineCard>
-          <BaseHairlineCard
+          </HairlineCard>
+          <HairlineCard
             eyebrow="RUNTIME"
             title="Strict TypeScript"
             meta="TS 5.7"
@@ -378,17 +378,17 @@ export function BaseShowcasesCraft() {
             <p className="text-xs text-muted-foreground leading-relaxed">
               Zero unused locals, explicit props interfaces, and reduced-motion guards.
             </p>
-          </BaseHairlineCard>
+          </HairlineCard>
         </div>
-        <CliHint item="base-hairline-card" />
+        <CliHint item="hairline-card" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-kpi-strip"
-        name="BaseKpiStrip"
+        name="KpiStrip"
         status="stable"
         description="Unified multi-column metric strip separated by 1px hairline dividers instead of nested cards."
-        code={`<BaseKpiStrip
+        code={`<KpiStrip
   items={[
     { label: "Components", value: 40 },
     { label: "Registry", value: 42, detail: "public/r/*.json" },
@@ -398,12 +398,12 @@ export function BaseShowcasesCraft() {
 />`}
         a11yNotes="Rendered as a semantic <dl> definition list with <dt> labels and <dd> tabular numeric values."
         propsTable={[
-          { name: "items", type: "BaseKpiItem[]", description: "Array of { label, value, detail?, tone? }." },
+          { name: "items", type: "KpiItem[]", description: "Array of { label, value, detail?, tone? }." },
           { name: "className", type: "string", description: "Optional container class overrides." }
         ]}
       >
         <div className="w-full max-w-2xl">
-          <BaseKpiStrip
+          <KpiStrip
             items={[
               { label: "Components", value: 40, detail: "Base UI primitives" },
               { label: "Registry", value: 42, detail: "public/r/*.json" },
@@ -412,7 +412,7 @@ export function BaseShowcasesCraft() {
             ]}
           />
         </div>
-        <CliHint item="base-kpi-strip" />
+        <CliHint item="kpi-strip" />
       </ComponentDoc>
     </>
   );

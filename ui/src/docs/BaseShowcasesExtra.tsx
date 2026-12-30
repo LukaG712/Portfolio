@@ -1,25 +1,25 @@
 import { useState } from "react";
 import {
-  BaseAlertDialog,
-  BaseButton,
-  BaseCombobox,
-  BaseCommandPalette,
-  BaseContextMenu,
-  BaseDataTable,
-  BaseDatePicker,
-  BaseDrawer,
-  BaseField,
-  BaseFieldset,
-  BaseForm,
-  BaseOtpField,
-  BasePreviewCard,
-  BaseProgress,
-  BaseRadioGroup,
-  BaseScrollArea,
-  BaseSlider,
-  BaseToggleGroup,
-  useBaseToast,
-  type BaseDataTableColumn
+  AlertDialog,
+  Button,
+  Combobox,
+  CommandPalette,
+  ContextMenu,
+  DataTable,
+  DatePicker,
+  Drawer,
+  Field,
+  Fieldset,
+  Form,
+  OtpField,
+  PreviewCard,
+  Progress,
+  RadioGroup,
+  ScrollArea,
+  Slider,
+  ToggleGroup,
+  useToast,
+  type DataTableColumn
 } from "../base-lib";
 import { ComponentDoc } from "./ComponentDoc";
 
@@ -52,15 +52,15 @@ interface PackageRow {
 }
 
 const TABLE_DATA: PackageRow[] = [
-  { name: "BaseDialog", engine: "@base-ui/react", license: "MIT", size: "3.1 KB" },
-  { name: "BaseCombobox", engine: "@base-ui/react", license: "MIT", size: "4.2 KB" },
-  { name: "BaseDataTable", engine: "@tanstack/react-table", license: "MIT", size: "11.8 KB" },
-  { name: "BaseCommandPalette", engine: "cmdk", license: "MIT", size: "5.4 KB" },
-  { name: "BaseOtpField", engine: "@base-ui/react", license: "MIT", size: "2.3 KB" },
-  { name: "BaseToast", engine: "@base-ui/react", license: "MIT", size: "2.8 KB" }
+  { name: "Dialog", engine: "@base-ui/react", license: "MIT", size: "3.1 KB" },
+  { name: "Combobox", engine: "@base-ui/react", license: "MIT", size: "4.2 KB" },
+  { name: "DataTable", engine: "@tanstack/react-table", license: "MIT", size: "11.8 KB" },
+  { name: "CommandPalette", engine: "cmdk", license: "MIT", size: "5.4 KB" },
+  { name: "OtpField", engine: "@base-ui/react", license: "MIT", size: "2.3 KB" },
+  { name: "Toast", engine: "@base-ui/react", license: "MIT", size: "2.8 KB" }
 ];
 
-const TABLE_COLUMNS: BaseDataTableColumn<PackageRow>[] = [
+const TABLE_COLUMNS: DataTableColumn<PackageRow>[] = [
   { accessorKey: "name", header: "Component" },
   { accessorKey: "engine", header: "Engine" },
   { accessorKey: "license", header: "License" },
@@ -68,7 +68,7 @@ const TABLE_COLUMNS: BaseDataTableColumn<PackageRow>[] = [
 ];
 
 export function BaseShowcasesExtra() {
-  const { toast } = useBaseToast();
+  const { toast } = useToast();
   const [alertStatus, setAlertStatus] = useState("Idle");
   const [contextAction, setContextAction] = useState("Right-click box");
   const [comboValue, setComboValue] = useState<string | null>("next");
@@ -86,11 +86,11 @@ export function BaseShowcasesExtra() {
     <>
       <ComponentDoc
         id="base-alertdialog"
-        name="BaseAlertDialog"
+        name="AlertDialog"
         status="BASE UI · TAILWIND"
         description="Confirmation modal built on @base-ui/react/alert-dialog that prevents accidental outside-click dismissal for destructive actions."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-alert-dialog.json
-<BaseAlertDialog
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/alert-dialog.json
+<AlertDialog
   trigger="Revoke Token"
   title="Revoke API Key?"
   description="Active CLI installs using this key will immediately fail."
@@ -105,7 +105,7 @@ export function BaseShowcasesExtra() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
-          <BaseAlertDialog
+          <AlertDialog
             trigger="Revoke Registry Token"
             title="Revoke Registry Token?"
             description="This immediately invalidates CI publishing tokens for @gosseye/ui-base."
@@ -116,18 +116,18 @@ export function BaseShowcasesExtra() {
             Status: <code className="text-foreground">{alertStatus}</code>
           </span>
         </div>
-        <CliHint item="base-alert-dialog" />
+        <CliHint item="alert-dialog" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-drawer"
-        name="BaseDrawer"
+        name="Drawer"
         status="BASE UI · TAILWIND"
         description="Swipeable slide-in sheet built on @base-ui/react/drawer supporting right-side panels and bottom mobile sheets."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-drawer.json
-<BaseDrawer trigger="Open Drawer" title="Token Inspector" side="right">
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/drawer.json
+<Drawer trigger="Open Drawer" title="Token Inspector" side="right">
   <p>Inspect live CSS variables.</p>
-</BaseDrawer>`}
+</Drawer>`}
         a11yNotes="Traps focus inside the drawer, restores focus on close, and supports swipe-to-dismiss and Escape."
         propsTable={[
           { name: "side", type: '"right" | "bottom"', defaultValue: '"right"', description: "Slide-in edge and swipe direction." },
@@ -136,7 +136,7 @@ export function BaseShowcasesExtra() {
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <BaseDrawer
+          <Drawer
             trigger="Open Right Drawer"
             title="Registry Inspector"
             description="28 components ready for CLI install."
@@ -145,8 +145,8 @@ export function BaseShowcasesExtra() {
             <p className="m-0 text-muted-foreground">
               Swipe right or press Escape to close this drawer.
             </p>
-          </BaseDrawer>
-          <BaseDrawer
+          </Drawer>
+          <Drawer
             trigger="Open Bottom Sheet"
             title="Mobile Actions"
             side="bottom"
@@ -154,27 +154,27 @@ export function BaseShowcasesExtra() {
             <p className="m-0 text-muted-foreground">
               Bottom sheet variant with swipe-down dismissal.
             </p>
-          </BaseDrawer>
+          </Drawer>
         </div>
-        <CliHint item="base-drawer" />
+        <CliHint item="drawer" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-contextmenu"
-        name="BaseContextMenu"
+        name="ContextMenu"
         status="BASE UI · TAILWIND"
         description="Right-click context menu built on @base-ui/react/context-menu with keyboard shortcuts and destructive items."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-context-menu.json
-<BaseContextMenu items={[{ id: "copy", label: "Copy JSON", shortcut: "⌘C" }]}>
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/context-menu.json
+<ContextMenu items={[{ id: "copy", label: "Copy JSON", shortcut: "⌘C" }]}>
   <div>Right-click anywhere here</div>
-</BaseContextMenu>`}
+</ContextMenu>`}
         a11yNotes="Opens at pointer coordinates on contextmenu event, navigates with arrow keys, and closes on Escape."
         propsTable={[
-          { name: "items", type: "BaseContextMenuItem[]", description: "Menu actions or separators." },
+          { name: "items", type: "ContextMenuItem[]", description: "Menu actions or separators." },
           { name: "children", type: "ReactNode", description: "Target surface area." }
         ]}
       >
-        <BaseContextMenu
+        <ContextMenu
           items={[
             {
               id: "copy-json",
@@ -200,19 +200,19 @@ export function BaseShowcasesExtra() {
           <div className="flex h-24 items-center justify-center rounded-md border border-dashed border-border-strong bg-surface px-4 font-mono text-xs text-muted-foreground">
             {contextAction}
           </div>
-        </BaseContextMenu>
-        <CliHint item="base-context-menu" />
+        </ContextMenu>
+        <CliHint item="context-menu" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-previewcard"
-        name="BasePreviewCard"
+        name="PreviewCard"
         status="BASE UI · TAILWIND"
         description="Hover/focus preview card built on @base-ui/react/preview-card for rich link or package previews."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-preview-card.json
-<BasePreviewCard trigger="@gosseye/ui-base">
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/preview-card.json
+<PreviewCard trigger="@gosseye/ui-base">
   <p>28 MIT-licensed Base UI + Tailwind v4 components.</p>
-</BasePreviewCard>`}
+</PreviewCard>`}
         a11yNotes="Opens on hover or focus with configurable delay and dismisses on Escape."
         propsTable={[
           { name: "trigger", type: "ReactNode", description: "Inline trigger text or link." },
@@ -221,7 +221,7 @@ export function BaseShowcasesExtra() {
       >
         <p className="m-0 text-sm text-muted-foreground">
           Hover or focus{" "}
-          <BasePreviewCard trigger="gosseye.dev/ui/r/registry.json">
+          <PreviewCard trigger="gosseye.dev/ui/r/registry.json">
             <div className="space-y-1">
               <div className="font-mono text-xs font-semibold text-foreground">
                 @gosseye/ui-base Registry
@@ -230,19 +230,19 @@ export function BaseShowcasesExtra() {
                 30 registry items: theme tokens, cn utility, and 28 standalone TSX components.
               </p>
             </div>
-          </BasePreviewCard>{" "}
+          </PreviewCard>{" "}
           to inspect the registry manifest summary.
         </p>
-        <CliHint item="base-preview-card" />
+        <CliHint item="preview-card" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-combobox"
-        name="BaseCombobox"
+        name="Combobox"
         status="BASE UI · TAILWIND"
         description="Searchable autocomplete combobox built on @base-ui/react/combobox with live filtering and keyboard selection."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-combobox.json
-<BaseCombobox
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/combobox.json
+<Combobox
   label="Target Framework"
   value={value}
   onValueChange={setValue}
@@ -250,13 +250,13 @@ export function BaseShowcasesExtra() {
 />`}
         a11yNotes="Implements WAI-ARIA Combobox with aria-activedescendant, arrow-key navigation, and live filtered listbox."
         propsTable={[
-          { name: "options", type: "BaseComboboxOption[]", description: "Searchable items." },
+          { name: "options", type: "ComboboxOption[]", description: "Searchable items." },
           { name: "value / defaultValue", type: "string | null", description: "Selected value." },
           { name: "onValueChange", type: "(value: string | null) => void", description: "Fires on selection." }
         ]}
       >
         <div className="flex flex-wrap items-end gap-4">
-          <BaseCombobox
+          <Combobox
             label="Target Framework"
             value={comboValue}
             onValueChange={setComboValue}
@@ -271,16 +271,16 @@ export function BaseShowcasesExtra() {
             Selected: <code className="text-foreground">{comboValue ?? "none"}</code>
           </span>
         </div>
-        <CliHint item="base-combobox" />
+        <CliHint item="combobox" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-field"
-        name="BaseField"
+        name="Field"
         status="BASE UI · TAILWIND"
         description="Accessible form field built on @base-ui/react/field with automatic label, description, and error wiring."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-field.json
-<BaseField
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/field.json
+<Field
   label="Registry Endpoint"
   required
   placeholder="https://gosseye.dev/ui/r"
@@ -294,7 +294,7 @@ export function BaseShowcasesExtra() {
         ]}
       >
         <div className="flex flex-col gap-4">
-          <BaseField
+          <Field
             label="Contact Email"
             type="email"
             required
@@ -309,16 +309,16 @@ export function BaseShowcasesExtra() {
             }
           />
         </div>
-        <CliHint item="base-field" />
+        <CliHint item="field" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-otpfield"
-        name="BaseOtpField"
+        name="OtpField"
         status="BASE UI · TAILWIND"
         description="One-time verification code input built on @base-ui/react/otp-field with paste support and auto-advance."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-otp-field.json
-<BaseOtpField label="Verification Code" length={6} value={otp} onValueChange={setOtp} />`}
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/otp-field.json
+<OtpField label="Verification Code" length={6} value={otp} onValueChange={setOtp} />`}
         a11yNotes="Supports arrow-key navigation across slots, Backspace step-back, and full-code paste."
         propsTable={[
           { name: "length", type: "number", defaultValue: "6", description: "Number of digit slots." },
@@ -327,7 +327,7 @@ export function BaseShowcasesExtra() {
         ]}
       >
         <div className="flex flex-wrap items-end gap-4">
-          <BaseOtpField
+          <OtpField
             label="2FA Verification Code"
             length={6}
             value={otp}
@@ -337,16 +337,16 @@ export function BaseShowcasesExtra() {
             Code: <code className="text-foreground">{otp || "------"}</code>
           </span>
         </div>
-        <CliHint item="base-otp-field" />
+        <CliHint item="otp-field" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-radiogroup"
-        name="BaseRadioGroup"
+        name="RadioGroup"
         status="BASE UI · TAILWIND"
         description="Accessible radio group built on @base-ui/react/radio-group & radio with helper descriptions."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-radio-group.json
-<BaseRadioGroup
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/radio-group.json
+<RadioGroup
   label="Distribution Model"
   value={tier}
   onValueChange={setTier}
@@ -354,11 +354,11 @@ export function BaseShowcasesExtra() {
 />`}
         a11yNotes="Uses role='radiogroup' with roving arrow-key navigation and Space selection."
         propsTable={[
-          { name: "options", type: "BaseRadioOption[]", description: "Radio choices." },
+          { name: "options", type: "RadioOption[]", description: "Radio choices." },
           { name: "value / defaultValue", type: "string", description: "Selected value." }
         ]}
       >
-        <BaseRadioGroup
+        <RadioGroup
           label="Distribution Model"
           value={tier}
           onValueChange={setTier}
@@ -375,16 +375,16 @@ export function BaseShowcasesExtra() {
             }
           ]}
         />
-        <CliHint item="base-radio-group" />
+        <CliHint item="radio-group" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-slider"
-        name="BaseSlider"
+        name="Slider"
         status="BASE UI · TAILWIND"
         description="Accessible range slider built on @base-ui/react/slider with keyboard stepping and formatted value display."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-slider.json
-<BaseSlider label="Backdrop Opacity" value={opacity} onValueChange={setOpacity} valueSuffix="%" />`}
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/slider.json
+<Slider label="Backdrop Opacity" value={opacity} onValueChange={setOpacity} valueSuffix="%" />`}
         a11yNotes="Renders role='slider' with aria-valuenow, aria-valuemin, aria-valuemax, and Arrow/PageUp/Home/End keys."
         propsTable={[
           { name: "value / defaultValue", type: "number", defaultValue: "50", description: "Slider value." },
@@ -392,7 +392,7 @@ export function BaseShowcasesExtra() {
           { name: "valueSuffix", type: "string", description: "Suffix appended to formatted value." }
         ]}
       >
-        <BaseSlider
+        <Slider
           label="Backdrop Opacity"
           value={opacity}
           onValueChange={setOpacity}
@@ -400,16 +400,16 @@ export function BaseShowcasesExtra() {
           max={100}
           valueSuffix="%"
         />
-        <CliHint item="base-slider" />
+        <CliHint item="slider" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-togglegroup"
-        name="BaseToggleGroup"
+        name="ToggleGroup"
         status="BASE UI · TAILWIND"
         description="Toolbar / segmented toggle buttons built on @base-ui/react/toggle-group supporting single or multi-select."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-toggle-group.json
-<BaseToggleGroup
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/toggle-group.json
+<ToggleGroup
   value={density}
   onValueChange={setDensity}
   options={[
@@ -419,11 +419,11 @@ export function BaseShowcasesExtra() {
 />`}
         a11yNotes="Uses roving tabindex across toggle buttons and sets aria-pressed on active items."
         propsTable={[
-          { name: "options", type: "BaseToggleOption[]", description: "Toggle choices." },
+          { name: "options", type: "ToggleOption[]", description: "Toggle choices." },
           { name: "multiple", type: "boolean", defaultValue: "false", description: "Allow multiple active toggles." }
         ]}
       >
-        <BaseToggleGroup
+        <ToggleGroup
           ariaLabel="Table density"
           value={density}
           onValueChange={setDensity}
@@ -433,16 +433,16 @@ export function BaseShowcasesExtra() {
             { value: "spacious", label: "Spacious" }
           ]}
         />
-        <CliHint item="base-toggle-group" />
+        <CliHint item="toggle-group" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-progress"
-        name="BaseProgress"
+        name="Progress"
         status="BASE UI · TAILWIND"
         description="Task completion progress bar built on @base-ui/react/progress supporting determinate and indeterminate states."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-progress.json
-<BaseProgress label="Registry Build" value={82} tone="success" />`}
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/progress.json
+<Progress label="Registry Build" value={82} tone="success" />`}
         a11yNotes="Uses role='progressbar' with aria-valuenow (omitted when indeterminate/null) and associated label."
         propsTable={[
           { name: "label", type: "string", description: "Progress label." },
@@ -451,28 +451,28 @@ export function BaseShowcasesExtra() {
         ]}
       >
         <div className="flex w-full max-w-md flex-col gap-3">
-          <BaseProgress label="Registry Build" value={82} tone="success" />
-          <BaseProgress label="Syncing CDN" value={null} tone="neutral" />
+          <Progress label="Registry Build" value={82} tone="success" />
+          <Progress label="Syncing CDN" value={null} tone="neutral" />
         </div>
-        <CliHint item="base-progress" />
+        <CliHint item="progress" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-scrollarea"
-        name="BaseScrollArea"
+        name="ScrollArea"
         status="BASE UI · TAILWIND"
         description="Custom-styled scrollable container built on @base-ui/react/scroll-area with monochrome scrollbar thumb."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-scroll-area.json
-<BaseScrollArea maxHeight={160}>
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/scroll-area.json
+<ScrollArea maxHeight={160}>
   {/* scrollable content */}
-</BaseScrollArea>`}
+</ScrollArea>`}
         a11yNotes="Preserves native keyboard and wheel scrolling while rendering a custom accessible scrollbar."
         propsTable={[
           { name: "maxHeight", type: "number | string", defaultValue: "220", description: "Maximum viewport height." },
           { name: "children", type: "ReactNode", description: "Scrollable content." }
         ]}
       >
-        <BaseScrollArea maxHeight={140} className="max-w-md">
+        <ScrollArea maxHeight={140} className="max-w-md">
           <div className="space-y-2 font-mono text-xs text-muted-foreground">
             {Array.from({ length: 10 }, (_, i) => (
               <div key={i} className="border-b border-border pb-1.5 last:border-0">
@@ -480,17 +480,17 @@ export function BaseShowcasesExtra() {
               </div>
             ))}
           </div>
-        </BaseScrollArea>
-        <CliHint item="base-scroll-area" />
+        </ScrollArea>
+        <CliHint item="scroll-area" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-toast"
-        name="BaseToast"
+        name="Toast"
         status="BASE UI · TAILWIND"
         description="Stacked notification toasts built on @base-ui/react/toast with tone borders and timed auto-dismiss."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-toast.json
-const { toast } = useBaseToast();
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/toast.json
+const { toast } = useToast();
 toast({ title: "Registry Built", description: "30 items ready.", tone: "success" });`}
         a11yNotes="Announces toasts in an accessible live region and supports keyboard dismissal."
         propsTable={[
@@ -499,7 +499,7 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
         ]}
       >
         <div className="flex flex-wrap gap-2.5">
-          <BaseButton
+          <Button
             variant="primary"
             size="sm"
             onClick={() =>
@@ -511,8 +511,8 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
             }
           >
             Trigger Success Toast
-          </BaseButton>
-          <BaseButton
+          </Button>
+          <Button
             variant="danger"
             size="sm"
             onClick={() =>
@@ -524,19 +524,19 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
             }
           >
             Trigger Danger Toast
-          </BaseButton>
+          </Button>
         </div>
-        <CliHint item="base-toast" />
+        <CliHint item="toast" />
       </ComponentDoc>
 
       {/* PRO ENGINES */}
       <ComponentDoc
         id="base-datepicker"
-        name="BaseDatePicker"
+        name="DatePicker"
         status="BASE UI · DAY PICKER"
         description="Calendar date picker combining @base-ui/react/popover and react-day-picker v10 (MIT) styled with --ui-* tokens."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-date-picker.json
-<BaseDatePicker label="Release Date" value={date} onValueChange={setDate} />`}
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/date-picker.json
+<DatePicker label="Release Date" value={date} onValueChange={setDate} />`}
         a11yNotes="Opens an accessible calendar grid inside a collision-aware popover with keyboard month/day navigation."
         propsTable={[
           { name: "value / defaultValue", type: "Date | undefined", description: "Selected Date object." },
@@ -545,7 +545,7 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
         ]}
       >
         <div className="flex flex-wrap items-end gap-4">
-          <BaseDatePicker
+          <DatePicker
             label="Release Date"
             value={releaseDate}
             onValueChange={setReleaseDate}
@@ -557,81 +557,81 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
             </code>
           </span>
         </div>
-        <CliHint item="base-date-picker" />
+        <CliHint item="date-picker" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-form"
-        name="BaseForm"
+        name="Form"
         status="BASE UI · TAILWIND"
         description="Form and Fieldset wrapper built on @base-ui/react/form & fieldset for server/client error mapping and semantic grouping."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-form.json
-<BaseForm onSubmit={handleSubmit}>
-  <BaseFieldset legend="Package Metadata">
-    <BaseField label="Package Name" required />
-  </BaseFieldset>
-  <BaseButton type="submit">Publish</BaseButton>
-</BaseForm>`}
-        a11yNotes="Groups related controls under <fieldset> + <legend> and coordinates validation errors across BaseField children."
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/form.json
+<Form onSubmit={handleSubmit}>
+  <Fieldset legend="Package Metadata">
+    <Field label="Package Name" required />
+  </Fieldset>
+  <Button type="submit">Publish</Button>
+</Form>`}
+        a11yNotes="Groups related controls under <fieldset> + <legend> and coordinates validation errors across Field children."
         propsTable={[
           { name: "errors", type: "Record<string, string | string[]>", description: "Field-keyed validation errors." },
           { name: "onSubmit", type: "(event) => void", description: "Form submit handler." },
-          { name: "legend", type: "string", description: "BaseFieldset legend heading." }
+          { name: "legend", type: "string", description: "Fieldset legend heading." }
         ]}
       >
-        <BaseForm
+        <Form
           onSubmit={(e) => {
             e.preventDefault();
             setFormStatus("Submitted");
           }}
         >
-          <BaseFieldset
+          <Fieldset
             legend="Registry Package"
             description="Metadata included in public/r/*.json."
           >
-            <BaseField
+            <Field
               label="Author Handle"
               defaultValue="@LukaG712"
               required
             />
-          </BaseFieldset>
+          </Fieldset>
           <div className="flex items-center gap-3">
-            <BaseButton type="submit" size="sm">
+            <Button type="submit" size="sm">
               Validate &amp; Submit
-            </BaseButton>
+            </Button>
             <span className="font-mono text-xs text-muted-foreground">
               Status: <code className="text-foreground">{formStatus}</code>
             </span>
           </div>
-        </BaseForm>
-        <CliHint item="base-form" />
+        </Form>
+        <CliHint item="form" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-datatable"
-        name="BaseDataTable"
+        name="DataTable"
         status="PRO ENGINE · TANSTACK"
         description="Sortable, globally filterable, paginated data table powered by @tanstack/react-table (MIT) and styled with Tailwind v4 tokens."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-data-table.json
-<BaseDataTable columns={columns} data={rows} pageSize={4} />`}
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/data-table.json
+<DataTable columns={columns} data={rows} pageSize={4} />`}
         a11yNotes="Uses semantic <table> markup, keyboard-focusable sort buttons, and accessible pagination controls."
         propsTable={[
-          { name: "columns", type: "BaseDataTableColumn<TData>[]", description: "TanStack column definitions." },
+          { name: "columns", type: "DataTableColumn<TData>[]", description: "TanStack column definitions." },
           { name: "data", type: "TData[]", description: "Table row records." },
           { name: "pageSize", type: "number", defaultValue: "5", description: "Rows per page." }
         ]}
       >
-        <BaseDataTable columns={TABLE_COLUMNS} data={TABLE_DATA} pageSize={4} />
-        <CliHint item="base-data-table" />
+        <DataTable columns={TABLE_COLUMNS} data={TABLE_DATA} pageSize={4} />
+        <CliHint item="data-table" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-commandpalette"
-        name="BaseCommandPalette"
+        name="CommandPalette"
         status="PRO ENGINE · CMDK"
         description="Keyboard-first command palette powered by cmdk (MIT) with grouped actions, fuzzy filtering, and ⌘K / Ctrl+K shortcut."
-        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/base-command-palette.json
-<BaseCommandPalette
+        code={`// npx shadcn@latest add https://gosseye.dev/ui/r/command-palette.json
+<CommandPalette
   open={open}
   onOpenChange={setOpen}
   items={[{ id: "theme", label: "Toggle Theme", shortcut: "⌘T", onSelect: toggle }]}
@@ -639,19 +639,19 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
         a11yNotes="Supports ArrowUp/ArrowDown navigation, Enter execution, Escape dismissal, and global ⌘K / Ctrl+K toggle."
         propsTable={[
           { name: "open / onOpenChange", type: "boolean / fn", description: "Controlled open state." },
-          { name: "items", type: "BaseCommandItem[]", description: "Grouped command actions." },
+          { name: "items", type: "CommandItem[]", description: "Grouped command actions." },
           { name: "enableShortcut", type: "boolean", defaultValue: "true", description: "Bind ⌘K / Ctrl+K shortcut." }
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
-          <BaseButton variant="secondary" onClick={() => setCmdOpen(true)}>
+          <Button variant="secondary" onClick={() => setCmdOpen(true)}>
             Open Command Palette (⌘K)
-          </BaseButton>
+          </Button>
           <span className="font-mono text-xs text-muted-foreground">
             Last command: <code className="text-foreground">{cmdResult}</code>
           </span>
         </div>
-        <BaseCommandPalette
+        <CommandPalette
           open={cmdOpen}
           onOpenChange={setCmdOpen}
           items={[
@@ -671,13 +671,13 @@ toast({ title: "Registry Built", description: "30 items ready.", tone: "success"
             },
             {
               id: "open-table",
-              label: "Jump to BaseDataTable",
+              label: "Jump to DataTable",
               group: "Navigation",
-              onSelect: () => setCmdResult("Jumped to BaseDataTable")
+              onSelect: () => setCmdResult("Jumped to DataTable")
             }
           ]}
         />
-        <CliHint item="base-command-palette" />
+        <CliHint item="command-palette" />
       </ComponentDoc>
     </>
   );

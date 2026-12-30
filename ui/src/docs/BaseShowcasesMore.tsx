@@ -1,20 +1,20 @@
 import { useState } from "react";
 import { Command, Cpu, FileCode2, FolderGit2, Terminal } from "lucide-react";
 import {
-  BaseApprovalGate,
-  BaseButton,
-  BaseChatMessage,
-  BaseCitationPill,
-  BaseCodeDiff,
-  BaseCopyButton,
-  BaseDock,
-  BaseExpandableRow,
-  BaseSparkline,
-  BaseStatusStepper,
-  BaseStreamingText,
-  BaseTextScramble,
-  BaseTiltCard,
-  BaseTimeline
+  ApprovalGate,
+  Button,
+  ChatMessage,
+  CitationPill,
+  CodeDiff,
+  CopyButton,
+  Dock,
+  ExpandableRow,
+  Sparkline,
+  StatusStepper,
+  StreamingText,
+  TextScramble,
+  TiltCard,
+  Timeline
 } from "../base-lib";
 import { ComponentDoc } from "./ComponentDoc";
 
@@ -49,10 +49,10 @@ export function BaseShowcasesMore() {
     <>
       <ComponentDoc
         id="base-streaming-text"
-        name="BaseStreamingText"
+        name="StreamingText"
         status="stable"
         description="Progressive token-reveal text renderer with an architectural block cursor while streaming and automatic reduced-motion bypass."
-        code={`<BaseStreamingText
+        code={`<StreamingText
   text="Compiled 54 registry items with zero type errors."
   isStreaming={isStreaming}
 />`}
@@ -66,37 +66,37 @@ export function BaseShowcasesMore() {
       >
         <div className="flex w-full max-w-xl flex-col gap-3">
           <div className="rounded-md border border-border bg-surface p-3.5">
-            <BaseStreamingText
+            <StreamingText
               text="Registry verification complete: 52 Base UI components compiled, strict TypeScript passed, and all Vitest assertions are green."
               isStreaming={isStreaming}
             />
           </div>
           <div>
-            <BaseButton
+            <Button
               size="sm"
               variant="secondary"
               onClick={() => setIsStreaming((v) => !v)}
             >
               {isStreaming ? "Finish Stream" : "Replay Stream"}
-            </BaseButton>
+            </Button>
           </div>
         </div>
-        <CliHint item="base-streaming-text" />
+        <CliHint item="streaming-text" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-chat-message"
-        name="BaseChatMessage"
+        name="ChatMessage"
         status="stable"
         description="Monochrome conversation turn container with role header, timestamp, attachment chips, and right-aligned action slot."
-        code={`<BaseChatMessage
+        code={`<ChatMessage
   role="assistant"
   author="AGENT"
   timestamp="12:41"
   attachments={["tokens.css", "base-theme.css"]}
 >
   Updated all 52 components to share --ui-* tokens.
-</BaseChatMessage>`}
+</ChatMessage>`}
         a11yNotes="Uses semantic <article>, <header>, and <time> landmarks with descriptive aria-label."
         propsTable={[
           { name: "role", type: '"user" | "assistant" | "system"', description: "Turn speaker role." },
@@ -106,28 +106,28 @@ export function BaseShowcasesMore() {
         ]}
       >
         <div className="flex w-full max-w-xl flex-col gap-2.5">
-          <BaseChatMessage role="user" timestamp="12:40">
+          <ChatMessage role="user" timestamp="12:40">
             Audit contrast tokens and add inline citation support.
-          </BaseChatMessage>
-          <BaseChatMessage
+          </ChatMessage>
+          <ChatMessage
             role="assistant"
             author="GOSSEYE-AGENT"
             timestamp="12:41"
-            attachments={["BaseCitationPill.tsx", "base-theme.css"]}
-            actions={<BaseCopyButton value="BaseCitationPill.tsx" iconOnly />}
+            attachments={["CitationPill.tsx", "base-theme.css"]}
+            actions={<CopyButton value="CitationPill.tsx" iconOnly />}
           >
-            Added <code>BaseCitationPill</code> backed by Base UI Popover and verified WCAG contrast.
-          </BaseChatMessage>
+            Added <code>CitationPill</code> backed by Base UI Popover and verified WCAG contrast.
+          </ChatMessage>
         </div>
-        <CliHint item="base-chat-message" />
+        <CliHint item="chat-message" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-citation-pill"
-        name="BaseCitationPill"
+        name="CitationPill"
         status="stable"
         description="Inline monospace [n] citation trigger built on @base-ui/react/popover that opens a hairline source preview card."
-        code={`<BaseCitationPill
+        code={`<CitationPill
   index={1}
   title="Base UI Popover Primitives"
   source="base-ui.com"
@@ -144,7 +144,7 @@ export function BaseShowcasesMore() {
       >
         <p className="max-w-xl text-sm leading-relaxed text-foreground">
           All overlay primitives are built directly on unstyled Base UI components{" "}
-          <BaseCitationPill
+          <CitationPill
             index={1}
             title="Base UI React Primitives"
             source="base-ui.com"
@@ -152,22 +152,22 @@ export function BaseShowcasesMore() {
             href="https://base-ui.com"
           />{" "}
           and mapped to monochrome CSS custom properties{" "}
-          <BaseCitationPill
+          <CitationPill
             index={2}
             title="Tailwind v4 @theme inline"
             source="gosseye.dev/ui"
             excerpt="Semantic --ui-* design tokens shared across Core and Base UI libraries."
           />.
         </p>
-        <CliHint item="base-citation-pill" />
+        <CliHint item="citation-pill" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-approval-gate"
-        name="BaseApprovalGate"
+        name="ApprovalGate"
         status="stable"
         description="Human-in-the-loop tool execution gate with risk level indicator, command details, and Approve / Deny controls."
-        code={`<BaseApprovalGate
+        code={`<ApprovalGate
   action="push_production_registry"
   risk="high"
   description="Publishes 54 registry manifests to public/r/."
@@ -185,7 +185,7 @@ export function BaseShowcasesMore() {
         ]}
       >
         <div className="flex w-full max-w-xl flex-col gap-2.5">
-          <BaseApprovalGate
+          <ApprovalGate
             action="deploy_production_bundle"
             risk="high"
             description="Promotes the verified build to production edge nodes."
@@ -196,21 +196,21 @@ export function BaseShowcasesMore() {
           />
           {gateStatus !== "pending" && (
             <div>
-              <BaseButton size="sm" variant="secondary" onClick={() => setGateStatus("pending")}>
+              <Button size="sm" variant="secondary" onClick={() => setGateStatus("pending")}>
                 Reset Gate
-              </BaseButton>
+              </Button>
             </div>
           )}
         </div>
-        <CliHint item="base-approval-gate" />
+        <CliHint item="approval-gate" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-text-scramble"
-        name="BaseTextScramble"
+        name="TextScramble"
         status="stable"
         description="Monospace ASCII glyph-scramble reveal on mount or hover, locking characters left-to-right."
-        code={`<BaseTextScramble text="SYSTEMS ARCHITECT" trigger="hover" />`}
+        code={`<TextScramble text="SYSTEMS ARCHITECT" trigger="hover" />`}
         a11yNotes="Renders static text immediately when prefers-reduced-motion is enabled."
         propsTable={[
           { name: "text", type: "string", description: "Final resolved text." },
@@ -220,23 +220,23 @@ export function BaseShowcasesMore() {
       >
         <div className="flex flex-wrap items-center gap-6">
           <div className="rounded-sm border border-border bg-surface px-3 py-2 text-sm text-foreground">
-            <BaseTextScramble text="HOVER TO DECODE" trigger="hover" />
+            <TextScramble text="HOVER TO DECODE" trigger="hover" />
           </div>
           <div className="text-xs font-mono text-muted-foreground">
             Hover or focus the label to re-scramble.
           </div>
         </div>
-        <CliHint item="base-text-scramble" />
+        <CliHint item="text-scramble" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-tilt-card"
-        name="BaseTiltCard"
+        name="TiltCard"
         status="stable"
         description="Subtle 3D perspective tilt container on pointer movement with restrained hairline border emphasis."
-        code={`<BaseTiltCard maxTiltDeg={5}>
+        code={`<TiltCard maxTiltDeg={5}>
   <div className="font-mono text-xs">SPEC // 01</div>
-</BaseTiltCard>`}
+</TiltCard>`}
         a11yNotes="Disables pointer perspective transform when prefers-reduced-motion is requested."
         propsTable={[
           { name: "maxTiltDeg", type: "number", defaultValue: "6", description: "Maximum tilt angle in degrees." },
@@ -244,37 +244,37 @@ export function BaseShowcasesMore() {
         ]}
       >
         <div className="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
-          <BaseTiltCard maxTiltDeg={5}>
+          <TiltCard maxTiltDeg={5}>
             <div className="font-mono text-[10px] uppercase tracking-wider text-dim-foreground">
               EDGE NODE
             </div>
             <div className="mt-1 text-sm font-semibold text-foreground">iad1 · Primary</div>
             <p className="mt-1 text-xs text-muted-foreground">Move pointer across card.</p>
-          </BaseTiltCard>
-          <BaseTiltCard maxTiltDeg={5}>
+          </TiltCard>
+          <TiltCard maxTiltDeg={5}>
             <div className="font-mono text-[10px] uppercase tracking-wider text-dim-foreground">
               REGISTRY
             </div>
             <div className="mt-1 text-sm font-semibold text-foreground">54 Manifests</div>
             <p className="mt-1 text-xs text-muted-foreground">Zero runtime overhead.</p>
-          </BaseTiltCard>
+          </TiltCard>
         </div>
-        <CliHint item="base-tilt-card" />
+        <CliHint item="tilt-card" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-expandable-row"
-        name="BaseExpandableRow"
+        name="ExpandableRow"
         status="stable"
         description="Accordion-like expandable inspection row built on @base-ui/react/collapsible with status indicator and metadata."
-        code={`<BaseExpandableRow
+        code={`<ExpandableRow
   title="src/base-lib/index.ts"
   subtitle="52 exports"
   meta="2.1 kB"
   status="success"
 >
   All component entry points verified.
-</BaseExpandableRow>`}
+</ExpandableRow>`}
         a11yNotes="Uses @base-ui/react/collapsible for full keyboard toggle and aria-expanded state."
         propsTable={[
           { name: "title / subtitle", type: "string", description: "Primary and secondary row labels." },
@@ -283,7 +283,7 @@ export function BaseShowcasesMore() {
         ]}
       >
         <div className="flex w-full max-w-xl flex-col gap-2">
-          <BaseExpandableRow
+          <ExpandableRow
             title="build-registry.mjs"
             subtitle="public/r/registry.json"
             meta="54 items"
@@ -291,25 +291,25 @@ export function BaseShowcasesMore() {
             defaultOpen
           >
             Rewrites relative ../cn imports to @/lib/utils and emits standalone JSON manifests.
-          </BaseExpandableRow>
-          <BaseExpandableRow
+          </ExpandableRow>
+          <ExpandableRow
             title="vitest.config.ts"
             subtitle="jsdom environment"
             meta="63 tests"
             status="default"
           >
             Runs component interaction and accessibility assertions across Core and Base UI.
-          </BaseExpandableRow>
+          </ExpandableRow>
         </div>
-        <CliHint item="base-expandable-row" />
+        <CliHint item="expandable-row" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-dock"
-        name="BaseDock"
+        name="Dock"
         status="stable"
         description="Horizontal command dock with pointer proximity magnification and keyboard-accessible tooltips."
-        code={`<BaseDock
+        code={`<Dock
   items={[
     { id: "terminal", label: "Terminal", icon: <Terminal className="h-4 w-4" />, active: true },
     { id: "files", label: "Files", icon: <FileCode2 className="h-4 w-4" /> }
@@ -317,12 +317,12 @@ export function BaseShowcasesMore() {
 />`}
         a11yNotes="Every dock item is a native <button> with aria-label, aria-pressed, and reduced-motion scale bypass."
         propsTable={[
-          { name: "items", type: "BaseDockItem[]", description: "Dock actions with id, label, icon, active, onSelect." },
+          { name: "items", type: "DockItem[]", description: "Dock actions with id, label, icon, active, onSelect." },
           { name: "ariaLabel", type: "string", defaultValue: '"Command dock"', description: "Navigation landmark label." }
         ]}
       >
         <div className="pt-4">
-          <BaseDock
+          <Dock
             items={[
               {
                 id: "terminal",
@@ -362,15 +362,15 @@ export function BaseShowcasesMore() {
             ]}
           />
         </div>
-        <CliHint item="base-dock" />
+        <CliHint item="dock" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-timeline"
-        name="BaseTimeline"
+        name="Timeline"
         status="stable"
         description="Vertical 1px-railed activity timeline with square status markers and monospace timestamps."
-        code={`<BaseTimeline
+        code={`<Timeline
   items={[
     { id: "1", title: "Registry built", timestamp: "12:01:04", status: "completed" },
     { id: "2", title: "Typecheck running", timestamp: "12:01:09", status: "active" }
@@ -378,11 +378,11 @@ export function BaseShowcasesMore() {
 />`}
         a11yNotes="Uses semantic ordered list <ol> with <time> elements for chronological steps."
         propsTable={[
-          { name: "items", type: "BaseTimelineItem[]", description: "Chronological events with status and optional description." }
+          { name: "items", type: "TimelineItem[]", description: "Chronological events with status and optional description." }
         ]}
       >
         <div className="w-full max-w-md">
-          <BaseTimeline
+          <Timeline
             items={[
               {
                 id: "1",
@@ -407,15 +407,15 @@ export function BaseShowcasesMore() {
             ]}
           />
         </div>
-        <CliHint item="base-timeline" />
+        <CliHint item="timeline" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-sparkline"
-        name="BaseSparkline"
+        name="Sparkline"
         status="stable"
         description="Zero-dependency SVG sparkline with interactive pointer scrubbing and live monospace value readout."
-        code={`<BaseSparkline
+        code={`<Sparkline
   data={[18, 22, 19, 27, 24, 31, 29, 36]}
   tone="success"
   label="Requests per second"
@@ -428,58 +428,58 @@ export function BaseShowcasesMore() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-6">
-          <BaseSparkline
+          <Sparkline
             data={[14, 19, 17, 24, 21, 29, 27, 34, 31, 42]}
             tone="success"
             label="Throughput trend"
           />
-          <BaseSparkline
+          <Sparkline
             data={[44, 39, 41, 35, 29, 31, 24, 19]}
             tone="danger"
             label="Error rate trend"
           />
         </div>
-        <CliHint item="base-sparkline" />
+        <CliHint item="sparkline" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-code-diff"
-        name="BaseCodeDiff"
+        name="CodeDiff"
         status="stable"
         description="Monospace unified code diff viewer with line-number gutters, +/- counters, and semantic addition/deletion tinting."
-        code={`<BaseCodeDiff
+        code={`<CodeDiff
   filename="src/base-lib/index.ts"
   lines={[
-    { type: "context", oldLine: 10, newLine: 10, content: 'export { BaseButton } from "./components/BaseButton";' },
-    { type: "add", newLine: 11, content: 'export { BaseSparkline } from "./components/BaseSparkline";' }
+    { type: "context", oldLine: 10, newLine: 10, content: 'export { Button } from "./components/Button";' },
+    { type: "add", newLine: 11, content: 'export { Sparkline } from "./components/Sparkline";' }
   ]}
 />`}
         a11yNotes="High-contrast monospace lines with explicit +/- gutter markers so color is never the sole indicator."
         propsTable={[
           { name: "filename", type: "string", description: "Optional header file path." },
-          { name: "lines", type: "BaseDiffLine[]", description: "Diff lines with type, content, oldLine, and newLine." }
+          { name: "lines", type: "DiffLine[]", description: "Diff lines with type, content, oldLine, and newLine." }
         ]}
       >
         <div className="w-full max-w-xl">
-          <BaseCodeDiff
+          <CodeDiff
             filename="src/base-lib/index.ts"
             lines={[
-              { type: "context", oldLine: 178, newLine: 178, content: 'export { BaseKpiStrip } from "./components/BaseKpiStrip";' },
+              { type: "context", oldLine: 178, newLine: 178, content: 'export { KpiStrip } from "./components/KpiStrip";' },
               { type: "remove", oldLine: 179, content: "// TODO: add streaming primitives" },
-              { type: "add", newLine: 179, content: 'export { BaseStreamingText } from "./components/BaseStreamingText";' },
-              { type: "add", newLine: 180, content: 'export { BaseCodeDiff } from "./components/BaseCodeDiff";' }
+              { type: "add", newLine: 179, content: 'export { StreamingText } from "./components/StreamingText";' },
+              { type: "add", newLine: 180, content: 'export { CodeDiff } from "./components/CodeDiff";' }
             ]}
           />
         </div>
-        <CliHint item="base-code-diff" />
+        <CliHint item="code-diff" />
       </ComponentDoc>
 
       <ComponentDoc
         id="base-status-stepper"
-        name="BaseStatusStepper"
+        name="StatusStepper"
         status="stable"
         description="Multi-step pipeline progress strip with zero-padded step numbers, status tones, and optional interactive step selection."
-        code={`<BaseStatusStepper
+        code={`<StatusStepper
   activeIndex={stepIdx}
   onStepSelect={setStepIdx}
   steps={[
@@ -489,13 +489,13 @@ export function BaseShowcasesMore() {
 />`}
         a11yNotes="Uses semantic <ol> with aria-current='step' on the active step."
         propsTable={[
-          { name: "steps", type: "BaseStepperItem[]", description: "Ordered step definitions." },
+          { name: "steps", type: "StepperItem[]", description: "Ordered step definitions." },
           { name: "activeIndex", type: "number", description: "Active step index." },
           { name: "onStepSelect", type: "(index: number) => void", description: "Optional click handler making steps interactive." }
         ]}
       >
         <div className="w-full max-w-2xl">
-          <BaseStatusStepper
+          <StatusStepper
             activeIndex={stepIdx}
             onStepSelect={setStepIdx}
             steps={[
@@ -506,7 +506,7 @@ export function BaseShowcasesMore() {
             ]}
           />
         </div>
-        <CliHint item="base-status-stepper" />
+        <CliHint item="status-stepper" />
       </ComponentDoc>
     </>
   );

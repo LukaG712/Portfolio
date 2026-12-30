@@ -31,6 +31,11 @@ function detectDependencies(source) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
+for (const existing of fs.readdirSync(outDir)) {
+  if (existing.endsWith(".json")) {
+    fs.unlinkSync(path.join(outDir, existing));
+  }
+}
 
 // 1. Emit utils.json from src/base-lib/cn.ts
 const cnSource = fs.readFileSync(path.join(baseLibDir, "cn.ts"), "utf8");

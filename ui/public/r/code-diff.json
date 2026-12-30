@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-diff",
+  "type": "registry:ui",
+  "title": "CodeDiff",
+  "description": "CodeDiff component powered by Base UI and Tailwind CSS.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://gosseye.dev/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/gosseye/CodeDiff.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/lib/utils\";\n\nexport interface DiffLine {\n  type: 'context' | 'add' | 'remove';\n  content: string;\n  oldLine?: number;\n  newLine?: number;\n}\n\nexport interface CodeDiffProps {\n  filename?: string;\n  lines: readonly DiffLine[];\n  className?: string;\n}\n\nexport function CodeDiff({ filename, lines, className }: CodeDiffProps) {\n  const additions = lines.filter((l) => l.type === 'add').length;\n  const deletions = lines.filter((l) => l.type === 'remove').length;\n\n  return (\n    <div className={cn('border border-border bg-surface rounded-md overflow-hidden', className)}>\n      {filename && (\n        <div className=\"flex items-center justify-between gap-3 border-b border-border bg-surface-elevated/60 px-3 py-2\">\n          <span className=\"font-mono text-xs text-foreground truncate\">{filename}</span>\n          <div className=\"flex items-center gap-2 font-mono text-[11px] tabular-nums shrink-0\">\n            <span className=\"text-success\">+{additions}</span>\n            <span className=\"text-danger\">-{deletions}</span>\n          </div>\n        </div>\n      )}\n\n      <div className=\"overflow-x-auto font-mono text-xs leading-6\">\n        {lines.map((line, idx) => {\n          const marker = line.type === 'add' ? '+' : line.type === 'remove' ? '-' : ' ';\n          return (\n            <div\n              key={`${idx}-${line.type}`}\n              className={cn(\n                'grid grid-cols-[2.5rem_2.5rem_1.25rem_1fr] px-2',\n                line.type === 'add' && 'bg-success/10 text-success',\n                line.type === 'remove' && 'bg-danger/10 text-danger',\n                line.type === 'context' && 'text-muted-foreground'\n              )}\n            >\n              <span className=\"select-none pr-2 text-right text-[10px] text-dim-foreground tabular-nums\">\n                {line.oldLine ?? ''}\n              </span>\n              <span className=\"select-none pr-2 text-right text-[10px] text-dim-foreground tabular-nums\">\n                {line.newLine ?? ''}\n              </span>\n              <span className=\"select-none text-center\">{marker}</span>\n              <span className=\"whitespace-pre pr-3\">{line.content}</span>\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

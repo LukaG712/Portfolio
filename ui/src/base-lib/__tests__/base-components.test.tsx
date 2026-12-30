@@ -4,88 +4,88 @@ import { describe, expect, it, vi } from "vitest";
 import App from "../../App";
 import { BaseAgentWorkbench } from "../../docs/BaseAgentWorkbench";
 import {
-  BaseAccordion,
-  BaseAlertDialog,
-  BaseApprovalGate,
-  BaseButton,
-  BaseChatMessage,
-  BaseCheckbox,
-  BaseCitationPill,
-  BaseCodeDiff,
-  BaseCollapsible,
-  BaseCombobox,
-  BaseCommandPalette,
-  BaseContextMenu,
-  BaseCopyButton,
-  BaseDataTable,
-  BaseDatePicker,
-  BaseDialog,
-  BaseDock,
-  BaseDrawer,
-  BaseExpandableRow,
-  BaseField,
-  BaseFieldset,
-  BaseForm,
-  BaseHairlineCard,
-  BaseHoldButton,
-  BaseKpiStrip,
-  BaseMagneticButton,
-  BaseMenu,
-  BaseMeter,
-  BaseNumberField,
-  BaseNumberFlow,
-  BaseOtpField,
-  BasePopover,
-  BasePreviewCard,
-  BaseProgress,
-  BasePromptInput,
-  BaseRadioGroup,
-  BaseReasoningBlock,
-  BaseScrollArea,
-  BaseSegmentedSwitch,
-  BaseSelect,
-  BaseSlider,
-  BaseSparkline,
-  BaseStatusStepper,
-  BaseStreamingText,
-  BaseSwitch,
-  BaseTabs,
-  BaseTextScramble,
-  BaseTiltCard,
-  BaseTimeline,
-  BaseToastProvider,
-  BaseToggleGroup,
-  BaseToolCallCard,
-  BaseTooltip,
-  BaseTooltipProvider,
-  useBaseToast
+  Accordion,
+  AlertDialog,
+  ApprovalGate,
+  Button,
+  ChatMessage,
+  Checkbox,
+  CitationPill,
+  CodeDiff,
+  Collapsible,
+  Combobox,
+  CommandPalette,
+  ContextMenu,
+  CopyButton,
+  DataTable,
+  DatePicker,
+  Dialog,
+  Dock,
+  Drawer,
+  ExpandableRow,
+  Field,
+  Fieldset,
+  Form,
+  HairlineCard,
+  HoldButton,
+  KpiStrip,
+  MagneticButton,
+  Menu,
+  Meter,
+  NumberField,
+  NumberFlow,
+  OtpField,
+  Popover,
+  PreviewCard,
+  Progress,
+  PromptInput,
+  RadioGroup,
+  ReasoningBlock,
+  ScrollArea,
+  SegmentedSwitch,
+  Select,
+  Slider,
+  Sparkline,
+  StatusStepper,
+  StreamingText,
+  Switch,
+  Tabs,
+  TextScramble,
+  TiltCard,
+  Timeline,
+  ToastProvider,
+  ToggleGroup,
+  ToolCallCard,
+  Tooltip,
+  TooltipProvider,
+  useToast
 } from "../index";
 
 describe("@gosseye/ui-base components", () => {
-  it("BaseButton handles clicks and loading state", async () => {
+  it("Button handles clicks and loading state", async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
 
-    const { rerender } = render(<BaseButton onClick={onClick}>Save</BaseButton>);
+    const { rerender } = render(<Button onClick={onClick}>Save</Button>);
     await user.click(screen.getByRole("button", { name: "Save" }));
     expect(onClick).toHaveBeenCalledTimes(1);
 
     rerender(
-      <BaseButton loading onClick={onClick}>
+      <Button loading onClick={onClick}>
         Save
-      </BaseButton>
+      </Button>
     );
     const btn = screen.getByRole("button", { name: "Save" });
     expect(btn).toBeDisabled();
     expect(btn).toHaveAttribute("aria-busy", "true");
   });
 
-  it("BaseDialog opens from trigger and closes via close button", async () => {
+  it("Dialog opens from trigger and closes via close button", async () => {
     const user = userEvent.setup();
     render(
-      <BaseDialog trigger="Open Modal" title="Confirm Publish" description="Ready to ship.">
+      <Dialog trigger="Open Modal" title="Confirm Publish" description="Ready to ship.">
         <p>Modal body content</p>
-      </BaseDialog>
+      </Dialog>
     );
 
     await user.click(screen.getByRole("button", { name: "Open Modal" }));
@@ -96,35 +96,35 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("BasePopover opens and displays content", async () => {
+  it("Popover opens and displays content", async () => {
     const user = userEvent.setup();
     render(
-      <BasePopover trigger="Info" title="Details">
+      <Popover trigger="Info" title="Details">
         <span>Popover body</span>
-      </BasePopover>
+      </Popover>
     );
 
     await user.click(screen.getByRole("button", { name: "Info" }));
     expect(screen.getByText("Popover body")).toBeInTheDocument();
   });
 
-  it("BaseTooltip renders trigger inside BaseTooltipProvider", () => {
+  it("Tooltip renders trigger inside TooltipProvider", () => {
     render(
-      <BaseTooltipProvider>
-        <BaseTooltip content="Helpful tip">
+      <TooltipProvider>
+        <Tooltip content="Helpful tip">
           <button type="button">Hover target</button>
-        </BaseTooltip>
-      </BaseTooltipProvider>
+        </Tooltip>
+      </TooltipProvider>
     );
     expect(screen.getByRole("button", { name: "Hover target" })).toBeInTheDocument();
   });
 
-  it("BaseSelect opens and selects an option", async () => {
+  it("Select opens and selects an option", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
 
     render(
-      <BaseSelect
+      <Select
         label="Engine"
         defaultValue="base"
         onValueChange={onValueChange}
@@ -142,12 +142,12 @@ describe("@gosseye/ui-base components", () => {
     expect(onValueChange).toHaveBeenCalledWith("aria");
   });
 
-  it("BaseMenu opens and invokes item onSelect", async () => {
+  it("Menu opens and invokes item onSelect", async () => {
     const user = userEvent.setup();
     const onCopy = vi.fn();
 
     render(
-      <BaseMenu
+      <Menu
         trigger="Menu"
         items={[
           { id: "copy", label: "Copy URL", onSelect: onCopy },
@@ -164,10 +164,10 @@ describe("@gosseye/ui-base components", () => {
     expect(onCopy).toHaveBeenCalledTimes(1);
   });
 
-  it("BaseTabs switches active panel", async () => {
+  it("Tabs switches active panel", async () => {
     const user = userEvent.setup();
     render(
-      <BaseTabs
+      <Tabs
         defaultValue="one"
         items={[
           { value: "one", label: "Tab One", content: <div>Panel One</div> },
@@ -181,18 +181,18 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.getByText("Panel Two")).toBeVisible();
   });
 
-  it("BaseAccordion and BaseCollapsible toggle disclosure panels", async () => {
+  it("Accordion and Collapsible toggle disclosure panels", async () => {
     const user = userEvent.setup();
     render(
       <>
-        <BaseAccordion
+        <Accordion
           items={[
             { value: "a", title: "Section A", content: <span>Body A</span> }
           ]}
         />
-        <BaseCollapsible triggerLabel="More Info">
+        <Collapsible triggerLabel="More Info">
           <span>Hidden details</span>
-        </BaseCollapsible>
+        </Collapsible>
       </>
     );
 
@@ -203,15 +203,15 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.getByText("Hidden details")).toBeVisible();
   });
 
-  it("BaseSwitch and BaseCheckbox toggle checked state", async () => {
+  it("Switch and Checkbox toggle checked state", async () => {
     const user = userEvent.setup();
     const onSwitch = vi.fn();
     const onCheck = vi.fn();
 
     render(
       <>
-        <BaseSwitch label="Enable Alerts" onCheckedChange={onSwitch} />
-        <BaseCheckbox label="Accept Terms" onCheckedChange={onCheck} />
+        <Switch label="Enable Alerts" onCheckedChange={onSwitch} />
+        <Checkbox label="Accept Terms" onCheckedChange={onCheck} />
       </>
     );
 
@@ -222,12 +222,12 @@ describe("@gosseye/ui-base components", () => {
     expect(onCheck).toHaveBeenCalledWith(true);
   });
 
-  it("BaseNumberField increments and decrements within min/max bounds", async () => {
+  it("NumberField increments and decrements within min/max bounds", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
 
     render(
-      <BaseNumberField
+      <NumberField
         label="Threads"
         defaultValue={2}
         min={1}
@@ -243,8 +243,8 @@ describe("@gosseye/ui-base components", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(2);
   });
 
-  it("BaseMeter exposes semantic meter ARIA attributes", () => {
-    render(<BaseMeter label="Bundle Budget" value={64} min={0} max={100} valueLabel="64%" />);
+  it("Meter exposes semantic meter ARIA attributes", () => {
+    render(<Meter label="Bundle Budget" value={64} min={0} max={100} valueLabel="64%" />);
     const meter = screen.getByRole("meter");
     expect(meter).toHaveAttribute("aria-valuenow", "64");
     expect(meter).toHaveAttribute("aria-valuemax", "100");
@@ -267,24 +267,24 @@ describe("@gosseye/ui-base components", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
   });
 
-  it("BaseDatePicker opens calendar and selects a date, and BaseForm submits", async () => {
+  it("DatePicker opens calendar and selects a date, and Form submits", async () => {
     const user = userEvent.setup();
     const onDateChange = vi.fn();
     const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
 
     render(
       <>
-        <BaseDatePicker
+        <DatePicker
           label="Release Date"
           defaultValue={new Date(2026, 11, 10)}
           onValueChange={onDateChange}
         />
-        <BaseForm onSubmit={onSubmit}>
-          <BaseFieldset legend="Package">
-            <BaseField label="Author" defaultValue="@LukaG712" />
-          </BaseFieldset>
-          <BaseButton type="submit">Submit Form</BaseButton>
-        </BaseForm>
+        <Form onSubmit={onSubmit}>
+          <Fieldset legend="Package">
+            <Field label="Author" defaultValue="@LukaG712" />
+          </Fieldset>
+          <Button type="submit">Submit Form</Button>
+        </Form>
       </>
     );
 
@@ -297,22 +297,22 @@ describe("@gosseye/ui-base components", () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
-  it("BaseAlertDialog and BaseDrawer open and dismiss", async () => {
+  it("AlertDialog and Drawer open and dismiss", async () => {
     const user = userEvent.setup();
     const onConfirm = vi.fn();
 
     render(
       <>
-        <BaseAlertDialog
+        <AlertDialog
           trigger="Revoke"
           title="Revoke Key?"
           description="Irreversible action."
           confirmLabel="Confirm Revoke"
           onConfirm={onConfirm}
         />
-        <BaseDrawer trigger="Open Sheet" title="Inspector">
+        <Drawer trigger="Open Sheet" title="Inspector">
           <p>Drawer body</p>
-        </BaseDrawer>
+        </Drawer>
       </>
     );
 
@@ -326,38 +326,38 @@ describe("@gosseye/ui-base components", () => {
     await user.click(screen.getByRole("button", { name: "Close drawer" }));
   });
 
-  it("BaseContextMenu and BasePreviewCard render targets", () => {
+  it("ContextMenu and PreviewCard render targets", () => {
     render(
       <>
-        <BaseContextMenu items={[{ id: "copy", label: "Copy" }]}>
+        <ContextMenu items={[{ id: "copy", label: "Copy" }]}>
           <div>Context target</div>
-        </BaseContextMenu>
-        <BasePreviewCard trigger="Preview Link">
+        </ContextMenu>
+        <PreviewCard trigger="Preview Link">
           <span>Preview body</span>
-        </BasePreviewCard>
+        </PreviewCard>
       </>
     );
     expect(screen.getByText("Context target")).toBeInTheDocument();
     expect(screen.getByText("Preview Link")).toBeInTheDocument();
   });
 
-  it("BaseCombobox, BaseField, BaseOtpField, BaseRadioGroup, BaseSlider, and BaseToggleGroup work", async () => {
+  it("Combobox, Field, OtpField, RadioGroup, Slider, and ToggleGroup work", async () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     const onRadio = vi.fn();
 
     render(
       <>
-        <BaseCombobox
+        <Combobox
           label="Framework"
           options={[
             { value: "next", label: "Next.js" },
             { value: "vite", label: "Vite" }
           ]}
         />
-        <BaseField label="Email" error="Invalid email" />
-        <BaseOtpField label="OTP" length={4} />
-        <BaseRadioGroup
+        <Field label="Email" error="Invalid email" />
+        <OtpField label="OTP" length={4} />
+        <RadioGroup
           label="Tier"
           onValueChange={onRadio}
           options={[
@@ -365,8 +365,8 @@ describe("@gosseye/ui-base components", () => {
             { value: "b", label: "Option B" }
           ]}
         />
-        <BaseSlider label="Opacity" defaultValue={60} valueSuffix="%" />
-        <BaseToggleGroup
+        <Slider label="Opacity" defaultValue={60} valueSuffix="%" />
+        <ToggleGroup
           ariaLabel="Density"
           onValueChange={onToggle}
           options={[
@@ -388,26 +388,26 @@ describe("@gosseye/ui-base components", () => {
     expect(onToggle).toHaveBeenCalledWith(["spacious"]);
   });
 
-  it("BaseProgress, BaseScrollArea, and BaseToast render and trigger notifications", async () => {
+  it("Progress, ScrollArea, and Toast render and trigger notifications", async () => {
     const user = userEvent.setup();
 
     function ToastDemo() {
-      const { toast } = useBaseToast();
+      const { toast } = useToast();
       return (
-        <BaseButton onClick={() => toast({ title: "Saved", tone: "success" })}>
+        <Button onClick={() => toast({ title: "Saved", tone: "success" })}>
           Notify
-        </BaseButton>
+        </Button>
       );
     }
 
     render(
-      <BaseToastProvider>
-        <BaseProgress label="Upload" value={70} />
-        <BaseScrollArea>
+      <ToastProvider>
+        <Progress label="Upload" value={70} />
+        <ScrollArea>
           <div>Scrollable item</div>
-        </BaseScrollArea>
+        </ScrollArea>
         <ToastDemo />
-      </BaseToastProvider>
+      </ToastProvider>
     );
 
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "70");
@@ -417,14 +417,14 @@ describe("@gosseye/ui-base components", () => {
     expect(await screen.findByText("Saved")).toBeInTheDocument();
   });
 
-  it("BaseDataTable filters/paginates and BaseCommandPalette executes commands", async () => {
+  it("DataTable filters/paginates and CommandPalette executes commands", async () => {
     const user = userEvent.setup();
     const onCmd = vi.fn();
     const onOpenChange = vi.fn();
 
     render(
       <>
-        <BaseDataTable
+        <DataTable
           columns={[
             { accessorKey: "name", header: "Name" },
             { accessorKey: "role", header: "Role" }
@@ -436,7 +436,7 @@ describe("@gosseye/ui-base components", () => {
           ]}
           pageSize={2}
         />
-        <BaseCommandPalette
+        <CommandPalette
           open
           onOpenChange={onOpenChange}
           items={[
@@ -456,13 +456,13 @@ describe("@gosseye/ui-base components", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it("BasePromptInput submits on Enter and swaps to Stop while streaming", async () => {
+  it("PromptInput submits on Enter and swaps to Stop while streaming", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
     const onStop = vi.fn();
 
     const { rerender } = render(
-      <BasePromptInput
+      <PromptInput
         value="hello world"
         onValueChange={vi.fn()}
         onSubmit={onSubmit}
@@ -475,7 +475,7 @@ describe("@gosseye/ui-base components", () => {
     expect(onSubmit).toHaveBeenCalledWith("hello world");
 
     rerender(
-      <BasePromptInput
+      <PromptInput
         value="hello world"
         onValueChange={vi.fn()}
         isStreaming
@@ -487,15 +487,15 @@ describe("@gosseye/ui-base components", () => {
     expect(onStop).toHaveBeenCalledTimes(1);
   });
 
-  it("BaseReasoningBlock and BaseToolCallCard render status and toggle details", async () => {
+  it("ReasoningBlock and ToolCallCard render status and toggle details", async () => {
     const user = userEvent.setup();
 
     render(
       <>
-        <BaseReasoningBlock title="Plan graph" durationMs={650}>
+        <ReasoningBlock title="Plan graph" durationMs={650}>
           Step one verified
-        </BaseReasoningBlock>
-        <BaseToolCallCard
+        </ReasoningBlock>
+        <ToolCallCard
           name="run_tests"
           status="success"
           durationMs={210}
@@ -515,18 +515,18 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.getByText(/"target": "ui"/)).toBeVisible();
   });
 
-  it("BaseNumberFlow, BaseCopyButton, BaseHoldButton, and BaseMagneticButton work interactively", async () => {
+  it("NumberFlow, CopyButton, HoldButton, and MagneticButton work interactively", async () => {
     const user = userEvent.setup();
     const onCopied = vi.fn();
 
     render(
       <>
-        <BaseNumberFlow value={1250} prefix="$" />
-        <BaseCopyButton value="npm test" onCopied={onCopied} />
-        <BaseHoldButton holdDurationMs={50} onComplete={vi.fn()}>
+        <NumberFlow value={1250} prefix="$" />
+        <CopyButton value="npm test" onCopied={onCopied} />
+        <HoldButton holdDurationMs={50} onComplete={vi.fn()}>
           Hold action
-        </BaseHoldButton>
-        <BaseMagneticButton variant="primary">Magnetic</BaseMagneticButton>
+        </HoldButton>
+        <MagneticButton variant="primary">Magnetic</MagneticButton>
       </>
     );
 
@@ -539,13 +539,13 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.getByRole("button", { name: "Magnetic" })).toBeInTheDocument();
   });
 
-  it("BaseSegmentedSwitch, BaseHairlineCard, and BaseKpiStrip render and switch options", async () => {
+  it("SegmentedSwitch, HairlineCard, and KpiStrip render and switch options", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
 
     render(
       <>
-        <BaseSegmentedSwitch
+        <SegmentedSwitch
           value="a"
           onValueChange={onChange}
           options={[
@@ -553,10 +553,10 @@ describe("@gosseye/ui-base components", () => {
             { value: "b", label: "Beta" }
           ]}
         />
-        <BaseHairlineCard eyebrow="SPEC" title="Token Audit" meta="v2">
+        <HairlineCard eyebrow="SPEC" title="Token Audit" meta="v2">
           Hairline body
-        </BaseHairlineCard>
-        <BaseKpiStrip
+        </HairlineCard>
+        <KpiStrip
           items={[
             { label: "Components", value: 40 },
             { label: "Health", value: "OK", tone: "success" }
@@ -571,29 +571,29 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.getByText("40")).toBeInTheDocument();
   });
 
-  it("BaseStreamingText, BaseChatMessage, BaseCitationPill, and BaseApprovalGate work", async () => {
+  it("StreamingText, ChatMessage, CitationPill, and ApprovalGate work", async () => {
     const user = userEvent.setup();
     const onApprove = vi.fn();
     const onDeny = vi.fn();
 
     render(
       <>
-        <BaseStreamingText text="Streamed output ready" speedMs={0} />
-        <BaseChatMessage
+        <StreamingText text="Streamed output ready" speedMs={0} />
+        <ChatMessage
           role="assistant"
           author="AGENT"
           timestamp="12:00"
           attachments={["index.ts"]}
         >
           Check source{" "}
-          <BaseCitationPill
+          <CitationPill
             index={1}
             title="Base UI Docs"
             source="base-ui.com"
             excerpt="Popover primitive details"
           />
-        </BaseChatMessage>
-        <BaseApprovalGate
+        </ChatMessage>
+        <ApprovalGate
           action="deploy_prod"
           risk="high"
           onApprove={onApprove}
@@ -614,18 +614,18 @@ describe("@gosseye/ui-base components", () => {
     expect(onDeny).toHaveBeenCalledTimes(1);
   });
 
-  it("BaseTextScramble, BaseTiltCard, BaseExpandableRow, and BaseDock render and interact", async () => {
+  it("TextScramble, TiltCard, ExpandableRow, and Dock render and interact", async () => {
     const user = userEvent.setup();
     const onDockSelect = vi.fn();
 
     render(
       <>
-        <BaseTextScramble text="DECODED" durationMs={0} />
-        <BaseTiltCard>Tilt content</BaseTiltCard>
-        <BaseExpandableRow title="Registry Task" subtitle="54 items" status="success">
+        <TextScramble text="DECODED" durationMs={0} />
+        <TiltCard>Tilt content</TiltCard>
+        <ExpandableRow title="Registry Task" subtitle="54 items" status="success">
           Expanded row body
-        </BaseExpandableRow>
-        <BaseDock
+        </ExpandableRow>
+        <Dock
           items={[
             { id: "term", label: "Terminal", icon: <span>T</span>, active: true, onSelect: onDockSelect }
           ]}
@@ -642,26 +642,26 @@ describe("@gosseye/ui-base components", () => {
     expect(onDockSelect).toHaveBeenCalledTimes(1);
   });
 
-  it("BaseTimeline, BaseSparkline, BaseCodeDiff, and BaseStatusStepper render data and handle selection", async () => {
+  it("Timeline, Sparkline, CodeDiff, and StatusStepper render data and handle selection", async () => {
     const user = userEvent.setup();
     const onStepSelect = vi.fn();
 
     render(
       <>
-        <BaseTimeline
+        <Timeline
           items={[
             { id: "1", title: "Step Alpha", timestamp: "10:00", status: "completed" }
           ]}
         />
-        <BaseSparkline data={[10, 20, 15, 30]} label="Latency" />
-        <BaseCodeDiff
+        <Sparkline data={[10, 20, 15, 30]} label="Latency" />
+        <CodeDiff
           filename="app.ts"
           lines={[
             { type: "add", newLine: 1, content: "const x = 1;" },
             { type: "remove", oldLine: 1, content: "const x = 0;" }
           ]}
         />
-        <BaseStatusStepper
+        <StatusStepper
           activeIndex={0}
           onStepSelect={onStepSelect}
           steps={[
