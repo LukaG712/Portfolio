@@ -272,20 +272,15 @@ describe("@gosseye/ui-base components", () => {
     expect(screen.getByText("64%")).toBeInTheDocument();
   });
 
-  it("App switches between Core and Base UI libraries on the same page", async () => {
-    const user = userEvent.setup();
+  it("App renders unified 70-component Base UI library, tokens, workbench, and templates", async () => {
     render(<App />);
 
     expect(screen.getByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Base UI (70)" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui-base" })).toBeInTheDocument();
-
+    expect(screen.getByPlaceholderText("Filter 70 components...")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Design Tokens" })).toBeInTheDocument();
+    expect(await screen.findByText("Interactive Agent Workbench")).toBeInTheDocument();
     expect(await screen.findByText("Runway — SaaS Financial Simulator")).toBeInTheDocument();
     expect(screen.getByText("Trace — AI Agent Observability")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Core (36)" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "gosseye/ui" })).toBeInTheDocument();
   });
 
   it("DatePicker opens calendar and selects a date, and Form submits", async () => {
