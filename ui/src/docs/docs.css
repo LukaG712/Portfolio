@@ -69,9 +69,10 @@ body {
 }
 
 .docs-lib-switch {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 3px;
   border: 1px solid var(--ui-border-strong);
   border-radius: var(--ui-radius-sm);
   background: var(--ui-surface);
@@ -79,17 +80,17 @@ body {
 }
 
 .docs-lib-switch-btn {
-  flex: 1;
-  text-align: center;
+  width: 100%;
+  text-align: left;
   appearance: none;
   border: 0;
   border-radius: var(--ui-radius-sm);
   background: transparent;
   color: var(--ui-ink-muted);
   font-family: var(--ui-font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 6px 10px;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color var(--ui-transition), color var(--ui-transition);
@@ -111,7 +112,7 @@ body {
 
 .docs-shell {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 252px minmax(0, 1fr);
   max-width: 1320px;
   margin: 0 auto;
 }
@@ -120,6 +121,8 @@ body {
   position: sticky;
   top: 44px;
   height: calc(100vh - 44px);
+  min-width: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   padding: 24px 16px;
   border-right: 1px solid var(--ui-border);
