@@ -33,7 +33,9 @@
     { "source": "/everything/:path*", "destination": "/portfolio/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/portfolio/api/:path*", "destination": "/api/:path*" }
+    { "source": "/portfolio/api/:path*", "destination": "/api/:path*" },
+    { "source": "/vellum", "destination": "https://vellum-studio-kohl.vercel.app/vellum" },
+    { "source": "/vellum/:path*", "destination": "https://vellum-studio-kohl.vercel.app/vellum/:path*" }
   ],
   "headers": [
     {
