@@ -294,7 +294,11 @@ const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".glb": "model/gltf-binary",
+  ".gltf": "model/gltf+json",
+  ".bin": "application/octet-stream",
   ".mp3": "audio/mpeg",
   ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
@@ -353,7 +357,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (["/portfolio", "/gosseye", "/theorie"].includes(pathname)) {
+  if (["/portfolio", "/gosseye", "/theorie", "/boss"].includes(pathname)) {
     res.writeHead(302, { Location: `${pathname}/${reqUrl.search}` });
     res.end();
     return;

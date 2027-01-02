@@ -181,6 +181,16 @@ a:focus-visible {
   transform: translateY(-2px);
 }
 
+.social-links a.boss-link {
+  margin-left: auto;
+  color: #7a5c54;
+}
+
+.social-links a.boss-link:hover,
+.social-links a.boss-link:focus-visible {
+  color: #ff6b4a;
+}
+
 @media (max-width: 560px) {
   .home {
     width: min(calc(100% - 48px), 320px);

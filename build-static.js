@@ -153,13 +153,39 @@ async function buildSite() {
     }
 
     if (esbuild) {
+      const bossSrc = path.join(ROOT, "boss");
+      const bossOut = path.join(OUT, "boss");
+      if (fs.existsSync(path.join(bossSrc, "src", "main.js"))) {
+        fs.mkdirSync(bossOut, { recursive: true });
+        for (const file of ["index.html", "styles.css"]) {
+          const srcFile = path.join(bossSrc, file);
+          if (fs.existsSync(srcFile)) {
+            fs.copyFileSync(srcFile, path.join(bossOut, file));
+          }
+        }
+        const bossModels = path.join(bossSrc, "models");
+        if (fs.existsSync(bossModels)) {
+          fs.cpSync(bossModels, path.join(bossOut, "models"), { recursive: true });
+        }
+        esbuild.buildSync({
+          entryPoints: [path.join(bossSrc, "src", "main.js")],
+          bundle: true,
+          minify: true,
+          format: "esm",
+          target: "es2020",
+          outfile: path.join(bossOut, "game.js")
+        });
+        console.log("Bundled /boss/ Three.js bossfight");
+      }
+
       const minifyTargets = [
         { file: path.join(PORTFOLIO_OUT, "script.js"), loader: "js" },
         { file: path.join(PORTFOLIO_OUT, "theme-init.js"), loader: "js" },
         { file: path.join(PORTFOLIO_OUT, "portfolio-kit", "webgl-effects.js"), loader: "js" },
         { file: path.join(PORTFOLIO_OUT, "styles.css"), loader: "css" },
         { file: path.join(PORTFOLIO_OUT, "portfolio-kit", "tokens.css"), loader: "css" },
-        { file: path.join(OUT, "styles.css"), loader: "css" }
+        { file: path.join(OUT, "styles.css"), loader: "css" },
+        { file: path.join(OUT, "boss", "styles.css"), loader: "css" }
       ];
       let savedBytes = 0;
       for (const { file, loader } of minifyTargets) {

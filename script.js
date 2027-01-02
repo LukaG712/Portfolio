@@ -2181,8 +2181,8 @@ import { initBayerDitherBg } from "./portfolio-kit/webgl-effects.js";
     },
     "~/projects/vellum-studio.md": {
       type: "file",
-      size: "198B",
-      content: "# Vellum Studio\nLocal-first visual design & code studio with Next.js 15, WebGL2 shaders, and two-way Tailwind sync.\nLive: https://gosseye.dev/vellum"
+      size: "228B",
+      content: "# Vellum Studio\n15-app local-first Editorial Atelier OS with Next.js 15, WebGL2 shaders, AI Chatbot home, Visual Webcrawler, and Agent Jobs.\nLive: https://gosseye.dev/vellum"
     },
     "~/projects/templates.md": {
       type: "file",

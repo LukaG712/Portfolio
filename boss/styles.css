@@ -1,0 +1,575 @@
+:root {
+  color-scheme: dark;
+  --gold: #d9b46c;
+  --gold-bright: #f4d695;
+  --crimson: #a81c1e;
+  --crimson-bright: #e63928;
+  --rot: #d82a38;
+  --frost: #7de4ff;
+  --stamina: #3e8e5c;
+  --ink: #efe6d5;
+  --muted: #a69984;
+  --panel: rgba(9, 7, 7, 0.72);
+  --border: rgba(217, 180, 108, 0.34);
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070505;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+#boss-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  transition: filter 0.8s ease;
+}
+
+body.mode-defeat #boss-canvas {
+  filter: saturate(0.22) brightness(0.65);
+}
+
+#hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Top-right minimal Leave & Mute buttons */
+.hud-top-right {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+  z-index: 30;
+}
+
+.hud-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font: 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.hud-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hud-icon-btn:hover,
+.hud-icon-btn:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  background: rgba(24, 17, 13, 0.88);
+}
+
+.hud-icon-btn.is-muted {
+  opacity: 0.6;
+}
+
+/* Top-left Player Vitals */
+.hud-vitals {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  width: min(310px, 44vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vital-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vital-tag {
+  width: 28px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-align: right;
+}
+
+.rot-tag {
+  color: #ff604a;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(8, 6, 6, 0.84);
+  border: 1px solid rgba(217, 180, 108, 0.42);
+  padding: 1px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.bar-stamina {
+  height: 8px;
+}
+
+.bar-rot {
+  height: 7px;
+  border-color: rgba(255, 72, 52, 0.65);
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.08s linear;
+}
+
+.bar-hp .bar-fill {
+  background: linear-gradient(90deg, #6d1014 0%, #c42324 72%, #e64c3c 100%);
+}
+
+.bar-stamina .bar-fill {
+  background: linear-gradient(90deg, #1d5734 0%, #449e66 100%);
+}
+
+.bar-rot .bar-fill {
+  background: linear-gradient(90deg, #8e141f 0%, #ff3e2c 100%);
+}
+
+.rot-row.rot-active .bar-rot {
+  box-shadow: 0 0 12px rgba(255, 50, 35, 0.75);
+}
+
+/* Bottom-left 4-Slot Ability & Potion Dock */
+.hud-abilities {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.ability-slot {
+  position: relative;
+  width: 72px;
+  height: 78px;
+  padding: 7px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(20, 14, 12, 0.88), rgba(8, 6, 6, 0.94));
+  border: 1px solid var(--border);
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+}
+
+.ability-slot:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+
+.ability-slot svg {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.slot-key {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  opacity: 0.9;
+}
+
+.slot-name {
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.slot-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 4px #000;
+}
+
+.slot-cd-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 4, 4, 0.78);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+
+.slot-cd-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 6px #000;
+  pointer-events: none;
+}
+
+.ability-slot.is-empty,
+.ability-slot.is-cooling,
+.ability-slot.is-low-stamina {
+  border-color: rgba(140, 120, 95, 0.25);
+}
+
+.ability-slot.is-empty {
+  opacity: 0.42;
+}
+
+.slot-blood {
+  border-color: rgba(220, 56, 44, 0.55);
+}
+
+.slot-frost {
+  border-color: rgba(125, 228, 255, 0.48);
+}
+
+.slot-step {
+  border-color: rgba(240, 190, 103, 0.52);
+}
+
+/* Subtle fading controls hint */
+.hud-hints {
+  position: absolute;
+  right: 24px;
+  bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 11px;
+  color: rgba(239, 230, 213, 0.72);
+  transition: opacity 0.8s ease;
+}
+
+.hud-hints.faded {
+  opacity: 0.26;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 5px;
+  border: 1px solid rgba(217, 180, 108, 0.45);
+  background: rgba(12, 9, 8, 0.8);
+  color: var(--gold-bright);
+  font: 10px/1.2 var(--font-mono);
+}
+
+/* Bottom-center Elden Ring Boss HP Bar */
+.hud-boss-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 114px;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 64px));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.boss-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-inline: 2px;
+}
+
+.boss-name {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.8vw, 19px);
+  letter-spacing: 0.14em;
+  color: #f3e6cc;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.hud-boss-bar.phase-two .boss-name {
+  color: #ffb8a8;
+  text-shadow: 0 0 14px rgba(255, 50, 35, 0.65);
+}
+
+.boss-dmg {
+  font-size: 13px;
+  color: var(--gold-bright);
+  min-width: 48px;
+  text-align: right;
+  text-shadow: 0 1px 6px #000;
+}
+
+.boss-track {
+  position: relative;
+  height: 13px;
+  background: rgba(6, 4, 4, 0.88);
+  border: 1px solid rgba(217, 180, 108, 0.55);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.boss-trail,
+.boss-fill {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  bottom: 1px;
+  width: 100%;
+}
+
+.boss-trail {
+  background: linear-gradient(90deg, #b88a28, #f3cf68);
+}
+
+.boss-fill {
+  background: linear-gradient(90deg, #640b0e 0%, #aa181b 65%, #d63128 100%);
+  transition: width 0.06s linear;
+}
+
+.hud-boss-bar.phase-two .boss-fill {
+  background: linear-gradient(90deg, #740a16 0%, #d41c24 65%, #ff4d2e 100%);
+}
+
+/* Center Callouts (Waterfowl Dance, Hemorrhage, Frostbite, Phase 2 quote) */
+.hud-callout {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.5vw, 28px);
+  letter-spacing: 0.2em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+
+.hud-callout.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hud-callout.tone-gold {
+  color: var(--gold-bright);
+}
+
+.hud-callout.tone-rot,
+.hud-callout.tone-bleed {
+  color: #ff5642;
+}
+
+.hud-callout.tone-frost {
+  color: #8eeaff;
+}
+
+/* Fog Gate Title & Defeat / Victory Overlays */
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.hud-overlay[hidden] {
+  display: none !important;
+}
+
+.overlay-title {
+  background: radial-gradient(circle at center, rgba(10, 7, 6, 0.32) 0%, rgba(6, 4, 4, 0.78) 100%);
+}
+
+.overlay-card {
+  max-width: 680px;
+  padding: 36px 40px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(12, 9, 8, 0.80), rgba(7, 5, 5, 0.90));
+  border-top: 1px solid rgba(217, 180, 108, 0.55);
+  border-bottom: 1px solid rgba(217, 180, 108, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+
+.boss-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6.2vw, 66px);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: #f6ead4;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.boss-subtitle {
+  margin: 6px 0 28px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.fog-btn,
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  font: 12px/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+}
+
+.fog-btn {
+  background: linear-gradient(180deg, rgba(217, 180, 108, 0.18), rgba(145, 92, 36, 0.22));
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+}
+
+.fog-btn:hover,
+.fog-btn:focus-visible {
+  background: rgba(217, 180, 108, 0.30);
+  border-color: #fff0c7;
+  color: #fff7e2;
+  transform: translateY(-1px);
+}
+
+.ghost-btn {
+  background: rgba(12, 9, 8, 0.72);
+  border: 1px solid rgba(239, 230, 213, 0.28);
+  color: var(--muted);
+}
+
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.controls-grid {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.mobile-note {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 11px;
+  color: #ff8e72;
+}
+
+/* End-of-fight Elden Ring Banners */
+.overlay-end {
+  background: rgba(4, 3, 3, 0.62);
+}
+
+.end-banner {
+  width: 100%;
+  padding: 44px 24px;
+  text-align: center;
+  background: linear-gradient(90deg, transparent 0%, rgba(5, 3, 3, 0.92) 22%, rgba(5, 3, 3, 0.92) 78%, transparent 100%);
+  border-top: 1px solid rgba(217, 180, 108, 0.25);
+  border-bottom: 1px solid rgba(217, 180, 108, 0.25);
+}
+
+.end-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+}
+
+.banner-died .end-title {
+  color: #b82324;
+  text-shadow: 0 0 28px rgba(184, 35, 36, 0.72);
+}
+
+.banner-felled .end-title {
+  color: #e8c77b;
+  text-shadow: 0 0 28px rgba(232, 199, 123, 0.65);
+}
+
+.end-sub {
+  margin: 12px 0 28px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .mobile-note {
+    display: block;
+  }
+  .hud-hints {
+    display: none;
+  }
+  .hud-boss-bar {
+    bottom: 112px;
+  }
+  .ability-slot {
+    width: 62px;
+    height: 70px;
+  }
+}
