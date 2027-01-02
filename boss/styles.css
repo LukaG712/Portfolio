@@ -43,7 +43,13 @@ body {
 }
 
 body.mode-defeat #boss-canvas {
-  filter: saturate(0.22) brightness(0.65);
+  filter: saturate(0.56) brightness(0.84) contrast(0.95);
+}
+
+.hud-dimmed {
+  opacity: 0.68;
+  pointer-events: none !important;
+  transition: opacity 0.6s ease;
 }
 
 #hud-root {
@@ -53,7 +59,68 @@ body.mode-defeat #boss-canvas {
   z-index: 10;
 }
 
-/* Top-right minimal Leave & Mute buttons */
+/* Wii U Twilight Princess HD Cinematic Z-Target Letterbox Bars (behind HUD layers) */
+.tp-letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: clamp(24px, 4.2vh, 38px);
+  background: #040608;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tp-letterbox-top {
+  top: 0;
+  border-bottom: 1px solid rgba(108, 238, 228, 0.16);
+  transform: translateY(-100%);
+}
+
+.tp-letterbox-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(108, 238, 228, 0.16);
+  transform: translateY(100%);
+}
+
+body.tp-locked .tp-letterbox-top,
+body.tp-locked .tp-letterbox-bottom {
+  transform: translateY(0);
+}
+
+/* Explicit stacking above letterbox bars + smooth shift when Z-Target framing is active */
+.hud-vitals,
+.hud-abilities,
+.hud-hints,
+.hud-boss-bar,
+.hud-callout {
+  z-index: 12;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.hud-top-right {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+body.tp-locked .hud-top-right,
+body.tp-locked .hud-vitals {
+  transform: translateY(22px);
+}
+
+body.tp-locked .hud-abilities,
+body.tp-locked .hud-hints {
+  transform: translateY(-18px);
+}
+
+body.tp-locked .hud-boss-bar {
+  transform: translate(-50%, -14px);
+}
+
+body.tp-locked .tp-counter-prompt {
+  bottom: 196px;
+}
+
+/* Top-right minimal Leave, Z-Lock & Mute buttons */
 .hud-top-right {
   position: absolute;
   top: 18px;
@@ -94,6 +161,12 @@ body.mode-defeat #boss-canvas {
 
 .hud-icon-btn.is-muted {
   opacity: 0.6;
+}
+
+.hud-icon-btn.is-active {
+  border-color: rgba(108, 238, 228, 0.72);
+  color: #8af6ee;
+  box-shadow: 0 0 12px rgba(108, 238, 228, 0.18);
 }
 
 /* Top-left Player Vitals */
@@ -272,6 +345,60 @@ body.mode-defeat #boss-canvas {
   border-color: rgba(240, 190, 103, 0.52);
 }
 
+.slot-deflect {
+  border-color: rgba(108, 238, 228, 0.58);
+}
+
+.slot-deflect.is-counter-ready {
+  border-color: #ffe284;
+  box-shadow: 0 0 16px rgba(255, 218, 108, 0.55);
+}
+
+/* Wii U Twilight Princess HD Mortal Counter Prompt */
+.tp-counter-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 174px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  background: linear-gradient(180deg, rgba(12, 22, 28, 0.90), rgba(8, 13, 18, 0.94));
+  border: 1px solid rgba(255, 216, 107, 0.82);
+  box-shadow: 0 0 22px rgba(108, 238, 228, 0.28), 0 4px 18px rgba(0, 0, 0, 0.85);
+  z-index: 24;
+  animation: tp-counter-pulse 0.65s ease-in-out infinite alternate;
+}
+
+.tp-counter-key {
+  padding: 2px 7px;
+  background: rgba(255, 216, 107, 0.18);
+  border: 1px solid #ffd86b;
+  color: #fff2be;
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.tp-counter-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: #8af6ee;
+  text-shadow: 0 0 10px rgba(108, 238, 228, 0.55);
+}
+
+@keyframes tp-counter-pulse {
+  from {
+    transform: translateX(-50%) scale(0.98);
+    border-color: rgba(255, 216, 107, 0.72);
+  }
+  to {
+    transform: translateX(-50%) scale(1.04);
+    border-color: rgba(108, 238, 228, 0.95);
+  }
+}
+
 /* Subtle fading controls hint */
 .hud-hints {
   position: absolute;
@@ -411,6 +538,7 @@ kbd {
   align-items: center;
   justify-content: center;
   pointer-events: auto;
+  z-index: 20;
 }
 
 .hud-overlay[hidden] {
@@ -512,43 +640,112 @@ kbd {
   color: #ff8e72;
 }
 
-/* End-of-fight Elden Ring Banners */
+/* Authentic Elden Ring Full-Width Feathered Mist Banner ("YOU DIED" / "DEMIGOD FELLED") */
 .overlay-end {
-  background: rgba(4, 3, 3, 0.62);
+  background: transparent;
+  display: block;
 }
 
-.end-banner {
-  width: 100%;
-  padding: 44px 24px;
-  text-align: center;
-  background: linear-gradient(90deg, transparent 0%, rgba(5, 3, 3, 0.92) 22%, rgba(5, 3, 3, 0.92) 78%, transparent 100%);
-  border-top: 1px solid rgba(217, 180, 108, 0.25);
-  border-bottom: 1px solid rgba(217, 180, 108, 0.25);
+.er-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: clamp(120px, 19vh, 188px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.22) 16%,
+    rgba(0, 0, 0, 0.66) 35%,
+    rgba(0, 0, 0, 0.78) 50%,
+    rgba(0, 0, 0, 0.66) 65%,
+    rgba(0, 0, 0, 0.22) 84%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0;
 }
 
-.end-title {
+.er-title {
+  position: relative;
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 6vw, 68px);
+  font-family: "Palatino Linotype", "Book Antiqua", "Times New Roman", Georgia, serif;
+  font-size: clamp(36px, 4.4vw, 62px);
   font-weight: 400;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
 }
 
-.banner-died .end-title {
-  color: #b82324;
-  text-shadow: 0 0 28px rgba(184, 35, 36, 0.72);
+.er-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
 }
 
-.banner-felled .end-title {
-  color: #e8c77b;
-  text-shadow: 0 0 28px rgba(232, 199, 123, 0.65);
+/* Deep dried-crimson Elden Ring YOU DIED palette */
+.er-title-died {
+  color: #931b1e;
+  background: linear-gradient(180deg, #aa2428 0%, #90191d 55%, #6d1013 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 12px rgba(130, 14, 18, 0.34));
+}
+
+.er-title-died::after {
+  color: #a32024;
+  -webkit-text-fill-color: #a32024;
+  filter: blur(1.4px);
+}
+
+/* Burnished gold DEMIGOD FELLED palette */
+.er-title-felled {
+  color: #dfc075;
+  background: linear-gradient(180deg, #f6e1a2 0%, #d8b25a 58%, #9d782d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 18px rgba(218, 176, 78, 0.42));
+}
+
+.er-title-felled::after {
+  color: #e9c97b;
+  -webkit-text-fill-color: #e9c97b;
+  filter: blur(1.6px);
+}
+
+.er-after {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(86px, 13.5vh, 138px));
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 48px));
+  text-align: center;
+  opacity: 0;
 }
 
 .end-sub {
-  margin: 12px 0 28px;
+  margin: 0 0 20px;
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: rgba(235, 224, 205, 0.78);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.er-quote {
+  font-family: "Times New Roman", "Palatino Linotype", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(14px, 1.5vw, 17px);
+  letter-spacing: 0.05em;
+  color: rgba(226, 212, 194, 0.72);
 }
 
 .end-actions {
@@ -558,12 +755,85 @@ kbd {
   flex-wrap: wrap;
 }
 
+/* Signature Elden Ring staggered reveal + ghost-echo horizontal expansion */
+@keyframes er-band-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleY(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scaleY(1);
+  }
+}
+
+@keyframes er-title-in {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.94) scaleY(1.06);
+    letter-spacing: 0.03em;
+  }
+  38% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.02) scaleY(1.06);
+    letter-spacing: 0.055em;
+  }
+}
+
+@keyframes er-title-echo {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.98);
+  }
+  26% {
+    opacity: 0.40;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.18);
+    letter-spacing: 0.12em;
+  }
+}
+
+@keyframes er-after-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.overlay-end.animate-in .er-band {
+  animation: er-band-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.overlay-end.animate-in .er-title {
+  animation: er-title-in 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+}
+
+.overlay-end.animate-in .er-title::after {
+  animation: er-title-echo 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+}
+
+.overlay-end.animate-in .er-after {
+  animation: er-after-in 0.85s ease 1.15s forwards;
+}
+
+@media (max-width: 1120px) {
+  .hud-hints {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .mobile-note {
     display: block;
-  }
-  .hud-hints {
-    display: none;
   }
   .hud-boss-bar {
     bottom: 112px;

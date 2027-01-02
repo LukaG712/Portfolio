@@ -473,7 +473,7 @@ export function createMaleniaAI() {
           ctx.addShake(0.75);
           const d = Math.hypot(playerPos.x - bossPos.x, playerPos.z - bossPos.z);
           if (d < 6.4) {
-            onPlayerHit({ damage: 230, rotBuildup: 55, lifestealRatio: 0.06 });
+            onPlayerHit({ damage: 230, rotBuildup: 55, lifestealRatio: 0.06, deflectable: false });
           }
         }
       }
@@ -545,6 +545,26 @@ export function createMaleniaAI() {
     return getAnimInfo(combat);
   }
 
+  function isParryAlertActive(combat) {
+    if (combat.mode !== "FIGHT") return false;
+    if (ai.state === "TRIPLE_SLASH" || ai.state === "ROT_COMBO") {
+      const swingTimes = ai.state === "ROT_COMBO" ? [0.36, 0.74, 1.12, 1.48] : [0.42, 0.86, 1.30];
+      const nextTime = swingTimes[ai.swingCount];
+      return nextTime !== undefined && ai.timer >= nextTime - 0.30 && ai.timer <= nextTime + 0.06;
+    }
+    if (ai.state === "THRUST") {
+      return ai.timer >= 0.30 && ai.timer < 0.72;
+    }
+    if (ai.state === "UPWARD_SLAM" || ai.state === "DIVE_SLAM") {
+      const impactTime = ai.state === "DIVE_SLAM" ? 0.74 : 0.88;
+      return ai.timer >= impactTime - 0.34 && ai.timer <= impactTime + 0.05;
+    }
+    if (ai.state === "WATERFOWL") {
+      return ai.timer >= 0.62 && ai.timer < 1.05;
+    }
+    return false;
+  }
+
   function getAnimInfo(combat) {
     const isP2 = combat.boss.phase === 2;
     const inTrans = combat.mode === "PHASE_TRANSITION";
@@ -559,6 +579,7 @@ export function createMaleniaAI() {
       isMoving: ai.isMoving,
       isDashing: ai.isDashing,
       aerialZoom: ai.aerialZoom,
+      parryAlert: isParryAlertActive(combat),
       wingsVisible: isP2 || (inTrans && transP > 0.36),
       wingsScale: isP2 ? 1.0 : inTrans ? Math.min(1, Math.max(0.05, (transP - 0.36) / 0.45)) : 0.01
     };

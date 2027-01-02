@@ -197,13 +197,38 @@ export function createAudioEngine() {
         playTone(164.8, 311.1, 2.1, "triangle", 0.20);
         break;
       case "death":
-        playTone(130.8, 55, 1.5, "sawtooth", 0.38);
-        playTone(98, 49, 1.8, "sine", 0.42);
+        // Authentic Elden Ring "YOU DIED" deep bronze toll + sub-bass drop + dark reverberant wash
+        playTone(82.4, 32.7, 2.3, "sine", 0.52);
+        playTone(116.54, 73.42, 2.0, "sawtooth", 0.22);
+        playTone(174.61, 164.81, 2.4, "triangle", 0.16);
+        playNoise(1.6, 260, 0.65, 0.34, "lowpass");
         break;
       case "victory":
         playTone(293.66, 293.66, 1.5, "triangle", 0.26);
         playTone(440, 440, 1.7, "sine", 0.24);
         playTone(587.33, 587.33, 2.1, "triangle", 0.20);
+        break;
+      case "z_target_on":
+        // Crisp Twilight Princess Z-target lock-on chime (rising pure fifth)
+        playTone(880, 1318.5, 0.075, "triangle", 0.16);
+        playTone(1318.5, 1760, 0.085, "sine", 0.10);
+        break;
+      case "z_target_off":
+        playTone(660, 440, 0.06, "triangle", 0.12);
+        break;
+      case "deflect_clang":
+        // Sharp sword-on-sword metallic deflect ring + warm twilight golden overtone
+        playTone(1680, 1420, 0.28, "triangle", 0.26);
+        playTone(2520, 2240, 0.22, "sine", 0.18);
+        playTone(587.33, 880, 0.24, "sine", 0.15);
+        playNoise(0.14, 3800, 4.2, 0.34, "bandpass");
+        break;
+      case "mortal_counter":
+        // Dramatic Twilight Princess Mortal Draw / Helm Splitter chord + heavy steel cleave
+        playTone(220, 329.63, 0.36, "sawtooth", 0.22);
+        playTone(440, 659.25, 0.42, "triangle", 0.24);
+        playTone(1174.66, 587.33, 0.28, "sine", 0.18);
+        playNoise(0.24, 1950, 1.6, 0.38, "bandpass");
         break;
     }
   }

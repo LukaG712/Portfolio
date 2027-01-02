@@ -268,6 +268,63 @@ export function updateHeroPose(heroRig, anim, dt) {
     shinLRx = 0.68 * crouch + 0.20;
     scabRx = 0.35 * crouch;
     scabRz = -env * 0.38;
+  } else if (anim.action === "DEFLECT") {
+    // Twilight Princess Hidden-Skill cross-katana deflect stance: braced knees, raised diagonal guard!
+    const snap = Math.sin(Math.min(1, p * 1.4) * Math.PI * 0.5);
+    const settle = p > 0.68 ? (p - 0.68) / 0.32 : 0;
+    const hold = snap * (1 - settle * 0.55);
+    pelvisY = -0.22 * hold - 0.04;
+    pelvisRy = -0.34 * hold;
+    torsoRx = 0.24 * hold;
+    torsoRy = 0.42 * hold;
+    headRx = -0.14 * hold;
+    headRy = -0.28 * hold;
+    // Right arm raises Cold Uchigatana diagonally across upper guard
+    armRRx = -1.32 * hold - 0.15;
+    armRRy = 0.72 * hold;
+    armRRz = 0.38 * hold;
+    foreRRx = -1.08 * hold - 0.30;
+    uchiRx = 0.62 * hold;
+    uchiRz = -0.68 * hold;
+    // Left arm braces Rivers of Blood counter-diagonal
+    armLRx = -0.95 * hold - 0.12;
+    armLRy = -0.58 * hold;
+    armLRz = -0.28 * hold;
+    foreLRx = -0.92 * hold - 0.32;
+    robRx = 0.54 * hold;
+    robRz = 0.62 * hold;
+    // Low grounded stance
+    legRRx = -0.46 * hold - 0.14;
+    shinRRx = 0.88 * hold + 0.28;
+    legLRx = 0.28 * hold - 0.06;
+    shinLRx = 0.58 * hold + 0.18;
+    scabRz = -0.24 * hold;
+  } else if (anim.action === "ATTACK_L" && anim.isMortalCounter) {
+    // Twilight Princess Mortal Counter / Helm Splitter leaping dual-katana cleave!
+    const env = attackEnvelope(p, 0.22, 0.56);
+    const leap = p < 0.58 ? Math.sin((p / 0.58) * Math.PI) : 0;
+    const land = p > 0.58 ? Math.sin(((p - 0.58) / 0.42) * Math.PI) : 0;
+    pelvisY = leap * 0.46 - land * 0.26;
+    pelvisRy = env * 0.72;
+    torsoRx = 0.16 + 0.48 * Math.max(0, env);
+    torsoRy = env * 1.38;
+    headRy = -torsoRy * 0.55;
+    armRRx = -1.78 + (env + 1) * 0.88;
+    armRRy = env * 1.35;
+    armRRz = -0.98 + Math.max(0, env) * 0.62;
+    foreRRx = -0.92 + Math.max(0, env) * 0.84;
+    uchiRx = -0.95 * Math.max(0, env);
+    armLRx = -1.72 + (env + 1) * 0.84;
+    armLRy = -env * 1.25;
+    armLRz = 0.98 - Math.max(0, env) * 0.62;
+    foreLRx = -0.92 + Math.max(0, env) * 0.84;
+    robRx = -0.95 * Math.max(0, env);
+    legRRx = -0.82 * leap - 0.52 * land;
+    shinRRx = 1.42 * leap + 1.05 * land + 0.22;
+    legLRx = 0.34 * leap - 0.40 * land;
+    shinLRx = 0.92 * leap + 0.88 * land + 0.22;
+    scabRx = 0.55 * leap;
+    scabRz = -env * 0.42;
   } else if (anim.action === "ATTACK_L") {
     if (anim.comboStep === 1) {
       const env = attackEnvelope(p, 0.26, 0.52);
@@ -804,7 +861,14 @@ export function updateMaleniaPose(maleniaRig, anim, dt) {
   setPose(maleniaRig, "ShinL", shinLRx, 0, 0, spd * 1.2, dt, 0);
   setPose(maleniaRig, "Cape", capeRx, 0, capeRz, spd * 0.78, dt, 0);
 
-  // Independent Dual-Pivot Goddess of Rot Monarch Butterfly Wings (WingL & WingR flap symmetrically!)
+  // Independent Dual-Pivot Goddess of Rot Monarch Butterfly Wings & Phase 1 -> Phase 2 Armor Shed!
+  const p1Armor = maleniaRig.p1ArmorMeshes;
+  if (Array.isArray(p1Armor)) {
+    const showP1Armor = !anim.wingsVisible;
+    for (const mesh of p1Armor) {
+      mesh.visible = showP1Armor;
+    }
+  }
   const wings = maleniaRig.nodes.WingsGroup;
   const wingL = maleniaRig.nodes.WingL;
   const wingR = maleniaRig.nodes.WingR;

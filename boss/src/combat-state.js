@@ -66,6 +66,25 @@ export const FLASK_CONFIG = {
   duration: 0.75
 };
 
+export const DEFLECT_CONFIG = {
+  stamina: 12,
+  duration: 0.38,
+  activeWindow: 0.26,
+  whiffCooldown: 0.9,
+  staminaRefund: 18,
+  poiseDamage: 45,
+  counterWindow: 1.8
+};
+
+export const MORTAL_COUNTER_CONFIG = {
+  damage: 260,
+  poise: 50,
+  bleed: 35,
+  duration: 0.56,
+  hitWindow: [0.14, 0.42],
+  range: 5.0
+};
+
 export const PHASE_TRANSITION_DURATION = 4.0;
 
 export function createCombatState() {
@@ -78,7 +97,9 @@ export function createCombatState() {
       hitsTaken: 0,
       bleedProcs: 0,
       frostProcs: 0,
-      staggers: 0
+      staggers: 0,
+      deflects: 0,
+      counters: 0
     },
     player: {
       hp: 1000,
@@ -88,7 +109,7 @@ export function createCombatState() {
       staminaDelay: 0,
       flasks: FLASK_CONFIG.maxCharges,
       maxFlasks: FLASK_CONFIG.maxCharges,
-      action: "IDLE", // "IDLE" | "ATTACK_L" | "ABILITY" | "ROLL" | "HEAL" | "STAGGER" | "DEAD"
+      action: "IDLE", // "IDLE" | "ATTACK_L" | "ABILITY" | "ROLL" | "HEAL" | "DEFLECT" | "STAGGER" | "DEAD"
       actionTimer: 0,
       actionDuration: 0,
       activeAbility: null,
@@ -96,6 +117,10 @@ export function createCombatState() {
       comboResetTimer: 0,
       iFrames: 0,
       hitHasConnected: false,
+      deflectWindow: 0,
+      deflectCooldown: 0,
+      counterWindow: 0,
+      isMortalCounter: false,
       rotBuildup: 0,
       rotActiveTimer: 0,
       cooldowns: {
@@ -134,7 +159,9 @@ export function resetFight(state, targetMode = "FIGHT") {
     hitsTaken: 0,
     bleedProcs: 0,
     frostProcs: 0,
-    staggers: 0
+    staggers: 0,
+    deflects: 0,
+    counters: 0
   };
 
   const p = state.player;
@@ -150,6 +177,10 @@ export function resetFight(state, targetMode = "FIGHT") {
   p.comboResetTimer = 0;
   p.iFrames = 0;
   p.hitHasConnected = false;
+  p.deflectWindow = 0;
+  p.deflectCooldown = 0;
+  p.counterWindow = 0;
+  p.isMortalCounter = false;
   p.rotBuildup = 0;
   p.rotActiveTimer = 0;
   p.cooldowns.corpse_piler = 0;
@@ -222,23 +253,81 @@ export function tryUseAbility(state, abilityId) {
   return { ok: true, ability: def };
 }
 
+export function tryDeflect(state) {
+  if (state.mode !== "FIGHT" || state.player.hp <= 0) {
+    return { ok: false, reason: "busy" };
+  }
+  const p = state.player;
+  const lateAttackCancel =
+    p.action === "ATTACK_L" &&
+    p.actionDuration > 0 &&
+    1 - p.actionTimer / p.actionDuration >= 0.65;
+
+  if (p.action !== "IDLE" && !lateAttackCancel) {
+    return { ok: false, reason: "busy" };
+  }
+  if (p.deflectCooldown > 0) {
+    return { ok: false, reason: "cooldown" };
+  }
+  if (p.stamina < DEFLECT_CONFIG.stamina) {
+    return { ok: false, reason: "stamina" };
+  }
+
+  p.stamina -= DEFLECT_CONFIG.stamina;
+  p.staminaDelay = 0.42;
+  p.action = "DEFLECT";
+  p.actionTimer = DEFLECT_CONFIG.duration;
+  p.actionDuration = DEFLECT_CONFIG.duration;
+  p.activeAbility = null;
+  p.hitHasConnected = false;
+  p.isMortalCounter = false;
+  p.deflectWindow = DEFLECT_CONFIG.activeWindow;
+  p.deflectCooldown = DEFLECT_CONFIG.whiffCooldown;
+
+  return { ok: true, duration: DEFLECT_CONFIG.duration };
+}
+
 export function tryLightAttack(state) {
   if (!canPlayerAct(state)) return { ok: false, reason: "busy" };
+  const p = state.player;
+
+  // Twilight Princess Mortal Counter reward strike (free stamina!)
+  if (p.counterWindow > 0) {
+    p.counterWindow = 0;
+    p.isMortalCounter = true;
+    p.staminaDelay = 0.35;
+    p.comboStep = 3;
+    p.comboResetTimer = 1.2;
+    p.action = "ATTACK_L";
+    p.actionTimer = MORTAL_COUNTER_CONFIG.duration;
+    p.actionDuration = MORTAL_COUNTER_CONFIG.duration;
+    p.activeAbility = null;
+    p.hitHasConnected = false;
+    state.stats.counters += 1;
+    return {
+      ok: true,
+      mortalCounter: true,
+      comboStep: 3,
+      duration: MORTAL_COUNTER_CONFIG.duration
+    };
+  }
+
   const staminaCost = 14;
-  if (state.player.stamina < staminaCost) return { ok: false, reason: "stamina" };
+  if (p.stamina < staminaCost) return { ok: false, reason: "stamina" };
 
-  state.player.stamina -= staminaCost;
-  state.player.staminaDelay = 0.45;
-  state.player.comboStep = (state.player.comboStep % 3) + 1;
-  state.player.comboResetTimer = 1.2;
-  const dur = state.player.comboStep === 3 ? 0.52 : 0.40;
-  state.player.action = "ATTACK_L";
-  state.player.actionTimer = dur;
-  state.player.actionDuration = dur;
-  state.player.activeAbility = null;
-  state.player.hitHasConnected = false;
+  p.stamina -= staminaCost;
+  p.staminaDelay = 0.45;
+  p.isMortalCounter = false;
+  p.comboStep = (p.comboStep % 3) + 1;
+  p.comboResetTimer = 1.2;
+  const dur = p.comboStep === 3 ? 0.52 : 0.40;
+  p.action = "ATTACK_L";
+  p.actionTimer = dur;
+  p.actionDuration = dur;
+  p.activeAbility = null;
+  p.hitHasConnected = false;
 
-  return { ok: true, comboStep: state.player.comboStep, duration: dur };
+  return { ok: true, mortalCounter: false, comboStep: p.comboStep, duration: dur };
 }
 
 export function tryRoll(state) {
@@ -331,11 +420,15 @@ export function applyHitToBoss(state, { damage = 0, poise = 0, bleed = 0, frost 
       state.transitionTimer = PHASE_TRANSITION_DURATION;
       b.staggerTimer = 0;
       b.poise = 0;
-      // Cleanly settle player pose so hero never freezes mid-swing during cutscene
+      // Cleanly settle player pose & deflect/counter flags so nothing carries across cutscene
       if (state.player.action !== "DEAD") {
         state.player.action = "IDLE";
         state.player.actionTimer = 0;
         state.player.activeAbility = null;
+        state.player.deflectWindow = 0;
+        state.player.deflectCooldown = 0;
+        state.player.counterWindow = 0;
+        state.player.isMortalCounter = false;
       }
     } else {
       victory = true;
@@ -354,11 +447,51 @@ export function applyHitToBoss(state, { damage = 0, poise = 0, bleed = 0, frost 
   };
 }
 
-export function applyHitToPlayer(state, { damage = 0, rotBuildup = 0, lifestealRatio = 0.045 }) {
+export function applyHitToPlayer(state, { damage = 0, rotBuildup = 0, lifestealRatio = 0.045, deflectable = true }) {
   // Invulnerable outside active FIGHT or if boss is already defeated (Review Focus #1 & #4)
   if (state.mode !== "FIGHT" || state.boss.hp <= 0 || state.player.hp <= 0) {
     return {
       hit: false,
+      deflected: false,
+      bossStaggered: false,
+      blockedByIFrames: false,
+      damageTaken: 0,
+      bossHealed: 0,
+      rotProcced: false,
+      playerDied: false
+    };
+  }
+
+  // Twilight Princess Hidden-Skill Deflect intercepts parriable melee strikes!
+  if (deflectable && state.player.deflectWindow > 0) {
+    const p = state.player;
+    const b = state.boss;
+    p.deflectWindow = 0;
+    p.deflectCooldown = 0;
+    p.action = "IDLE";
+    p.actionTimer = 0;
+    p.actionDuration = 0;
+    p.iFrames = Math.max(p.iFrames, 0.32);
+    p.stamina = Math.min(p.maxStamina, p.stamina + DEFLECT_CONFIG.staminaRefund);
+    p.staminaDelay = 0;
+    p.counterWindow = DEFLECT_CONFIG.counterWindow;
+    state.stats.deflects += 1;
+
+    let bossStaggered = false;
+    if (b.hp > 0 && b.staggerTimer <= 0) {
+      b.poise += DEFLECT_CONFIG.poiseDamage;
+      if (b.poise >= b.poiseMax) {
+        b.poise = 0;
+        b.staggerTimer = 2.2;
+        bossStaggered = true;
+        state.stats.staggers += 1;
+      }
+    }
+
+    return {
+      hit: false,
+      deflected: true,
+      bossStaggered,
       blockedByIFrames: false,
       damageTaken: 0,
       bossHealed: 0,
@@ -370,6 +503,8 @@ export function applyHitToPlayer(state, { damage = 0, rotBuildup = 0, lifestealR
   if (state.player.iFrames > 0) {
     return {
       hit: false,
+      deflected: false,
+      bossStaggered: false,
       blockedByIFrames: true,
       damageTaken: 0,
       bossHealed: 0,
@@ -407,16 +542,23 @@ export function applyHitToPlayer(state, { damage = 0, rotBuildup = 0, lifestealR
   if (state.player.hp <= 0) {
     playerDied = true;
     state.player.action = "DEAD";
+    state.player.deflectWindow = 0;
+    state.player.counterWindow = 0;
+    state.player.isMortalCounter = false;
     state.mode = "DEFEAT";
   } else if (finalDamage >= 130 && state.player.action !== "HEAL") {
     state.player.action = "STAGGER";
     state.player.actionTimer = 0.28;
     state.player.actionDuration = 0.28;
     state.player.activeAbility = null;
+    state.player.deflectWindow = 0;
+    state.player.isMortalCounter = false;
   }
 
   return {
     hit: true,
+    deflected: false,
+    bossStaggered: false,
     blockedByIFrames: false,
     damageTaken: finalDamage,
     bossHealed,
@@ -473,12 +615,22 @@ export function tickCombat(state, dt, { inRotPuddle = false } = {}) {
   if (p.iFrames > 0) {
     p.iFrames = Math.max(0, p.iFrames - dt);
   }
+  if (p.deflectWindow > 0) {
+    p.deflectWindow = Math.max(0, p.deflectWindow - dt);
+  }
+  if (p.deflectCooldown > 0) {
+    p.deflectCooldown = Math.max(0, p.deflectCooldown - dt);
+  }
+  if (p.counterWindow > 0) {
+    p.counterWindow = Math.max(0, p.counterWindow - dt);
+  }
 
   if (p.actionTimer > 0) {
     p.actionTimer = Math.max(0, p.actionTimer - dt);
     if (p.actionTimer === 0 && p.action !== "DEAD") {
       p.action = "IDLE";
       p.activeAbility = null;
+      p.isMortalCounter = false;
     }
   }
 

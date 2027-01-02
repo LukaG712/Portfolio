@@ -1,10 +1,12 @@
 import * as THREE from "three";
 import {
   ABILITY_DEFS,
+  MORTAL_COUNTER_CONFIG,
   createCombatState,
   resetFight,
   tryUseFlask,
   tryUseAbility,
+  tryDeflect,
   tryLightAttack,
   tryRoll,
   applyHitToBoss,
@@ -48,6 +50,9 @@ async function boot() {
   let prevBossPos = new THREE.Vector3(0, 0, -9.5);
   let heroStrafeDot = 0;
   let corpsePilerSlashes = 0;
+  let endScreenAge = 0;
+  let zLocked = true;
+  let fovKick = 0;
 
   function addShake(amount) {
     shakeIntensity = Math.min(1.0, Math.max(shakeIntensity, amount));
@@ -99,9 +104,21 @@ async function boot() {
     heroObj.rotation.y = Math.PI;
     bossObj.position.set(0, 0, -9.5);
     bossObj.rotation.y = 0;
+    zLocked = true;
+    fovKick = 0;
     document.body.classList.remove("mode-defeat");
+    document.body.classList.toggle("tp-locked", targetMode === "FIGHT" && zLocked);
+    hud.setZLocked(zLocked);
     hud.showOverlay(targetMode, combat);
     lastRenderedMode = targetMode;
+  }
+
+  function handleToggleZLock() {
+    if (combat.mode !== "FIGHT") return;
+    zLocked = !zLocked;
+    audio.play(zLocked ? "z_target_on" : "z_target_off");
+    hud.setZLocked(zLocked);
+    document.body.classList.toggle("tp-locked", zLocked);
   }
 
   function handleStart() {
@@ -165,35 +182,54 @@ async function boot() {
     return true;
   }
 
+  function executeDeflect() {
+    const res = tryDeflect(combat);
+    if (!res.ok) return false;
+    faceBossInstant();
+    audio.play("swing");
+    return true;
+  }
+
   function executeLightAttack() {
     const res = tryLightAttack(combat);
     if (!res.ok) return false;
     faceBossInstant();
+
+    if (res.mortalCounter) {
+      audio.play("mortal_counter");
+      fovKick = -7.5;
+      addShake(0.32);
+      vfx.spawnMortalCounterArc(heroObj.position, heroObj.rotation.y);
+      sceneApi.addWaterRipple(heroObj.position.x, heroObj.position.z, 1.25);
+      return true;
+    }
+
     audio.play("swing");
     const isBlood = res.comboStep === 2;
     const isCross = res.comboStep === 3;
+    // Wii U Twilight Princess HD luminous golden-amber & twilight-teal sword sweep accents
     vfx.spawnSlashRibbon({
       pos: new THREE.Vector3(heroObj.position.x, 1.12, heroObj.position.z),
       yaw: heroObj.rotation.y,
-      radius: isCross ? 3.2 : 2.75,
-      arc: Math.PI * 0.95,
-      thickness: 0.55,
-      color: isBlood ? "#ff262e" : "#9feaff",
+      radius: isCross ? 3.3 : 2.8,
+      arc: Math.PI * 0.98,
+      thickness: 0.56,
+      color: isBlood ? "#ff4038" : "#74f2e8",
       tiltZ: isBlood ? -0.35 : 0.32,
-      duration: 0.20,
-      spinSpeed: isBlood ? -9 : 9
+      duration: 0.21,
+      spinSpeed: isBlood ? -9.5 : 9.5
     });
     if (isCross) {
       vfx.spawnSlashRibbon({
-        pos: new THREE.Vector3(heroObj.position.x, 1.18, heroObj.position.z),
+        pos: new THREE.Vector3(heroObj.position.x, 1.20, heroObj.position.z),
         yaw: heroObj.rotation.y,
-        radius: 3.3,
-        arc: Math.PI * 1.05,
-        thickness: 0.55,
-        color: "#ff262e",
+        radius: 3.45,
+        arc: Math.PI * 1.1,
+        thickness: 0.58,
+        color: "#ffe48a",
         tiltZ: -0.38,
-        duration: 0.22,
-        spinSpeed: -10
+        duration: 0.24,
+        spinSpeed: -10.5
       });
     }
     return true;
@@ -214,15 +250,20 @@ async function boot() {
     onStart: handleStart,
     onRetry: handleRetry,
     onToggleMute: handleToggleMute,
+    onToggleZLock: handleToggleZLock,
     onFlask: () => bufferAction("flask"),
+    onDeflect: () => {
+      if (!executeDeflect()) bufferAction("deflect");
+    },
     onAbility: (id) => bufferAction("ability", id)
   });
   hud.showOverlay("TITLE", combat);
   hud.setMuted(audio.isMuted());
+  hud.setZLocked(zLocked);
 
   // Input listeners
   window.addEventListener("keydown", (e) => {
-    if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+    if (["Space", "Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
       e.preventDefault();
     }
     keys.add(e.code);
@@ -237,14 +278,21 @@ async function boot() {
       return;
     }
 
-    if ((combat.mode === "DEFEAT" || combat.mode === "VICTORY") && e.code === "Enter") {
+    if ((combat.mode === "DEFEAT" || combat.mode === "VICTORY") && !e.repeat && endScreenAge >= 1.1 && (e.code === "Enter" || e.code === "Space")) {
       handleRetry();
       return;
     }
 
     if (combat.mode !== "FIGHT") return;
 
-    if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") {
+    if ((e.code === "Tab" || e.code === "KeyC") && !e.repeat) {
+      handleToggleZLock();
+      return;
+    }
+
+    if (e.code === "KeyQ" && !e.repeat) {
+      if (!executeDeflect()) bufferAction("deflect");
+    } else if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") {
       bufferAction("roll");
     } else if (e.code === "KeyJ") {
       bufferAction("light");
@@ -275,6 +323,25 @@ async function boot() {
 
   function onPlayerHit(hitSpec) {
     const res = applyHitToPlayer(combat, hitSpec);
+    if (res.deflected) {
+      audio.play("deflect_clang");
+      addShake(0.36);
+      sceneApi.pulseChroma(0.45);
+      sceneApi.flashBossHit(0.95);
+      fovKick = -6.5;
+      hitstopTimer = 0.085;
+      const clashPos = new THREE.Vector3(heroObj.position.x, 1.25, heroObj.position.z)
+        .lerp(new THREE.Vector3(bossObj.position.x, 1.35, bossObj.position.z), 0.35);
+      vfx.spawnDeflectBurst(clashPos);
+      sceneApi.addWaterRipple(heroObj.position.x, heroObj.position.z, 1.35);
+      if (res.bossStaggered) {
+        audio.play("poise_break");
+        hud.flashBanner("STANCE BROKEN · COUNTER!", "gold");
+      } else {
+        hud.flashBanner("DEFLECT!", "gold");
+      }
+      return;
+    }
     if (res.blockedByIFrames) return;
     if (!res.hit) return;
 
@@ -291,10 +358,6 @@ async function boot() {
     }
     if (res.rotProcced) {
       hud.flashBanner("SCARLET ROT", "rot");
-    }
-    if (res.playerDied) {
-      audio.play("death");
-      document.body.classList.add("mode-defeat");
     }
   }
 
@@ -314,10 +377,16 @@ async function boot() {
     if (res.damageDealt <= 0) return false;
 
     const hitPos = new THREE.Vector3(bossObj.position.x, 1.45, bossObj.position.z);
-    vfx.spawnHitSparks(hitPos, bleed > frost ? "#ff2c28" : "#9beeff", 14, 8.0);
+    sceneApi.flashBossHit(damage >= 200 ? 1.25 : 0.85);
+    vfx.spawnHitSparks(hitPos, bleed > frost ? "#ff3832" : "#78f4ec", 15, 8.5);
     audio.play("hit_steel");
-    hitstopTimer = res.bleedProc || res.frostProc || res.poiseBreak ? 0.075 : 0.04;
-    addShake(res.bleedProc || res.frostProc ? 0.36 : 0.14);
+    hitstopTimer =
+      damage >= 240
+        ? 0.095
+        : res.bleedProc || res.frostProc || res.poiseBreak
+          ? 0.078
+          : 0.048;
+    addShake(res.bleedProc || res.frostProc || damage >= 240 ? 0.38 : 0.16);
 
     if (res.bleedProc) {
       vfx.spawnStatusBurst(hitPos, "BLEED");
@@ -366,12 +435,15 @@ async function boot() {
     // Drain input buffer if player is ready to act
     if (bufferTimer > 0) {
       bufferTimer = Math.max(0, bufferTimer - dt);
-      if (combat.mode === "FIGHT" && combat.player.action === "IDLE" && bufferedInput) {
+      if (combat.mode === "FIGHT" && bufferedInput) {
         let ok = false;
-        if (bufferedInput.type === "roll") ok = executeRoll();
-        else if (bufferedInput.type === "light") ok = executeLightAttack();
-        else if (bufferedInput.type === "flask") ok = executeFlask();
-        else if (bufferedInput.type === "ability") ok = executeAbility(bufferedInput.payload);
+        if (bufferedInput.type === "deflect") ok = executeDeflect();
+        else if (combat.player.action === "IDLE") {
+          if (bufferedInput.type === "roll") ok = executeRoll();
+          else if (bufferedInput.type === "light") ok = executeLightAttack();
+          else if (bufferedInput.type === "flask") ok = executeFlask();
+          else if (bufferedInput.type === "ability") ok = executeAbility(bufferedInput.payload);
+        }
         if (ok) {
           bufferedInput = null;
           bufferTimer = 0;
@@ -398,7 +470,10 @@ async function boot() {
           camRight.normalize().cross(new THREE.Vector3(0, 1, 0));
           heroStrafeDot = THREE.MathUtils.clamp(mv.dot(camRight), -1, 1);
           heroObj.position.addScaledVector(mv, speed * dt);
-          const desiredYaw = Math.atan2(mv.x, mv.z);
+          // Z-Target lock-on faces Malenia while strafing (classic Twilight Princess circle-strafe!)
+          const desiredYaw = zLocked
+            ? Math.atan2(bossObj.position.x - heroObj.position.x, bossObj.position.z - heroObj.position.z)
+            : Math.atan2(mv.x, mv.z);
           let diff = desiredYaw - heroObj.rotation.y;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
@@ -422,21 +497,40 @@ async function boot() {
         }
       } else if (p.action === "ATTACK_L" && !p.hitHasConnected) {
         const prog = 1 - p.actionTimer / Math.max(0.01, p.actionDuration);
-        // Subtle forward step on swing
-        if (prog < 0.45) {
-          heroObj.position.x += Math.sin(heroObj.rotation.y) * 3.8 * dt;
-          heroObj.position.z += Math.cos(heroObj.rotation.y) * 3.8 * dt;
-        }
-        if (prog >= 0.25 && prog <= 0.68) {
-          const step = p.comboStep;
-          const hit = tryDamageBoss({
-            range: step === 3 ? 4.2 : 3.7,
-            damage: step === 3 ? 135 : 88,
-            poise: step === 3 ? 22 : 12,
-            bleed: step === 2 ? 26 : step === 3 ? 20 : 0,
-            frost: step === 1 ? 26 : step === 3 ? 20 : 0
-          });
-          if (hit) p.hitHasConnected = true;
+        if (p.isMortalCounter) {
+          // Dramatic lunging Twilight Princess Mortal Counter gap-close!
+          if (prog < 0.42) {
+            heroObj.position.x += Math.sin(heroObj.rotation.y) * 9.5 * dt;
+            heroObj.position.z += Math.cos(heroObj.rotation.y) * 9.5 * dt;
+          }
+          if (prog >= MORTAL_COUNTER_CONFIG.hitWindow[0] && prog <= MORTAL_COUNTER_CONFIG.hitWindow[1]) {
+            const hit = tryDamageBoss({
+              range: MORTAL_COUNTER_CONFIG.range,
+              damage: MORTAL_COUNTER_CONFIG.damage,
+              poise: MORTAL_COUNTER_CONFIG.poise,
+              bleed: MORTAL_COUNTER_CONFIG.bleed,
+              frost: 15,
+              coneCos: -0.35
+            });
+            if (hit) p.hitHasConnected = true;
+          }
+        } else {
+          // Subtle forward step on swing
+          if (prog < 0.45) {
+            heroObj.position.x += Math.sin(heroObj.rotation.y) * 3.8 * dt;
+            heroObj.position.z += Math.cos(heroObj.rotation.y) * 3.8 * dt;
+          }
+          if (prog >= 0.25 && prog <= 0.68) {
+            const step = p.comboStep;
+            const hit = tryDamageBoss({
+              range: step === 3 ? 4.2 : 3.7,
+              damage: step === 3 ? 135 : 88,
+              poise: step === 3 ? 22 : 12,
+              bleed: step === 2 ? 26 : step === 3 ? 20 : 0,
+              frost: step === 1 ? 26 : step === 3 ? 20 : 0
+            });
+            if (hit) p.hitHasConnected = true;
+          }
         }
       } else if (p.action === "ABILITY") {
         const def = ABILITY_DEFS[p.activeAbility];
@@ -535,6 +629,7 @@ async function boot() {
         action: p.action,
         activeAbility: p.activeAbility,
         comboStep: p.comboStep,
+        isMortalCounter: p.isMortalCounter,
         actionProgress: THREE.MathUtils.clamp(heroProg, 0, 1),
         isMoving,
         moveSpeed: heroMoveSpeed,
@@ -563,22 +658,27 @@ async function boot() {
       const ang = wallClock * 0.65;
       camTargetPos.set(bossObj.position.x + Math.sin(ang) * 9.5, 3.6, bossObj.position.z + Math.cos(ang) * 9.5);
       camLookTarget.set(bossObj.position.x, bossObj.position.y + 2.0, bossObj.position.z);
+    } else if (combat.mode === "DEFEAT") {
+      // Haunting slow Elden Ring post-death camera drift over fallen hero
+      const ang = wallClock * 0.14;
+      camTargetPos.set(heroObj.position.x + Math.sin(ang) * 5.2, 2.5, heroObj.position.z + Math.cos(ang) * 5.2);
+      camLookTarget.set(heroObj.position.x, 0.75, heroObj.position.z);
     } else {
-      // Smooth third-person over-the-shoulder lock-on framing Let Me Solo Her & Malenia
+      // Smooth third-person Twilight Princess Z-Target vs. Free Chase camera
       const toBoss = new THREE.Vector3().subVectors(bossObj.position, heroObj.position);
       toBoss.y = 0;
       const dist = Math.max(1.5, toBoss.length());
       toBoss.normalize();
       const zoomExtra = aiAnim.aerialZoom * 3.8;
-      const camDist = 6.2 + zoomExtra + Math.min(2.2, dist * 0.12);
-      const camHeight = 3.1 + aiAnim.aerialZoom * 1.4;
+      const camDist = (zLocked ? 5.9 : 7.0) + zoomExtra + Math.min(2.2, dist * 0.12);
+      const camHeight = (zLocked ? 2.95 : 3.6) + aiAnim.aerialZoom * 1.4;
 
       // Slight right-shoulder offset so Jar Helmet never blocks Malenia
       const right = new THREE.Vector3(-toBoss.z, 0, toBoss.x);
       camTargetPos
         .copy(heroObj.position)
         .addScaledVector(toBoss, -camDist)
-        .addScaledVector(right, 0.85);
+        .addScaledVector(right, zLocked ? 0.92 : 0.4);
       camTargetPos.y = camHeight;
 
       // Keep camera inside outer pillars
@@ -591,7 +691,7 @@ async function boot() {
 
       camLookTarget
         .copy(heroObj.position)
-        .lerp(bossObj.position, 0.62);
+        .lerp(bossObj.position, zLocked ? 0.66 : 0.42);
       camLookTarget.y = 1.65 + bossObj.position.y * 0.45;
     }
 
@@ -603,8 +703,9 @@ async function boot() {
     }
     sceneApi.camera.lookAt(camLookTarget);
 
-    // Dynamic AAA Combat Camera FOV kick (widen on Bloodhound/Waterfowl/Corpse Piler, tighten on Phase 2 reveal!)
-    const targetFov =
+    // Dynamic Wii U TP HD Combat Camera FOV kick (zoom-punch on Deflect & Mortal Counter!)
+    fovKick += (0 - fovKick) * Math.min(1, dt * 7.5);
+    const baseFov =
       combat.mode === "PHASE_TRANSITION"
         ? 43
         : p.action === "ABILITY" && p.activeAbility === "bloodhound_step"
@@ -613,13 +714,22 @@ async function boot() {
             ? 52
             : aiAnim.aerialZoom > 0.35
               ? 54
-              : 48;
+              : zLocked
+                ? 47
+                : 51;
+    const targetFov = baseFov + fovKick;
     if (Math.abs(sceneApi.camera.fov - targetFov) > 0.05) {
-      sceneApi.camera.fov += (targetFov - sceneApi.camera.fov) * Math.min(1, dt * 6.5);
+      sceneApi.camera.fov += (targetFov - sceneApi.camera.fov) * Math.min(1, dt * 8.5);
       sceneApi.camera.updateProjectionMatrix();
     }
 
     const lowHpRatio = combat.mode === "FIGHT" ? Math.max(0, (0.32 - combat.player.hp / combat.player.maxHp) / 0.32) : 0;
+    sceneApi.setBossStaggerGlow(combat.mode === "FIGHT" && combat.boss.staggerTimer > 0);
+    sceneApi.setZTargetState({
+      visible: combat.mode === "FIGHT" && zLocked,
+      bossPos: bossObj.position,
+      parryAlert: aiAnim.parryAlert
+    });
     sceneApi.updateScene(dt, wallClock, bossObj.position, heroObj.position, lowHpRatio);
     vfx.update(dt, wallClock);
     sceneApi.renderFrame();
@@ -627,11 +737,15 @@ async function boot() {
     // Sync HUD & mode overlays
     if (combat.mode !== lastRenderedMode) {
       lastRenderedMode = combat.mode;
+      endScreenAge = 0;
+      document.body.classList.toggle("tp-locked", combat.mode === "FIGHT" && zLocked);
       hud.showOverlay(combat.mode, combat);
       if (combat.mode === "DEFEAT") {
         audio.play("death");
         document.body.classList.add("mode-defeat");
       }
+    } else if (combat.mode === "DEFEAT" || combat.mode === "VICTORY") {
+      endScreenAge += dt;
     }
     hud.render(combat);
   }

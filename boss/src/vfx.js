@@ -57,6 +57,44 @@ export function createVfxSystem(scene, aeoniaMesh) {
     });
   }
 
+  // 1b. Crisp Wii U Twilight Princess HD Rising Geometric Twilight Embers (160 fine diamond motes)
+  const EMBER_COUNT = 160;
+  const emberGeo = new THREE.PlaneGeometry(0.066, 0.066);
+  const emberMat = new THREE.MeshBasicMaterial({
+    color: "#ffffff",
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.90,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const emberInst = new THREE.InstancedMesh(emberGeo, emberMat, EMBER_COUNT);
+  emberInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  emberInst.frustumCulled = false;
+  scene.add(emberInst);
+
+  const emberColorsP1 = [new THREE.Color("#66f8ec"), new THREE.Color("#ffe894")];
+  const emberColorsP2 = [new THREE.Color("#52e2d4"), new THREE.Color("#ff4c38")];
+  const tmpColor = new THREE.Color();
+  const embers = [];
+  for (let i = 0; i < EMBER_COUNT; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const rad = 2.0 + Math.sqrt(Math.random()) * 19.5;
+    const isCyan = i % 3 === 0;
+    embers.push({
+      x: Math.cos(ang) * rad,
+      y: 0.3 + Math.random() * 11.5,
+      z: Math.sin(ang) * rad,
+      vy: 0.45 + Math.random() * 0.62,
+      phase: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 2.2,
+      baseScale: 0.55 + Math.random() * 0.95,
+      isCyan
+    });
+    emberInst.setColorAt(i, isCyan ? emberColorsP1[0] : emberColorsP1[1]);
+  }
+  if (emberInst.instanceColor) emberInst.instanceColor.needsUpdate = true;
+
   let mood = 0;
   let vortexStrength = 0;
 
@@ -430,6 +468,89 @@ export function createVfxSystem(scene, aeoniaMesh) {
     });
   }
 
+  // 11. Twilight Princess HD Deflect Clash Shockwave & Golden Spark Star
+  function spawnDeflectBurst(pos) {
+    const container = new THREE.Group();
+    container.position.set(pos.x, pos.y, pos.z);
+
+    // Crisp horizontal shockwave ring
+    const ringGeo = new THREE.RingGeometry(0.45, 0.72, 28);
+    ringGeo.rotateX(-Math.PI / 2);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: "#fff4bf",
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    container.add(ring);
+
+    // Vertical Twilight star-flash cross
+    const starGeo = new THREE.PlaneGeometry(2.6, 0.22);
+    const starMat = new THREE.MeshBasicMaterial({
+      color: "#72f5ea",
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.92,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const starA = new THREE.Mesh(starGeo, starMat);
+    const starB = new THREE.Mesh(starGeo, starMat);
+    starB.rotation.z = Math.PI / 2;
+    const starC = new THREE.Mesh(starGeo, starMat);
+    starC.rotation.y = Math.PI / 2;
+    container.add(starA, starB, starC);
+    group.add(container);
+
+    activeEffects.push({
+      mesh: container,
+      age: 0,
+      duration: 0.30,
+      update(dt, p) {
+        const s = 0.7 + p * 3.4;
+        ring.scale.set(s, 1, s);
+        ringMat.opacity = (1 - p) * 0.95;
+        const ss = 1.0 - p * 0.35;
+        starA.scale.set(ss * (1 + p * 0.8), 1 - p * 0.7, 1);
+        starB.scale.set(ss * (1 + p * 0.8), 1 - p * 0.7, 1);
+        starC.scale.set(ss * (1 + p * 0.8), 1 - p * 0.7, 1);
+        starMat.opacity = (1 - p) * 0.92;
+      }
+    });
+
+    spawnHitSparks(pos, "#ffe484", 16, 12.0);
+    spawnHitSparks(pos, "#6ef2e8", 8, 9.5);
+  }
+
+  // 12. Twilight Princess HD Mortal Counter Dual-Layer Golden/Teal Sweep
+  function spawnMortalCounterArc(pos, yaw) {
+    spawnSlashRibbon({
+      pos: new THREE.Vector3(pos.x, 1.24, pos.z),
+      yaw,
+      radius: 4.5,
+      arc: Math.PI * 1.45,
+      thickness: 0.95,
+      color: "#ffe898",
+      tiltZ: 0.22,
+      duration: 0.34,
+      spinSpeed: 12.5
+    });
+    spawnSlashRibbon({
+      pos: new THREE.Vector3(pos.x, 1.12, pos.z),
+      yaw: yaw - 0.15,
+      radius: 4.85,
+      arc: Math.PI * 1.35,
+      thickness: 0.42,
+      color: "#4ee6d6",
+      tiltZ: -0.20,
+      duration: 0.32,
+      spinSpeed: -11.0
+    });
+  }
+
   function clearAll() {
     for (const fx of activeEffects) {
       group.remove(fx.mesh);
@@ -492,6 +613,35 @@ export function createVfxSystem(scene, aeoniaMesh) {
       petalInst.setMatrixAt(i, dummy.matrix);
     }
     petalInst.instanceMatrix.needsUpdate = true;
+
+    // Update rising crisp geometric Twilight Realm embers
+    for (let i = 0; i < EMBER_COUNT; i++) {
+      const em = embers[i];
+      em.y += em.vy * dt * (1 + vortexStrength * 2.2);
+      em.x += Math.sin(elapsed * 1.15 + em.phase) * 0.32 * dt;
+      em.z += Math.cos(elapsed * 0.95 + em.phase) * 0.32 * dt;
+      if (em.y > 12.5) {
+        em.y = 0.18;
+        const a = Math.random() * Math.PI * 2;
+        const rad = 2.0 + Math.sqrt(Math.random()) * 19.5;
+        em.x = Math.cos(a) * rad;
+        em.z = Math.sin(a) * rad;
+      }
+      const twinkle = 0.55 + 0.45 * Math.sin(elapsed * 3.8 + em.phase);
+      const heightFade = Math.min(1, em.y * 0.7) * Math.min(1, (12.5 - em.y) * 0.45);
+      dummy.position.set(em.x, em.y, em.z);
+      dummy.rotation.set(0, elapsed * em.spin + em.phase, Math.PI * 0.25);
+      dummy.scale.setScalar(em.baseScale * twinkle * Math.max(0.01, heightFade));
+      dummy.updateMatrix();
+      emberInst.setMatrixAt(i, dummy.matrix);
+
+      const c1 = em.isCyan ? emberColorsP1[0] : emberColorsP1[1];
+      const c2 = em.isCyan ? emberColorsP2[0] : emberColorsP2[1];
+      tmpColor.copy(c1).lerp(c2, mood);
+      emberInst.setColorAt(i, tmpColor);
+    }
+    emberInst.instanceMatrix.needsUpdate = true;
+    if (emberInst.instanceColor) emberInst.instanceColor.needsUpdate = true;
 
     // Update transient effects
     for (let i = activeEffects.length - 1; i >= 0; i--) {
@@ -583,6 +733,8 @@ export function createVfxSystem(scene, aeoniaMesh) {
     triggerAeoniaBloom,
     isPositionInRotPuddle,
     spawnPhantomClone,
+    spawnDeflectBurst,
+    spawnMortalCounterArc,
     clearAll,
     update
   };

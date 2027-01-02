@@ -1,4 +1,4 @@
-import { ABILITY_DEFS } from "./combat-state.js";
+import { ABILITY_DEFS, DEFLECT_CONFIG } from "./combat-state.js";
 
 function formatTime(sec) {
   const m = Math.floor(sec / 60);
@@ -8,11 +8,18 @@ function formatTime(sec) {
 
 export function createHud(rootEl, callbacks) {
   rootEl.innerHTML = `
+    <div class="tp-letterbox tp-letterbox-top" aria-hidden="true"></div>
+    <div class="tp-letterbox tp-letterbox-bottom" aria-hidden="true"></div>
+
     <div class="hud-top-right">
       <a href="/" class="hud-icon-btn" title="Return to home" aria-label="Return to home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
         <span>leave</span>
       </a>
+      <button type="button" class="hud-icon-btn" id="hud-zlock-btn" title="Toggle Z-Target Lock-On (Tab or C)" aria-label="Toggle Z-Target Lock-On">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 15 8 9 8 12 3"/><polygon points="12 21 15 16 9 16 12 21"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <span id="hud-zlock-label">Z-Lock</span>
+      </button>
       <button type="button" class="hud-icon-btn" id="hud-mute-btn" title="Toggle audio (M)" aria-label="Toggle audio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="hud-mute-icon">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -69,14 +76,29 @@ export function createHud(rootEl, callbacks) {
         <div class="slot-cd-veil" id="cd-veil-bloodhound_step"></div>
         <span class="slot-cd-text" id="cd-text-bloodhound_step"></span>
       </button>
+
+      <button type="button" class="ability-slot slot-deflect" data-action="deflect" title="Twilight Deflect — Katana Parry (Q)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 7v5c0 4.6 3.4 7.8 8 9 4.6-1.2 8-4.4 8-9V7l-8-4Z" stroke="#6ceee4"/><path d="m8 15 8-8" stroke="#ffd86b"/></svg>
+        <span class="slot-key">Q</span>
+        <span class="slot-name">Deflect</span>
+        <div class="slot-cd-veil" id="cd-veil-deflect"></div>
+        <span class="slot-cd-text" id="cd-text-deflect"></span>
+      </button>
     </div>
 
     <div class="hud-hints" id="hud-hints" hidden>
       <span><kbd>WASD</kbd> Move</span>
       <span><kbd>Space</kbd> Roll</span>
-      <span><kbd>LMB</kbd>/<kbd>J</kbd> Slash</span>
+      <span><kbd>LMB</kbd> Slash</span>
+      <span><kbd>Q</kbd> Deflect</span>
+      <span><kbd>Tab</kbd> Z-Lock</span>
       <span><kbd>R</kbd> Flask</span>
       <span><kbd>RMB</kbd>/<kbd>E</kbd>/<kbd>F</kbd> Skills</span>
+    </div>
+
+    <div class="tp-counter-prompt" id="tp-counter-prompt" hidden>
+      <span class="tp-counter-key">LMB / J</span>
+      <span class="tp-counter-label">MORTAL COUNTER</span>
     </div>
 
     <div class="hud-boss-bar" id="hud-boss-bar" hidden>
@@ -99,27 +121,31 @@ export function createHud(rootEl, callbacks) {
         <p class="boss-subtitle">Blade of Miquella</p>
         <button type="button" class="fog-btn" id="enter-fog-btn">ENTER THE FOG</button>
         <div class="controls-grid">
-          <div><kbd>WASD</kbd> Move &nbsp;·&nbsp; <kbd>Space</kbd>/<kbd>Shift</kbd> Dodge Roll &nbsp;·&nbsp; <kbd>LMB</kbd>/<kbd>J</kbd> Dual-Katana Combo</div>
+          <div><kbd>WASD</kbd> Move &nbsp;·&nbsp; <kbd>Space</kbd>/<kbd>Shift</kbd> Roll &nbsp;·&nbsp; <kbd>LMB</kbd>/<kbd>J</kbd> Combo &nbsp;·&nbsp; <kbd>Q</kbd> Twilight Deflect &nbsp;·&nbsp; <kbd>Tab</kbd> Z-Target</div>
           <div><kbd>R</kbd>/<kbd>1</kbd> Crimson Flask ×5 &nbsp;·&nbsp; <kbd>RMB</kbd>/<kbd>2</kbd> Corpse Piler &nbsp;·&nbsp; <kbd>E</kbd>/<kbd>3</kbd> Chilling Mist &nbsp;·&nbsp; <kbd>F</kbd>/<kbd>4</kbd> Bloodhound's Step</div>
         </div>
         <p class="mobile-note">Best played on desktop with keyboard &amp; mouse.</p>
       </div>
     </div>
 
-    <div class="hud-overlay overlay-end" id="overlay-defeat" hidden>
-      <div class="end-banner banner-died">
-        <h2 class="end-title">YOU DIED</h2>
-        <p class="end-sub">"I am Malenia. Blade of Miquella. And I have never known defeat."</p>
+    <div class="hud-overlay overlay-end overlay-died" id="overlay-defeat" hidden>
+      <div class="er-band er-band-died">
+        <h2 class="er-title er-title-died" data-text="YOU DIED">YOU DIED</h2>
+      </div>
+      <div class="er-after">
+        <p class="end-sub er-quote">"I am Malenia. Blade of Miquella. And I have never known defeat."</p>
         <div class="end-actions">
-          <button type="button" class="fog-btn" id="retry-btn">TRY AGAIN (PHASE 1)</button>
+          <button type="button" class="fog-btn" id="retry-btn">TRY AGAIN</button>
           <a href="/" class="ghost-btn">RETURN HOME</a>
         </div>
       </div>
     </div>
 
-    <div class="hud-overlay overlay-end" id="overlay-victory" hidden>
-      <div class="end-banner banner-felled">
-        <h2 class="end-title">DEMIGOD FELLED</h2>
+    <div class="hud-overlay overlay-end overlay-victory" id="overlay-victory" hidden>
+      <div class="er-band er-band-felled">
+        <h2 class="er-title er-title-felled" data-text="DEMIGOD FELLED">DEMIGOD FELLED</h2>
+      </div>
+      <div class="er-after">
         <p class="end-sub" id="victory-stats"></p>
         <div class="end-actions">
           <button type="button" class="fog-btn" id="rematch-btn">FIGHT AGAIN</button>
@@ -152,24 +178,33 @@ export function createHud(rootEl, callbacks) {
   const elVictoryStats = rootEl.querySelector("#victory-stats");
   const elMuteBtn = rootEl.querySelector("#hud-mute-btn");
   const elMuteLabel = rootEl.querySelector("#hud-mute-label");
+  const elZLockBtn = rootEl.querySelector("#hud-zlock-btn");
+  const elZLockLabel = rootEl.querySelector("#hud-zlock-label");
+  const elCounterPrompt = rootEl.querySelector("#tp-counter-prompt");
 
   const slotEls = {
     flask: rootEl.querySelector(".slot-flask"),
     corpse_piler: rootEl.querySelector('[data-action="corpse_piler"]'),
     chilling_mist: rootEl.querySelector('[data-action="chilling_mist"]'),
-    bloodhound_step: rootEl.querySelector('[data-action="bloodhound_step"]')
+    bloodhound_step: rootEl.querySelector('[data-action="bloodhound_step"]'),
+    deflect: rootEl.querySelector('[data-action="deflect"]')
   };
 
   rootEl.querySelector("#enter-fog-btn").addEventListener("click", () => callbacks.onStart());
   rootEl.querySelector("#retry-btn").addEventListener("click", () => callbacks.onRetry());
   rootEl.querySelector("#rematch-btn").addEventListener("click", () => callbacks.onRetry());
   elMuteBtn.addEventListener("click", () => callbacks.onToggleMute());
+  elZLockBtn.addEventListener("click", () => {
+    if (callbacks.onToggleZLock) callbacks.onToggleZLock();
+  });
 
   Object.entries(slotEls).forEach(([key, btn]) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       if (key === "flask") callbacks.onFlask();
-      else callbacks.onAbility(key);
+      else if (key === "deflect") {
+        if (callbacks.onDeflect) callbacks.onDeflect();
+      } else callbacks.onAbility(key);
     });
   });
 
@@ -188,21 +223,42 @@ export function createHud(rootEl, callbacks) {
     elMuteBtn.classList.toggle("is-muted", muted);
   }
 
+  function setZLocked(locked) {
+    elZLockBtn.classList.toggle("is-active", Boolean(locked));
+    elZLockLabel.textContent = locked ? "Z-Lock" : "Free";
+  }
+
   function showOverlay(mode, state) {
     elTitle.hidden = mode !== "TITLE";
     elDefeat.hidden = mode !== "DEFEAT";
     elVictory.hidden = mode !== "VICTORY";
 
+    // Restart Elden Ring banner CSS keyframe animations cleanly on each death/victory
+    if (mode === "DEFEAT") {
+      elDefeat.classList.remove("animate-in");
+      void elDefeat.offsetWidth;
+      elDefeat.classList.add("animate-in");
+    } else if (mode === "VICTORY") {
+      elVictory.classList.remove("animate-in");
+      void elVictory.offsetWidth;
+      elVictory.classList.add("animate-in");
+    }
+
+    // Keep vitals (empty HP) and bottom-left dock subtly visible during DEFEAT just like Elden Ring!
     const inCombat = mode === "FIGHT" || mode === "PHASE_TRANSITION";
-    elVitals.hidden = !inCombat;
-    elAbilities.hidden = !inCombat;
+    const keepHudUnderDeath = inCombat || mode === "DEFEAT";
+    elVitals.hidden = !keepHudUnderDeath;
+    elAbilities.hidden = !keepHudUnderDeath;
     elBossBar.hidden = !inCombat;
     elHints.hidden = !inCombat;
+    elVitals.classList.toggle("hud-dimmed", mode === "DEFEAT");
+    elAbilities.classList.toggle("hud-dimmed", mode === "DEFEAT");
 
     if (mode === "VICTORY" && state) {
       elVictoryStats.textContent =
-        `Time ${formatTime(state.elapsed)} · Flasks used ${state.stats.flasksUsed}/5 · Hits taken ${state.stats.hitsTaken} · Bleed ${state.stats.bleedProcs} · Frost ${state.stats.frostProcs}`;
+        `Time ${formatTime(state.elapsed)} · Deflects ${state.stats.deflects} · Flasks ${state.stats.flasksUsed}/5 · Hits taken ${state.stats.hitsTaken} · Bleed ${state.stats.bleedProcs} · Frost ${state.stats.frostProcs}`;
     }
+    elCounterPrompt.hidden = true;
   }
 
   function render(state) {
@@ -232,6 +288,18 @@ export function createHud(rootEl, callbacks) {
       slotEls[id].classList.toggle("is-low-stamina", p.stamina < ABILITY_DEFS[id].stamina);
     }
 
+    // Twilight Deflect dock cooldown & counter-ready highlight
+    const defRem = p.deflectCooldown || 0;
+    const defVeil = rootEl.querySelector("#cd-veil-deflect");
+    const defTxt = rootEl.querySelector("#cd-text-deflect");
+    defVeil.style.transform = `scaleY(${Math.min(1, defRem / DEFLECT_CONFIG.whiffCooldown)})`;
+    defTxt.textContent = defRem > 0.05 ? `${defRem.toFixed(1)}s` : "";
+    slotEls.deflect.classList.toggle("is-cooling", defRem > 0.05);
+    slotEls.deflect.classList.toggle("is-low-stamina", p.stamina < DEFLECT_CONFIG.stamina);
+    slotEls.deflect.classList.toggle("is-counter-ready", p.counterWindow > 0);
+
+    elCounterPrompt.hidden = !(state.mode === "FIGHT" && p.counterWindow > 0);
+
     elBossName.textContent = b.name;
     elBossBar.classList.toggle("phase-two", b.phase === 2);
     elBossFill.style.width = `${Math.max(0, (b.hp / b.maxHp) * 100)}%`;
@@ -246,5 +314,5 @@ export function createHud(rootEl, callbacks) {
     }
   }
 
-  return { render, showOverlay, flashBanner, setMuted };
+  return { render, showOverlay, flashBanner, setMuted, setZLocked };
 }
